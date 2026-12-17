@@ -1,0 +1,422 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Menu",
+    "routeName": "menu",
+    "isInitial": false,
+    "parameters": [
+      {
+        "name": "restaurantId",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "customerId",
+        "type": "number",
+        "required": true
+      }
+    ],
+    "events": {
+      "onLoad": null,
+      "onFocus": "wf_mnload01"
+    }
+  },
+  "variables": [
+    {
+      "id": "var_itemId",
+      "type": "number",
+      "defaultValue": null
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "bnd_mnrest01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_FD_Restaurant_Get_sp",
+      "inputs": [
+        {
+          "param": "RestaurantID",
+          "from": {
+            "type": "screenParam",
+            "name": "restaurantId"
+          }
+        },
+        {
+          "param": "CustomerID",
+          "from": {
+            "type": "screenParam",
+            "name": "customerId"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$[0].ImageUrl",
+          "target": {
+            "component": "cmp_mncovr01",
+            "property": "source"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].RestaurantName",
+          "target": {
+            "component": "cmp_mnname01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].Cuisine",
+          "target": {
+            "component": "cmp_mncuis01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].InfoText",
+          "target": {
+            "component": "cmp_mninfo01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].OfferText",
+          "target": {
+            "component": "cmp_mnoffr01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].CartText",
+          "target": {
+            "component": "cmp_mncart02",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowCartBar",
+          "target": {
+            "component": "cmp_mncart01",
+            "property": "visible"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_mnlist01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_FD_Menu_List_sp",
+      "inputs": [
+        {
+          "param": "RestaurantID",
+          "from": {
+            "type": "screenParam",
+            "name": "restaurantId"
+          }
+        },
+        {
+          "param": "CustomerID",
+          "from": {
+            "type": "screenParam",
+            "name": "customerId"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_mnlist01",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_mnadd001",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_FD_Cart_Add_sp",
+      "inputs": [
+        {
+          "param": "CustomerID",
+          "from": {
+            "type": "screenParam",
+            "name": "customerId"
+          }
+        },
+        {
+          "param": "ItemID",
+          "from": {
+            "type": "variable",
+            "id": "var_itemId"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_mnhead01",
+      "type": "Container",
+      "name": "restaurantCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "style": {
+        "borderRadius": 16,
+        "paddingVertical": 14,
+        "paddingHorizontal": 14,
+        "backgroundColor": "#ffffff"
+      },
+      "children": [
+        {
+          "id": "cmp_mncovr01",
+          "type": "Image",
+          "name": "restaurantCover",
+          "masterComponentId": "__MASTER_Image__",
+          "props": {
+            "source": "",
+            "alt": "Restaurant",
+            "aspectRatio": "2:1",
+            "resizeMode": "cover"
+          },
+          "style": {
+            "borderRadius": 12,
+            "marginBottom": 8
+          }
+        },
+        {
+          "id": "cmp_mnname01",
+          "type": "Text",
+          "name": "restaurantName",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "heading2"
+          }
+        },
+        {
+          "id": "cmp_mncuis01",
+          "type": "Text",
+          "name": "cuisineText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "caption"
+          }
+        },
+        {
+          "id": "cmp_mninfo01",
+          "type": "Text",
+          "name": "infoText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "body"
+          },
+          "style": {
+            "marginTop": 6,
+            "fontWeight": "600",
+            "color": "#2b1d12"
+          }
+        },
+        {
+          "id": "cmp_mnoffr01",
+          "type": "StatusBadge",
+          "name": "offerBadge",
+          "masterComponentId": "__MASTER_StatusBadge__",
+          "props": {
+            "value": "",
+            "tone": "warning",
+            "size": "md",
+            "icon": "fire"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_mnhint01",
+      "type": "Text",
+      "name": "menuHint",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Menu - tap an item to add it to your cart",
+        "variant": "caption"
+      },
+      "style": {
+        "marginTop": 6
+      }
+    },
+    {
+      "id": "cmp_mnlist01",
+      "type": "CardList",
+      "name": "menuList",
+      "masterComponentId": "__MASTER_CardList__",
+      "props": {
+        "title": "",
+        "titleField": "ItemName",
+        "subtitleField": "SubTitle",
+        "descriptionField": "Description",
+        "statusField": "VegText",
+        "rightField": "ActionText",
+        "imageField": "ImageUrl",
+        "keyField": "ItemID",
+        "layout": "card",
+        "showChevron": false,
+        "emptyText": "No items on the menu."
+      },
+      "events": {
+        "onItemPress": "wf_mnadd001"
+      }
+    },
+    {
+      "id": "cmp_mncart01",
+      "type": "Container",
+      "name": "cartBar",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false,
+        "dock": "bottom"
+      },
+      "common": {
+        "visible": false
+      },
+      "children": [
+        {
+          "id": "cmp_mncart02",
+          "type": "Button",
+          "name": "viewCartButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "View cart",
+            "variant": "primary",
+            "fullWidth": true,
+            "icon": "cart3",
+            "iconPosition": "left"
+          },
+          "events": {
+            "onPress": "wf_mncart01"
+          }
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_mnload01",
+      "name": "Load menu",
+      "start": "act_mnload01",
+      "nodes": [
+        {
+          "id": "act_mnload01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_mnrest01"
+          },
+          "onError": "act_mnlerr01",
+          "next": "act_mnload02"
+        },
+        {
+          "id": "act_mnload02",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_mnlist01"
+          },
+          "onError": "act_mnlerr01"
+        },
+        {
+          "id": "act_mnlerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Menu not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_mnadd001",
+      "name": "Add to cart",
+      "start": "act_mnset001",
+      "nodes": [
+        {
+          "id": "act_mnset001",
+          "action": "SetVariable",
+          "args": {
+            "variable": "var_itemId",
+            "value": {
+              "type": "eventArg",
+              "path": "row.ItemID"
+            }
+          },
+          "next": "act_mncall01"
+        },
+        {
+          "id": "act_mncall01",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_mnadd001",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "Not added"
+          },
+          "next": "act_mnref001"
+        },
+        {
+          "id": "act_mnref001",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_mnrest01"
+          },
+          "next": "act_mnref002"
+        },
+        {
+          "id": "act_mnref002",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_mnlist01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_mncart01",
+      "name": "View cart",
+      "start": "act_mnnav001",
+      "nodes": [
+        {
+          "id": "act_mnnav001",
+          "action": "Navigate",
+          "args": {
+            "routeName": "cart",
+            "mode": "push",
+            "params": {
+              "customerId": {
+                "type": "screenParam",
+                "name": "customerId"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

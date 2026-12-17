@@ -1,0 +1,278 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Visitor Feedback",
+    "routeName": "feedback",
+    "isInitial": false,
+    "parameters": [
+      {
+        "name": "token",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "passNo",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "visitorName",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": {
+      "onLoad": null,
+      "onFocus": null
+    },
+    "background": {
+      "color": "#ffffff",
+      "gradientTo": "#eaf1fc",
+      "gradientDirection": "vertical"
+    }
+  },
+  "variables": [
+    {
+      "id": "var_rating",
+      "type": "number",
+      "defaultValue": 0
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "bnd_fbsave01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_Visitor_FeedbackSubmit_sp",
+      "inputs": [
+        {
+          "param": "Token",
+          "from": {
+            "type": "screenParam",
+            "name": "token"
+          }
+        },
+        {
+          "param": "Rating",
+          "from": {
+            "type": "variable",
+            "id": "var_rating"
+          }
+        },
+        {
+          "param": "Remarks",
+          "from": {
+            "type": "component",
+            "id": "cmp_fbrem001",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_fbicon01",
+      "type": "Icon",
+      "name": "smileIcon",
+      "masterComponentId": "__MASTER_Icon__",
+      "props": {
+        "name": "emoji-smile",
+        "size": 48,
+        "label": "Feedback"
+      },
+      "style": {
+        "color": "#1a5fd0",
+        "alignSelf": "center",
+        "marginTop": 20
+      }
+    },
+    {
+      "id": "cmp_fbhead01",
+      "type": "Text",
+      "name": "heading",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": {
+          "type": "formula",
+          "expr": "'Thank you for visiting, ' + coalesce(params.visitorName, 'and welcome back') + '!'"
+        },
+        "variant": "heading2"
+      },
+      "style": {
+        "textAlign": "center",
+        "marginTop": 8,
+        "color": "#13293d"
+      }
+    },
+    {
+      "id": "cmp_fbsub001",
+      "type": "Text",
+      "name": "subText",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": {
+          "type": "formula",
+          "expr": "'How was your visit today? ' + coalesce(params.passNo, '')"
+        },
+        "variant": "caption"
+      },
+      "style": {
+        "textAlign": "center",
+        "marginBottom": 12
+      }
+    },
+    {
+      "id": "cmp_fbcard01",
+      "type": "Container",
+      "name": "ratingCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "style": {
+        "borderRadius": 16,
+        "paddingVertical": 12,
+        "paddingHorizontal": 14,
+        "backgroundColor": "#ffffff"
+      },
+      "children": [
+        {
+          "id": "cmp_fbrate01",
+          "type": "Rating",
+          "name": "visitRating",
+          "masterComponentId": "__MASTER_Rating__",
+          "props": {
+            "label": "Your rating",
+            "maxRating": 5,
+            "value": 0,
+            "allowHalf": false,
+            "readOnly": false,
+            "showValue": true
+          },
+          "events": {
+            "onChange": "wf_fbrate01"
+          }
+        },
+        {
+          "id": "cmp_fbrem001",
+          "type": "TextBox",
+          "name": "remarksBox",
+          "masterComponentId": "__MASTER_TextBox__",
+          "props": {
+            "label": "Comments (optional)",
+            "placeholder": "Entry, directions, the meeting room ...",
+            "inputType": "multiline",
+            "maxLength": 1000
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_fbnote01",
+      "type": "Text",
+      "name": "privacyNote",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Your feedback goes to the site team. It can be given once.",
+        "variant": "caption"
+      },
+      "style": {
+        "textAlign": "center",
+        "marginTop": 10
+      }
+    },
+    {
+      "id": "cmp_fbbar001",
+      "type": "Container",
+      "name": "bottomBar",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false,
+        "dock": "bottom"
+      },
+      "children": [
+        {
+          "id": "cmp_fbsend01",
+          "type": "Button",
+          "name": "submitButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "Submit feedback",
+            "variant": "primary",
+            "fullWidth": true,
+            "icon": "send"
+          },
+          "events": {
+            "onPress": "wf_fbsave01"
+          }
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_fbrate01",
+      "name": "Rating chosen",
+      "start": "act_fbrset01",
+      "nodes": [
+        {
+          "id": "act_fbrset01",
+          "action": "SetVariable",
+          "args": {
+            "variable": "var_rating",
+            "value": {
+              "type": "eventArg",
+              "path": "value"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_fbsave01",
+      "name": "Submit feedback",
+      "start": "act_fbchk001",
+      "nodes": [
+        {
+          "id": "act_fbchk001",
+          "action": "Condition",
+          "args": {
+            "expr": "vars.rating > 0"
+          },
+          "nextTrue": "act_fbcall01",
+          "nextFalse": "act_fbmsg001"
+        },
+        {
+          "id": "act_fbmsg001",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "toast",
+            "message": "Tap the stars to rate your visit."
+          }
+        },
+        {
+          "id": "act_fbcall01",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_fbsave01",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "Feedback not saved"
+          },
+          "next": "act_fbback01"
+        },
+        {
+          "id": "act_fbback01",
+          "action": "Navigate",
+          "args": {
+            "back": true
+          }
+        }
+      ]
+    }
+  ]
+}

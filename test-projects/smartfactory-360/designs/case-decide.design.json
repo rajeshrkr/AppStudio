@@ -1,0 +1,439 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Quality Hold Decisions",
+    "routeName": "case-decide",
+    "isInitial": false,
+    "parameters": [],
+    "events": {
+      "onLoad": null,
+      "onFocus": "wf_refresh"
+    }
+  },
+  "variables": [],
+  "components": [
+    {
+      "id": "heading",
+      "type": "Text",
+      "name": "heading",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Quality Hold Decisions",
+        "variant": "heading1"
+      }
+    },
+    {
+      "id": "subtitle",
+      "type": "Text",
+      "name": "subtitle",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "SMARTFACTORY 360 / LIVE MOCK WORKFLOW",
+        "variant": "caption"
+      }
+    },
+    {
+      "id": "plant",
+      "type": "TextBox",
+      "name": "plant",
+      "masterComponentId": "__MASTER_TextBox__",
+      "props": {
+        "label": "Plant code for live cases",
+        "placeholder": "PLANT01",
+        "value": "PLANT01"
+      }
+    },
+    {
+      "id": "caseId",
+      "type": "TextBox",
+      "name": "caseId",
+      "masterComponentId": "__MASTER_TextBox__",
+      "props": {
+        "label": "Case ID",
+        "placeholder": "Enter numeric Case ID"
+      }
+    },
+    {
+      "id": "actor",
+      "type": "TextBox",
+      "name": "actor",
+      "masterComponentId": "__MASTER_TextBox__",
+      "props": {
+        "label": "Approver",
+        "placeholder": "manager01"
+      }
+    },
+    {
+      "id": "notes",
+      "type": "TextBox",
+      "name": "notes",
+      "masterComponentId": "__MASTER_TextBox__",
+      "props": {
+        "label": "Decision notes",
+        "placeholder": "Reason / comment"
+      }
+    },
+    {
+      "id": "btn_approve",
+      "type": "Button",
+      "name": "btn_approve",
+      "masterComponentId": "__MASTER_Button__",
+      "props": {
+        "text": "Approve case",
+        "variant": "primary",
+        "fullWidth": true
+      },
+      "events": {
+        "onPress": "wf_approve"
+      }
+    },
+    {
+      "id": "btn_reject",
+      "type": "Button",
+      "name": "btn_reject",
+      "masterComponentId": "__MASTER_Button__",
+      "props": {
+        "text": "Reject case",
+        "variant": "primary",
+        "fullWidth": true
+      },
+      "events": {
+        "onPress": "wf_reject"
+      }
+    },
+    {
+      "id": "btn_complete",
+      "type": "Button",
+      "name": "btn_complete",
+      "masterComponentId": "__MASTER_Button__",
+      "props": {
+        "text": "Mark completed",
+        "variant": "primary",
+        "fullWidth": true
+      },
+      "events": {
+        "onPress": "wf_complete"
+      }
+    },
+    {
+      "id": "decision_cases",
+      "type": "CardList",
+      "name": "decisionCases",
+      "masterComponentId": "__MASTER_CardList__",
+      "props": {
+        "title": "Current quality / maintenance cases",
+        "titleField": "Description",
+        "subtitleField": "CaseType",
+        "descriptionField": "SourceRef",
+        "statusField": "CaseStatus",
+        "rightField": "CaseID",
+        "keyField": "CaseID",
+        "layout": "card",
+        "emptyText": "No cases found. Check plant code."
+      }
+    },
+    {
+      "id": "btn_refresh",
+      "type": "Button",
+      "name": "btn_refresh",
+      "masterComponentId": "__MASTER_Button__",
+      "props": {
+        "text": "Refresh case status",
+        "variant": "secondary",
+        "fullWidth": true
+      },
+      "events": {
+        "onPress": "wf_refresh"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "ds_approve",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_SF_Case_Decide_sp",
+      "inputs": [
+        {
+          "param": "CaseID",
+          "from": {
+            "type": "component",
+            "id": "caseId",
+            "property": "value"
+          }
+        },
+        {
+          "param": "Decision",
+          "from": {
+            "type": "literal",
+            "value": "APPROVE"
+          }
+        },
+        {
+          "param": "Actor",
+          "from": {
+            "type": "component",
+            "id": "actor",
+            "property": "value"
+          }
+        },
+        {
+          "param": "Notes",
+          "from": {
+            "type": "component",
+            "id": "notes",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    },
+    {
+      "id": "ds_reject",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_SF_Case_Decide_sp",
+      "inputs": [
+        {
+          "param": "CaseID",
+          "from": {
+            "type": "component",
+            "id": "caseId",
+            "property": "value"
+          }
+        },
+        {
+          "param": "Decision",
+          "from": {
+            "type": "literal",
+            "value": "REJECT"
+          }
+        },
+        {
+          "param": "Actor",
+          "from": {
+            "type": "component",
+            "id": "actor",
+            "property": "value"
+          }
+        },
+        {
+          "param": "Notes",
+          "from": {
+            "type": "component",
+            "id": "notes",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    },
+    {
+      "id": "ds_complete",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_SF_Case_Decide_sp",
+      "inputs": [
+        {
+          "param": "CaseID",
+          "from": {
+            "type": "component",
+            "id": "caseId",
+            "property": "value"
+          }
+        },
+        {
+          "param": "Decision",
+          "from": {
+            "type": "literal",
+            "value": "COMPLETE"
+          }
+        },
+        {
+          "param": "Actor",
+          "from": {
+            "type": "component",
+            "id": "actor",
+            "property": "value"
+          }
+        },
+        {
+          "param": "Notes",
+          "from": {
+            "type": "component",
+            "id": "notes",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    },
+    {
+      "id": "ds_cases",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_SF_Case_List_sp",
+      "inputs": [
+        {
+          "param": "PlantCode",
+          "from": {
+            "type": "component",
+            "id": "plant",
+            "property": "value"
+          }
+        },
+        {
+          "param": "CaseType",
+          "from": {
+            "type": "literal",
+            "value": ""
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 1,
+          "path": "$",
+          "target": {
+            "component": "decision_cases",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "manual"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_approve",
+      "name": "Approve case",
+      "start": "call",
+      "nodes": [
+        {
+          "id": "call",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "ds_approve",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "successTitle": "Approve case completed",
+            "failureTitle": "Approve case failed"
+          },
+          "next": "refresh_after_decision"
+        },
+        {
+          "id": "refresh_after_decision",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "ds_cases"
+          },
+          "onError": "refresh_error"
+        },
+        {
+          "id": "refresh_error",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Decision saved",
+            "message": "The decision was saved, but refreshing the case list failed. Use Refresh case status."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_reject",
+      "name": "Reject case",
+      "start": "call",
+      "nodes": [
+        {
+          "id": "call",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "ds_reject",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "successTitle": "Reject case completed",
+            "failureTitle": "Reject case failed"
+          },
+          "next": "refresh_after_decision"
+        },
+        {
+          "id": "refresh_after_decision",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "ds_cases"
+          },
+          "onError": "refresh_error"
+        },
+        {
+          "id": "refresh_error",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Decision saved",
+            "message": "The decision was saved, but refreshing the case list failed. Use Refresh case status."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_complete",
+      "name": "Mark completed",
+      "start": "call",
+      "nodes": [
+        {
+          "id": "call",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "ds_complete",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "successTitle": "Mark completed completed",
+            "failureTitle": "Mark completed failed"
+          },
+          "next": "refresh_after_decision"
+        },
+        {
+          "id": "refresh_after_decision",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "ds_cases"
+          },
+          "onError": "refresh_error"
+        },
+        {
+          "id": "refresh_error",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Decision saved",
+            "message": "The decision was saved, but refreshing the case list failed. Use Refresh case status."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_refresh",
+      "name": "Refresh current cases",
+      "start": "refresh",
+      "nodes": [
+        {
+          "id": "refresh",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "ds_cases"
+          },
+          "onError": "refresh_error"
+        },
+        {
+          "id": "refresh_error",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Refresh failed",
+            "message": "Unable to load workflow cases."
+          }
+        }
+      ]
+    }
+  ]
+}

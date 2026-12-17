@@ -1,0 +1,585 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Payment Dashboard",
+    "routeName": "wallet",
+    "isInitial": false,
+    "parameters": [],
+    "events": {
+      "onLoad": null,
+      "onFocus": "wf_wlload01"
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_wlwalt01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_BM_Wallet_Get_sp",
+      "inputs": [],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$[0].PaidText",
+          "target": {
+            "component": "cmp_wlpaid01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ReadyText",
+          "target": {
+            "component": "cmp_wlredy01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ProcessingText",
+          "target": {
+            "component": "cmp_wlproc01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].CanClaim",
+          "target": {
+            "component": "cmp_wlclam01",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].PanNoteText",
+          "target": {
+            "component": "cmp_wlpann01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowPanNote",
+          "target": {
+            "component": "cmp_wlpanb01",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowAadhaarLink",
+          "target": {
+            "component": "cmp_wlaadh01",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].LimitText",
+          "target": {
+            "component": "cmp_wllimt01",
+            "property": "text"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_wlclam01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_BM_Claim_Request_sp",
+      "inputs": [],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_wlcard01",
+      "type": "Container",
+      "name": "paymentCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false
+      },
+      "style": {
+        "borderRadius": 24,
+        "paddingVertical": 16,
+        "paddingHorizontal": 16,
+        "backgroundColor": "#8ee6dd",
+        "marginTop": 6
+      },
+      "children": [
+        {
+          "id": "cmp_wlpdtl01",
+          "type": "Text",
+          "name": "paidTitle",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Payment Completed",
+            "variant": "heading3"
+          },
+          "style": {
+            "textAlign": "center",
+            "color": "#1b2433"
+          }
+        },
+        {
+          "id": "cmp_wlpaid01",
+          "type": "Text",
+          "name": "paidText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "₹ 0",
+            "variant": "heading1"
+          },
+          "style": {
+            "textAlign": "center",
+            "color": "#1b2433"
+          }
+        },
+        {
+          "id": "cmp_wlhist01",
+          "type": "Button",
+          "name": "viewHistoryButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "View history",
+            "variant": "secondary",
+            "icon": "clock-history"
+          },
+          "events": {
+            "onPress": "wf_wlhist01"
+          },
+          "style": {
+            "alignSelf": "center",
+            "marginTop": 4
+          }
+        },
+        {
+          "id": "cmp_wlcols01",
+          "type": "Columns",
+          "name": "balanceRow",
+          "masterComponentId": "__MASTER_Columns__",
+          "props": {
+            "count": 2,
+            "gap": "md",
+            "phone": "keep"
+          },
+          "style": {
+            "marginTop": 12
+          },
+          "slots": {
+            "col1": [
+              {
+                "id": "cmp_wlrcrd01",
+                "type": "Container",
+                "name": "readyCard",
+                "masterComponentId": "__MASTER_Container__",
+                "props": {
+                  "direction": "vertical",
+                  "border": false
+                },
+                "style": {
+                  "borderRadius": 18,
+                  "paddingVertical": 16,
+                  "paddingHorizontal": 16,
+                  "backgroundColor": "#ffffff",
+                  "marginTop": 0
+                },
+                "children": [
+                  {
+                    "id": "cmp_wlrico01",
+                    "type": "Icon",
+                    "name": "readyIcon",
+                    "masterComponentId": "__MASTER_Icon__",
+                    "props": {
+                      "name": "check-circle-fill",
+                      "size": 28,
+                      "label": "Ready to claim"
+                    },
+                    "style": {
+                      "color": "#43a047",
+                      "alignSelf": "center"
+                    }
+                  },
+                  {
+                    "id": "cmp_wlredy01",
+                    "type": "Text",
+                    "name": "readyText",
+                    "masterComponentId": "__MASTER_Text__",
+                    "props": {
+                      "text": "₹ 0",
+                      "variant": "heading2"
+                    },
+                    "style": {
+                      "textAlign": "center",
+                      "color": "#1b2433"
+                    }
+                  },
+                  {
+                    "id": "cmp_wlrlbl01",
+                    "type": "Text",
+                    "name": "readyLabel",
+                    "masterComponentId": "__MASTER_Text__",
+                    "props": {
+                      "text": "Scanned (Ready to claim)",
+                      "variant": "caption"
+                    },
+                    "style": {
+                      "textAlign": "center"
+                    }
+                  },
+                  {
+                    "id": "cmp_wlclam01",
+                    "type": "Button",
+                    "name": "claimButton",
+                    "masterComponentId": "__MASTER_Button__",
+                    "props": {
+                      "text": "Claim",
+                      "variant": "primary",
+                      "fullWidth": true
+                    },
+                    "common": {
+                      "visible": false
+                    },
+                    "events": {
+                      "onPress": "wf_wlclam01"
+                    },
+                    "style": {
+                      "marginTop": 6
+                    }
+                  }
+                ]
+              }
+            ],
+            "col2": [
+              {
+                "id": "cmp_wlpcrd01",
+                "type": "Container",
+                "name": "processingCard",
+                "masterComponentId": "__MASTER_Container__",
+                "props": {
+                  "direction": "vertical",
+                  "border": false
+                },
+                "style": {
+                  "borderRadius": 18,
+                  "paddingVertical": 16,
+                  "paddingHorizontal": 16,
+                  "backgroundColor": "#ffffff",
+                  "marginTop": 0
+                },
+                "children": [
+                  {
+                    "id": "cmp_wlpico01",
+                    "type": "Icon",
+                    "name": "processingIcon",
+                    "masterComponentId": "__MASTER_Icon__",
+                    "props": {
+                      "name": "arrow-repeat",
+                      "size": 28,
+                      "label": "Refresh"
+                    },
+                    "events": {
+                      "onPress": "wf_wlload01"
+                    },
+                    "style": {
+                      "color": "#1e88e5",
+                      "alignSelf": "center"
+                    }
+                  },
+                  {
+                    "id": "cmp_wlproc01",
+                    "type": "Text",
+                    "name": "processingText",
+                    "masterComponentId": "__MASTER_Text__",
+                    "props": {
+                      "text": "₹ 0",
+                      "variant": "heading2"
+                    },
+                    "style": {
+                      "textAlign": "center",
+                      "color": "#1b2433"
+                    }
+                  },
+                  {
+                    "id": "cmp_wlplbl01",
+                    "type": "Text",
+                    "name": "processingLabel",
+                    "masterComponentId": "__MASTER_Text__",
+                    "props": {
+                      "text": "Processing (Tap to refresh)",
+                      "variant": "caption"
+                    },
+                    "style": {
+                      "textAlign": "center"
+                    },
+                    "events": {
+                      "onPress": "wf_wlload01"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "cmp_wlpanb01",
+          "type": "Container",
+          "name": "panNote",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false
+          },
+          "common": {
+            "visible": false
+          },
+          "style": {
+            "marginTop": 12
+          },
+          "children": [
+            {
+              "id": "cmp_wlpann01",
+              "type": "Text",
+              "name": "panNoteText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "",
+                "variant": "body"
+              },
+              "style": {
+                "color": "#1b2433"
+              }
+            },
+            {
+              "id": "cmp_wlpanl01",
+              "type": "Text",
+              "name": "panLink",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Click here to update PAN details.",
+                "variant": "body"
+              },
+              "style": {
+                "fontWeight": "700",
+                "color": "#1b2433"
+              },
+              "events": {
+                "onPress": "wf_wlprof01"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_wlaadh01",
+          "type": "Text",
+          "name": "aadhaarLink",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Click here to update Aadhaar details",
+            "variant": "body",
+            "icon": "person-badge",
+            "iconPosition": "left"
+          },
+          "style": {
+            "fontWeight": "700",
+            "color": "#1b2433",
+            "textAlign": "center",
+            "marginTop": 12
+          },
+          "events": {
+            "onPress": "wf_wlprof01"
+          },
+          "common": {
+            "visible": false
+          }
+        },
+        {
+          "id": "cmp_wllimt01",
+          "type": "Text",
+          "name": "limitText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "caption"
+          },
+          "style": {
+            "textAlign": "center",
+            "marginTop": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_wlscan01",
+      "type": "Container",
+      "name": "scanCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false
+      },
+      "style": {
+        "borderRadius": 18,
+        "paddingVertical": 16,
+        "paddingHorizontal": 16,
+        "backgroundColor": "#f1f4fa",
+        "marginTop": 12
+      },
+      "children": [
+        {
+          "id": "cmp_wlscic01",
+          "type": "Icon",
+          "name": "scanIcon",
+          "masterComponentId": "__MASTER_Icon__",
+          "props": {
+            "name": "qr-code-scan",
+            "size": 40,
+            "label": "Scan your coupon"
+          },
+          "events": {
+            "onPress": "wf_wlscan01"
+          },
+          "style": {
+            "color": "#1f3a7a",
+            "alignSelf": "center"
+          }
+        },
+        {
+          "id": "cmp_wlsctx01",
+          "type": "Text",
+          "name": "scanText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Scan your coupon",
+            "variant": "heading3"
+          },
+          "style": {
+            "textAlign": "center",
+            "color": "#1b2433"
+          },
+          "events": {
+            "onPress": "wf_wlscan01"
+          }
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_wlload01",
+      "name": "Load wallet",
+      "start": "act_wlload01",
+      "nodes": [
+        {
+          "id": "act_wlload01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_wlwalt01"
+          },
+          "onError": "act_wllerr01"
+        },
+        {
+          "id": "act_wllerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Wallet not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_wlclam01",
+      "name": "Claim ready cash",
+      "start": "act_wlcnf001",
+      "nodes": [
+        {
+          "id": "act_wlcnf001",
+          "action": "Confirm",
+          "args": {
+            "title": "Claim",
+            "message": "Send the ready amount to your bank account? It is paid in 2-3 working days.",
+            "okText": "Claim",
+            "cancelText": "Cancel"
+          },
+          "next": "act_wlcall01"
+        },
+        {
+          "id": "act_wlcall01",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_wlclam01",
+            "onSuccess": "alert",
+            "onFailure": "alert",
+            "failureTitle": "Not claimed"
+          },
+          "next": "act_wlref001"
+        },
+        {
+          "id": "act_wlref001",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_wlwalt01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_wlhist01",
+      "name": "History",
+      "start": "act_wlhist01",
+      "nodes": [
+        {
+          "id": "act_wlhist01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "history",
+            "mode": "push",
+            "params": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_wlprof01",
+      "name": "Update KYC",
+      "start": "act_wlprof01",
+      "nodes": [
+        {
+          "id": "act_wlprof01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "profile",
+            "mode": "push",
+            "params": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_wlscan01",
+      "name": "Scan coupon",
+      "start": "act_wlscan01",
+      "nodes": [
+        {
+          "id": "act_wlscan01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "scan",
+            "mode": "push",
+            "params": {}
+          }
+        }
+      ]
+    }
+  ]
+}

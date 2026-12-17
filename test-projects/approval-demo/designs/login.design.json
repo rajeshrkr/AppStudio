@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Approver Sign In",
+    "routeName": "login",
+    "isInitial": true,
+    "parameters": [],
+    "events": {
+      "onLoad": null,
+      "onFocus": null
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_aplogin1",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_Approver_Login_sp",
+      "inputs": [
+        {
+          "param": "ApproverCode",
+          "from": {
+            "type": "component",
+            "id": "cmp_apuser01",
+            "property": "value"
+          }
+        },
+        {
+          "param": "Password",
+          "from": {
+            "type": "component",
+            "id": "cmp_appass01",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_aptitle1",
+      "type": "Text",
+      "name": "titleText",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Certificate Approvals",
+        "variant": "heading1"
+      }
+    },
+    {
+      "id": "cmp_apsub001",
+      "type": "Text",
+      "name": "subtitleText",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Sign in with your approver ID (e.g. M01625).",
+        "variant": "caption"
+      }
+    },
+    {
+      "id": "cmp_apuser01",
+      "type": "TextBox",
+      "name": "approverIdBox",
+      "masterComponentId": "__MASTER_TextBox__",
+      "props": {
+        "label": "Approver ID",
+        "placeholder": "e.g. M01625",
+        "inputType": "text",
+        "required": true,
+        "maxLength": 20
+      }
+    },
+    {
+      "id": "cmp_appass01",
+      "type": "TextBox",
+      "name": "passwordBox",
+      "masterComponentId": "__MASTER_TextBox__",
+      "props": {
+        "label": "Password",
+        "placeholder": "Enter your password",
+        "inputType": "password",
+        "required": true,
+        "maxLength": 100
+      }
+    },
+    {
+      "id": "cmp_apbtn001",
+      "type": "Button",
+      "name": "signInButton",
+      "masterComponentId": "__MASTER_Button__",
+      "props": {
+        "text": "Sign in",
+        "variant": "primary",
+        "fullWidth": true
+      },
+      "events": {
+        "onPress": "wf_aplogin1"
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_aplogin1",
+      "name": "Sign in",
+      "start": "act_aplval01",
+      "nodes": [
+        {
+          "id": "act_aplval01",
+          "action": "Validate",
+          "args": {},
+          "next": "act_lgncall1",
+          "onError": "act_aplvms01"
+        },
+        {
+          "id": "act_aplvms01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "toast",
+            "message": "Please fill in the highlighted fields."
+          }
+        },
+        {
+          "id": "act_lgncall1",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_aplogin1",
+            "onSuccess": "none",
+            "onFailure": "alert",
+            "failureTitle": "Sign in failed"
+          },
+          "next": "act_aplnav01"
+        },
+        {
+          "id": "act_aplnav01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "approvals",
+            "mode": "replace",
+            "params": {
+              "approverCode": {
+                "type": "response",
+                "path": "$.resultSets[0].rows[0].ApproverCode"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

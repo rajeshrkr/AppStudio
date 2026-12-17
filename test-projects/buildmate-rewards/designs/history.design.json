@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Wallet history",
+    "routeName": "history",
+    "isInitial": false,
+    "parameters": [],
+    "events": {
+      "onLoad": "wf_hiload01",
+      "onFocus": null
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_hilist01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_BM_Wallet_History_sp",
+      "inputs": [],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_hilist01",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "event"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_hilist01",
+      "type": "CardList",
+      "name": "historyList",
+      "masterComponentId": "__MASTER_CardList__",
+      "props": {
+        "title": "",
+        "titleField": "Title",
+        "subtitleField": "SubTitle",
+        "statusField": "StatusText",
+        "rightField": "AmountText",
+        "keyField": "EntryKey",
+        "layout": "list",
+        "showChevron": false,
+        "emptyText": "No scans or claims yet."
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_hiload01",
+      "name": "Load history",
+      "start": "act_hiload01",
+      "nodes": [
+        {
+          "id": "act_hiload01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_hilist01"
+          },
+          "onError": "act_hilerr01"
+        },
+        {
+          "id": "act_hilerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "History not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

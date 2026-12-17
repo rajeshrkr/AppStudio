@@ -1,0 +1,26 @@
+[
+  {
+    "name": "userCode",
+    "type": "string",
+    "default": "",
+    "description": "Signed-in user code (Login_sp)"
+  },
+  {
+    "name": "userName",
+    "type": "string",
+    "default": "",
+    "description": "Display name of the signed-in user"
+  },
+  {
+    "name": "userRole",
+    "type": "string",
+    "default": "",
+    "description": "SECURITY or EMPLOYEE"
+  },
+  {
+    "name": "publicLinkBase",
+    "type": "string",
+    "default": "https://visitor.example.com",
+    "description": "Public HTTPS site of the visitor navigation / feedback pages"
+  }
+]

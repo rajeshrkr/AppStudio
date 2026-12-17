@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Operations Workflow KPIs",
+    "routeName": "operations-kpi",
+    "isInitial": false,
+    "parameters": [],
+    "events": {
+      "onLoad": null,
+      "onFocus": "wf_load"
+    }
+  },
+  "variables": [],
+  "components": [
+    {
+      "id": "heading",
+      "type": "Text",
+      "name": "heading",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Operations Workflow KPIs",
+        "variant": "heading1"
+      }
+    },
+    {
+      "id": "subtitle",
+      "type": "Text",
+      "name": "subtitle",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "SMARTFACTORY 360 / LIVE MOCK WORKFLOW",
+        "variant": "caption"
+      }
+    },
+    {
+      "id": "plant",
+      "type": "TextBox",
+      "name": "plant",
+      "masterComponentId": "__MASTER_TextBox__",
+      "props": {
+        "label": "Plant code",
+        "placeholder": "PLANT01",
+        "value": "PLANT01"
+      }
+    },
+    {
+      "id": "btn_load",
+      "type": "Button",
+      "name": "btn_load",
+      "masterComponentId": "__MASTER_Button__",
+      "props": {
+        "text": "Refresh workflow KPIs",
+        "variant": "secondary",
+        "fullWidth": true
+      },
+      "events": {
+        "onPress": "wf_load"
+      }
+    },
+    {
+      "id": "kpi_results",
+      "type": "CardList",
+      "name": "workflowKpis",
+      "masterComponentId": "__MASTER_CardList__",
+      "props": {
+        "title": "Workflow summary",
+        "titleField": "SummaryTitle",
+        "subtitleField": "SummaryDetails",
+        "descriptionField": "PendingLabel",
+        "statusField": "StatusLabel",
+        "rightField": "TotalCases",
+        "keyField": "PlantCode",
+        "layout": "card",
+        "emptyText": "Refresh to load KPIs."
+      }
+    },
+    {
+      "id": "kpi_pending",
+      "type": "CardList",
+      "name": "kpi_pending",
+      "masterComponentId": "__MASTER_CardList__",
+      "props": {
+        "title": "Pending approvals",
+        "titleField": "MetricName",
+        "subtitleField": "MetricDetail",
+        "descriptionField": "MetricCode",
+        "statusField": "MetricStatus",
+        "rightField": "MetricValue",
+        "keyField": "MetricCode",
+        "layout": "card",
+        "emptyText": "No metric returned."
+      }
+    },
+    {
+      "id": "kpi_quality",
+      "type": "CardList",
+      "name": "kpi_quality",
+      "masterComponentId": "__MASTER_CardList__",
+      "props": {
+        "title": "Quality holds",
+        "titleField": "MetricName",
+        "subtitleField": "MetricDetail",
+        "descriptionField": "MetricCode",
+        "statusField": "MetricStatus",
+        "rightField": "MetricValue",
+        "keyField": "MetricCode",
+        "layout": "card",
+        "emptyText": "No metric returned."
+      }
+    },
+    {
+      "id": "kpi_maintenance",
+      "type": "CardList",
+      "name": "kpi_maintenance",
+      "masterComponentId": "__MASTER_CardList__",
+      "props": {
+        "title": "Maintenance requests",
+        "titleField": "MetricName",
+        "subtitleField": "MetricDetail",
+        "descriptionField": "MetricCode",
+        "statusField": "MetricStatus",
+        "rightField": "MetricValue",
+        "keyField": "MetricCode",
+        "layout": "card",
+        "emptyText": "No metric returned."
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "ds_load",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_SF_Operations_KPI_sp",
+      "inputs": [
+        {
+          "param": "PlantCode",
+          "from": {
+            "type": "component",
+            "id": "plant",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 1,
+          "path": "$",
+          "target": {
+            "component": "kpi_results",
+            "property": "rows"
+          }
+        },
+        {
+          "resultSet": 2,
+          "path": "$",
+          "target": {
+            "component": "kpi_pending",
+            "property": "rows"
+          }
+        },
+        {
+          "resultSet": 3,
+          "path": "$",
+          "target": {
+            "component": "kpi_quality",
+            "property": "rows"
+          }
+        },
+        {
+          "resultSet": 4,
+          "path": "$",
+          "target": {
+            "component": "kpi_maintenance",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "manual"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_load",
+      "name": "Refresh workflow KPIs",
+      "start": "call",
+      "nodes": [
+        {
+          "id": "call",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "ds_load",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "successTitle": "Refresh workflow KPIs completed",
+            "failureTitle": "Refresh workflow KPIs failed"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+'use strict';
+const assert = require('node:assert/strict');
+const { publicIp, validateTarget } = require('../src/features/apiEndpoints/apiExecutionService');
+assert.equal(publicIp('127.0.0.1'), false);
+assert.equal(publicIp('10.1.2.3'), false);
+assert.equal(publicIp('169.254.169.254'), false);
+assert.equal(publicIp('192.168.0.1'), false);
+assert.equal(publicIp('8.8.8.8'), true);
+assert.equal(publicIp('::1'), false);
+assert.equal(publicIp('::ffff:127.0.0.1'), false);
+assert.equal(validateTarget('https://api.example.org/v1', '/items').href, 'https://api.example.org/v1/items');
+assert.throws(() => validateTarget('http://api.example.org', '/items'));
+assert.throws(() => validateTarget('https://localhost', '/items'));
+assert.throws(() => validateTarget('https://api.example.org', '//evil.example.org'));
+console.log('REST API security smoke tests passed');

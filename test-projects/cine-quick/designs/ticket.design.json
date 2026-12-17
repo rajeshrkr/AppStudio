@@ -1,0 +1,461 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Your ticket",
+    "routeName": "ticket",
+    "isInitial": false,
+    "parameters": [
+      {
+        "name": "bookingId",
+        "type": "number",
+        "required": true
+      }
+    ],
+    "events": {
+      "onLoad": null,
+      "onFocus": "wf_tkload01"
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_tkbook01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_CQ_Booking_Get_sp",
+      "inputs": [
+        {
+          "param": "BookingID",
+          "from": {
+            "type": "screenParam",
+            "name": "bookingId"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$[0].StatusText",
+          "target": {
+            "component": "cmp_tkstat01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].Title",
+          "target": {
+            "component": "cmp_tktitl01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowText",
+          "target": {
+            "component": "cmp_tkwhen01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].TheatreText",
+          "target": {
+            "component": "cmp_tkwher01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].SeatsText",
+          "target": {
+            "component": "cmp_tkseat01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].BookingCode",
+          "target": {
+            "component": "cmp_tkcode01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].AmountText",
+          "target": {
+            "component": "cmp_tkamnt01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].QrValue",
+          "target": {
+            "component": "cmp_tkqr0001",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowQr",
+          "target": {
+            "component": "cmp_tkqr0001",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].NoteText",
+          "target": {
+            "component": "cmp_tknote01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowCancel",
+          "target": {
+            "component": "cmp_tkcanc01",
+            "property": "visible"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_tkcanc01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_CQ_Booking_Cancel_sp",
+      "inputs": [
+        {
+          "param": "BookingID",
+          "from": {
+            "type": "screenParam",
+            "name": "bookingId"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_tkcard01",
+      "type": "Container",
+      "name": "ticketCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "style": {
+        "borderRadius": 16,
+        "paddingVertical": 14,
+        "paddingHorizontal": 14,
+        "backgroundColor": "#ffffff"
+      },
+      "children": [
+        {
+          "id": "cmp_tkstat01",
+          "type": "StatusBadge",
+          "name": "statusBadge",
+          "masterComponentId": "__MASTER_StatusBadge__",
+          "props": {
+            "value": "",
+            "tone": "auto",
+            "size": "md",
+            "icon": "ticket-perforated"
+          }
+        },
+        {
+          "id": "cmp_tktitl01",
+          "type": "Text",
+          "name": "movieTitle",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "heading2"
+          },
+          "style": {
+            "marginTop": 6
+          }
+        },
+        {
+          "id": "cmp_tkwhen01",
+          "type": "Text",
+          "name": "showWhen",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "body",
+            "icon": "clock",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_tkwher01",
+          "type": "Text",
+          "name": "showWhere",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "caption",
+            "icon": "camera-reels",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_tkrow001",
+          "type": "Container",
+          "name": "ticketFacts",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "horizontal",
+            "border": false,
+            "justifyContent": "space-between"
+          },
+          "style": {
+            "marginTop": 8
+          },
+          "children": [
+            {
+              "id": "cmp_tkseat01",
+              "type": "DisplayField",
+              "name": "seatsField",
+              "masterComponentId": "__MASTER_DisplayField__",
+              "props": {
+                "label": "Seats",
+                "value": "",
+                "format": "text"
+              },
+              "style": {
+                "fontWeight": "700",
+                "color": "#1c1424"
+              }
+            },
+            {
+              "id": "cmp_tkcode01",
+              "type": "DisplayField",
+              "name": "bookingCode",
+              "masterComponentId": "__MASTER_DisplayField__",
+              "props": {
+                "label": "Booking ID",
+                "value": "",
+                "format": "text"
+              },
+              "style": {
+                "fontWeight": "700",
+                "color": "#1c1424"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_tkamnt01",
+          "type": "DisplayField",
+          "name": "amountField",
+          "masterComponentId": "__MASTER_DisplayField__",
+          "props": {
+            "label": "Amount",
+            "value": "",
+            "format": "text"
+          }
+        },
+        {
+          "id": "cmp_tkqr0001",
+          "type": "BarcodeGenerate",
+          "name": "entryQr",
+          "masterComponentId": "__MASTER_BarcodeGenerate__",
+          "props": {
+            "label": "",
+            "value": "",
+            "format": "qr",
+            "size": 190,
+            "showValue": false
+          },
+          "style": {
+            "alignSelf": "center",
+            "marginTop": 10
+          }
+        },
+        {
+          "id": "cmp_tknote01",
+          "type": "Text",
+          "name": "noteText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "caption"
+          },
+          "style": {
+            "textAlign": "center",
+            "marginTop": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_tkcanc01",
+      "type": "Button",
+      "name": "cancelButton",
+      "masterComponentId": "__MASTER_Button__",
+      "props": {
+        "text": "Cancel booking",
+        "variant": "danger",
+        "fullWidth": true,
+        "icon": "x-circle"
+      },
+      "common": {
+        "visible": false
+      },
+      "events": {
+        "onPress": "wf_tkcanc01"
+      },
+      "style": {
+        "marginTop": 10
+      }
+    },
+    {
+      "id": "cmp_tkbar001",
+      "type": "Container",
+      "name": "tkbarBar",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false,
+        "dock": "bottom"
+      },
+      "children": [
+        {
+          "id": "cmp_tkhome01",
+          "type": "Button",
+          "name": "moviesButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "Book another movie",
+            "variant": "primary",
+            "fullWidth": true,
+            "icon": "film"
+          },
+          "events": {
+            "onPress": "wf_tkhome01"
+          }
+        },
+        {
+          "id": "cmp_tklist01",
+          "type": "Button",
+          "name": "bookingsButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "My bookings",
+            "variant": "secondary",
+            "fullWidth": true,
+            "icon": "ticket-detailed"
+          },
+          "events": {
+            "onPress": "wf_tklist01"
+          }
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_tkload01",
+      "name": "Load ticket",
+      "start": "act_tkload01",
+      "nodes": [
+        {
+          "id": "act_tkload01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_tkbook01"
+          },
+          "onError": "act_tklerr01"
+        },
+        {
+          "id": "act_tklerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Ticket not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_tkcanc01",
+      "name": "Cancel booking",
+      "start": "act_tkcnf001",
+      "nodes": [
+        {
+          "id": "act_tkcnf001",
+          "action": "Confirm",
+          "args": {
+            "title": "Cancel booking",
+            "message": "Cancel this booking? The ticket amount is refunded; the convenience fee is not.",
+            "okText": "Cancel booking",
+            "cancelText": "Keep it"
+          },
+          "next": "act_tkcall01"
+        },
+        {
+          "id": "act_tkcall01",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_tkcanc01",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "Not cancelled"
+          },
+          "next": "act_tkref001"
+        },
+        {
+          "id": "act_tkref001",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_tkbook01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_tkhome01",
+      "name": "Book another movie",
+      "start": "act_tknav001",
+      "nodes": [
+        {
+          "id": "act_tknav001",
+          "action": "Navigate",
+          "args": {
+            "routeName": "home",
+            "mode": "reset",
+            "params": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_tklist01",
+      "name": "My bookings",
+      "start": "act_tknav002",
+      "nodes": [
+        {
+          "id": "act_tknav002",
+          "action": "Navigate",
+          "args": {
+            "routeName": "mybookings",
+            "mode": "push",
+            "params": {}
+          }
+        }
+      ]
+    }
+  ]
+}

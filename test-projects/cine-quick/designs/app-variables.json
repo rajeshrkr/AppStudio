@@ -1,0 +1,8 @@
+[
+  {
+    "name": "customerName",
+    "type": "string",
+    "default": "",
+    "description": "Name of the signed-in customer (shown only)"
+  }
+]

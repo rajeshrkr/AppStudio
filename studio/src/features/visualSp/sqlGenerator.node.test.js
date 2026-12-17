@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {generateSql, initialModel, getBlockStructure} from './sqlGenerator.js';
+const m=(blocks, parameters=[])=>({...initialModel, blocks, parameters});
+test('standard SQL and MsgCode',()=>{const r=generateSql(initialModel);assert.deepEqual(r.errors,[]);assert.match(r.sql,/CREATE OR ALTER PROCEDURE MobileCode_ProductionSummary_sp/);assert.match(r.sql,/BEGIN CATCH/);assert.match(r.sql,/0 AS MsgCode/);});
+test('nested IF ELSE WHILE',()=>{const r=generateSql(m([{type:'IF',condition:'1 = 1'},{type:'WHILE',condition:'1 = 0'},{type:'END WHILE'},{type:'ELSE'},{type:'END IF'}]));assert.deepEqual(r.errors,[]);assert.match(r.sql,/ELSE/);});
+test('rejects invalid control flow',()=>assert.ok(generateSql(m([{type:'ELSE'}])).errors.length));
+test('rejects unknown parameters',()=>assert.match(generateSql(m([{type:'SELECT',table:'Orders',columns:'ID',where:'ID = @Unknown'}])).errors.join(' '),/@Unknown/));
+test('rejects SQL injection expressions',()=>assert.ok(generateSql(m([{type:'DELETE',table:'Orders',where:'ID = 1; DROP TABLE Orders'}])).errors.length));
+test('rejects empty model',()=>assert.ok(generateSql(m([])).errors.length));
+test('block depth',()=>assert.deepEqual(getBlockStructure([{type:'IF'},{type:'SELECT'},{type:'ELSE'},{type:'SELECT'},{type:'END IF'}]).map(x=>x.depth),[0,1,1,1,0]));
+test('rejects undeclared SET variable',()=>assert.match(generateSql(m([{type:'SET',variable:'Missing',value:'1'}])).errors.join(' '),/must be declared/));
+test('rejects invalid name and malformed parameter',()=>{assert.ok(generateSql({...initialModel,name:'MobileCode_Test_sp'}).errors.length);assert.ok(generateSql({...initialModel,parameters:[{name:'',type:'INT'}]}).errors.length);});
+test('rejects invalid block',()=>assert.ok(generateSql(m([{type:'EXECUTE'}])).errors.length));

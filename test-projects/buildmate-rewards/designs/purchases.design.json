@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Purchased products",
+    "routeName": "purchases",
+    "isInitial": false,
+    "parameters": [],
+    "events": {
+      "onLoad": "wf_puload01",
+      "onFocus": null
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_pulist01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_BM_Purchase_Summary_sp",
+      "inputs": [],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_pulist01",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "event"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_puhint01",
+      "type": "Text",
+      "name": "hintText",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Bags you bought, from the coupons you scanned.",
+        "variant": "caption"
+      }
+    },
+    {
+      "id": "cmp_pulist01",
+      "type": "CardList",
+      "name": "productList",
+      "masterComponentId": "__MASTER_CardList__",
+      "props": {
+        "title": "",
+        "titleField": "ProductName",
+        "subtitleField": "LastText",
+        "descriptionField": "EarnedText",
+        "rightField": "BagsText",
+        "keyField": "ProductID",
+        "layout": "card",
+        "showChevron": false,
+        "emptyText": "Scan the coupon in each bag to see your purchases here."
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_puload01",
+      "name": "Load purchases",
+      "start": "act_puload01",
+      "nodes": [
+        {
+          "id": "act_puload01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_pulist01"
+          },
+          "onError": "act_pulerr01"
+        },
+        {
+          "id": "act_pulerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Purchases not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

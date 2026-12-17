@@ -1,0 +1,374 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Book tickets",
+    "routeName": "shows",
+    "isInitial": false,
+    "parameters": [
+      {
+        "name": "movieId",
+        "type": "number",
+        "required": true
+      }
+    ],
+    "events": {
+      "onLoad": "wf_swload01",
+      "onFocus": null
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_swmovi01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_CQ_Movie_Get_sp",
+      "inputs": [
+        {
+          "param": "MovieID",
+          "from": {
+            "type": "screenParam",
+            "name": "movieId"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$[0].Title",
+          "target": {
+            "component": "cmp_swtitl01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].InfoLine",
+          "target": {
+            "component": "cmp_swinfo01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].RatingText",
+          "target": {
+            "component": "cmp_swrate01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].Synopsis",
+          "target": {
+            "component": "cmp_swsyno01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].CastText",
+          "target": {
+            "component": "cmp_swcast01",
+            "property": "text"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_swdate01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_CQ_Show_Dates_sp",
+      "inputs": [
+        {
+          "param": "MovieID",
+          "from": {
+            "type": "screenParam",
+            "name": "movieId"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_swdate01",
+            "property": "options"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowDate",
+          "target": {
+            "component": "cmp_swdate01",
+            "property": "value"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_swlist01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_CQ_Show_List_sp",
+      "inputs": [
+        {
+          "param": "MovieID",
+          "from": {
+            "type": "screenParam",
+            "name": "movieId"
+          }
+        },
+        {
+          "param": "ShowDate",
+          "from": {
+            "type": "component",
+            "id": "cmp_swdate01",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_swlist01",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "event"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_swcard01",
+      "type": "Container",
+      "name": "movieCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "style": {
+        "borderRadius": 16,
+        "paddingVertical": 14,
+        "paddingHorizontal": 14,
+        "backgroundColor": "#ffffff"
+      },
+      "children": [
+        {
+          "id": "cmp_swtitl01",
+          "type": "Text",
+          "name": "movieTitle",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "heading2"
+          }
+        },
+        {
+          "id": "cmp_swinfo01",
+          "type": "Text",
+          "name": "movieInfo",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "caption"
+          }
+        },
+        {
+          "id": "cmp_swrate01",
+          "type": "StatusBadge",
+          "name": "ratingBadge",
+          "masterComponentId": "__MASTER_StatusBadge__",
+          "props": {
+            "value": "",
+            "tone": "warning",
+            "size": "md"
+          },
+          "style": {
+            "marginTop": 6
+          }
+        },
+        {
+          "id": "cmp_swsyno01",
+          "type": "Text",
+          "name": "synopsisText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "body"
+          },
+          "style": {
+            "marginTop": 8
+          }
+        },
+        {
+          "id": "cmp_swcast01",
+          "type": "Text",
+          "name": "castText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "caption"
+          },
+          "style": {
+            "marginTop": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_swdate01",
+      "type": "Dropdown",
+      "name": "dateChoice",
+      "masterComponentId": "__MASTER_Dropdown__",
+      "props": {
+        "label": "Date",
+        "placeholder": "Choose a date",
+        "options": {
+          "source": "static",
+          "items": []
+        },
+        "valueField": "ShowDate",
+        "displayField": "DateText",
+        "icon": "calendar3",
+        "iconPosition": "left"
+      },
+      "events": {
+        "onChange": "wf_swdate01"
+      },
+      "style": {
+        "marginTop": 6
+      }
+    },
+    {
+      "id": "cmp_swhead01",
+      "type": "Text",
+      "name": "showsHeading",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Show times - tap one to pick seats",
+        "variant": "caption"
+      }
+    },
+    {
+      "id": "cmp_swlist01",
+      "type": "CardList",
+      "name": "showList",
+      "masterComponentId": "__MASTER_CardList__",
+      "props": {
+        "title": "",
+        "titleField": "TimeText",
+        "subtitleField": "TheatreText",
+        "descriptionField": "PriceText",
+        "statusField": "AvailText",
+        "keyField": "ShowID",
+        "layout": "card",
+        "showChevron": true,
+        "emptyText": "No more shows on this date. Choose another date."
+      },
+      "events": {
+        "onItemPress": "wf_swopen01"
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_swload01",
+      "name": "Load movie and shows",
+      "start": "act_swload01",
+      "nodes": [
+        {
+          "id": "act_swload01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_swmovi01"
+          },
+          "onError": "act_swlerr01",
+          "next": "act_swload02"
+        },
+        {
+          "id": "act_swload02",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_swdate01"
+          },
+          "onError": "act_swlerr01",
+          "next": "act_swload03"
+        },
+        {
+          "id": "act_swload03",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_swlist01"
+          },
+          "onError": "act_swlerr01"
+        },
+        {
+          "id": "act_swlerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Shows not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_swdate01",
+      "name": "Date changed",
+      "start": "act_swref001",
+      "nodes": [
+        {
+          "id": "act_swref001",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_swlist01"
+          },
+          "onError": "act_swrer001"
+        },
+        {
+          "id": "act_swrer001",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Shows not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_swopen01",
+      "name": "Pick seats",
+      "start": "act_swnav001",
+      "nodes": [
+        {
+          "id": "act_swnav001",
+          "action": "Navigate",
+          "args": {
+            "routeName": "seats",
+            "mode": "push",
+            "params": {
+              "showId": {
+                "type": "eventArg",
+                "path": "row.ShowID"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

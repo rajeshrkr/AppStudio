@@ -1,0 +1,7 @@
+.visual-sp-grid{display:grid;grid-template-columns:210px minmax(300px,1fr) 280px;gap:12px}.visual-sp-scroll{max-height:510px;overflow:auto}.sp-start{border:1px solid #b8d0e8;border-radius:7px;text-align:center;padding:8px;background:#edf5ff;color:#14558e;font-weight:600;font-size:12px}.sp-block{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid #d5e2ee;border-radius:8px;padding:6px;margin:8px 0;background:white}.sp-selected{border-color:#0d6efd;background:#f0f7ff}.sp-block-main{display:flex;align-items:center;gap:8px;min-width:0;flex:1;background:transparent;border:0;text-align:left;color:#16385b}.sp-block-main span:last-child{min-width:0;max-width:170px}.sp-sql-preview{background:#102338;color:#e1efff;padding:16px;border-radius:8px;max-height:500px;overflow:auto;font-size:12px;white-space:pre}@media(max-width:1100px){.visual-sp-grid{grid-template-columns:1fr}.visual-sp-scroll{max-height:360px}}
+
+.sp-block[draggable="true"]{cursor:grab}.sp-block[draggable="true"]:active{cursor:grabbing}.sp-drag-handle{color:#527da4;font-size:21px;user-select:none;cursor:grab}.sp-dragging{opacity:.4;border-style:dashed}.sp-block:focus-within{outline:2px solid #91bdf1;outline-offset:1px}
+
+/* Nested logic remains readable when IF/ELSE/WHILE blocks are reordered. */
+.sp-block { transition: margin-left 120ms ease; }
+.sp-block .badge { font-size: 0.62rem; }

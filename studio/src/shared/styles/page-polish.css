@@ -1,0 +1,304 @@
+/* =====================================================================
+   Page polish layer (UI only, no logic).
+   Gives pages built with raw Bootstrap markup (container-fluid + card +
+   table) the same Corporate Blue look as PageHeader/surface-card pages:
+   white cards, blue-tinted headers, styled table heads, page titles.
+   Loaded after theme.css and density.css.
+   ===================================================================== */
+
+/* ---------- Page title (first heading in a raw page) ---------- */
+.app-main > .container-fluid > h4:first-child,
+.app-main > .container-fluid > h5:first-child,
+.app-main > .container-fluid > .h5:first-child,
+.app-main > .container-fluid > div:first-child > .h5,
+.app-main > .container-fluid > div:first-child > h5,
+.app-main > .container-fluid > div:first-child > h4 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--cb-heading);
+  margin-bottom: 0.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.app-main > .container-fluid > h4:first-child + p.text-muted,
+.app-main > .container-fluid > h5:first-child + p.text-muted,
+.app-main > .container-fluid > .h5:first-child + .text-muted {
+  font-size: 0.8rem;
+  margin-bottom: 0.7rem;
+}
+.app-main > .container-fluid > h4:first-child:not(:has(+ p)),
+.app-main > .container-fluid > h5:first-child:not(:has(+ p)) {
+  margin-bottom: 0.7rem;
+}
+
+/* ---------- Cards ---------- */
+.app-main .card {
+  background: var(--cb-surface);
+  border: 1px solid var(--cb-border);
+  border-radius: var(--cb-radius);
+  box-shadow: var(--cb-shadow);
+  overflow: hidden;
+}
+.app-main .card .card {
+  box-shadow: none;
+}
+.app-main .card-header {
+  background: linear-gradient(180deg, #f7faff 0%, #f1f6fd 100%);
+  border-bottom: 1px solid var(--cb-border);
+  color: var(--cb-heading);
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-left: 3px solid var(--cb-primary);
+}
+.app-main .card-footer {
+  background: #f9fbfe;
+  border-top: 1px solid var(--cb-border);
+}
+/* A ".card.card-body" is a flex column: keep buttons at natural width. */
+.app-main .card.card-body > .btn,
+.app-main .card.card-body > div > .btn,
+.app-main .card-body > .btn {
+  align-self: flex-start;
+}
+.app-main .card-body h6,
+.app-main .card.card-body > h6 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cb-heading);
+}
+
+/* ---------- Tables ---------- */
+.app-main .table {
+  --bs-table-bg: transparent;
+  --bs-table-hover-bg: var(--cb-primary-soft);
+  --bs-table-hover-color: var(--cb-text);
+  color: var(--cb-text);
+}
+.app-main .table > thead > tr > th,
+.app-main .table > thead > tr > td {
+  background: #f4f7fc;
+  color: var(--cb-heading);
+  font-weight: 600;
+  font-size: 0.76rem;
+  border-bottom: 1px solid var(--cb-border-strong);
+  white-space: nowrap;
+}
+.app-main .table > tbody > tr > td {
+  border-color: #edf1f7;
+  vertical-align: middle;
+}
+.app-main .table > tbody > tr:last-child > td {
+  border-bottom: 0;
+}
+.app-main .card > .table,
+.app-main .card > .table-responsive > .table {
+  margin-bottom: 0;
+}
+.app-main .card.table-responsive {
+  padding: 0;
+}
+
+/* Empty/placeholder rows and blocks read as a soft empty state. */
+.app-main .card .text-muted.p-3,
+.app-main .card td[colspan].text-muted,
+.app-main .card td[colspan] {
+  color: var(--cb-text-muted);
+}
+
+/* ---------- Light panels, list groups, badges ---------- */
+.app-main .bg-light {
+  background: #f7faff !important;
+  border-color: var(--cb-border) !important;
+}
+.app-main .list-group-item {
+  border-color: var(--cb-border);
+  font-size: 0.82rem;
+}
+.app-main .badge.text-bg-secondary,
+.app-main .badge.bg-secondary {
+  background: #e8edf5 !important;
+  color: #44546b !important;
+  font-weight: 600;
+}
+.app-main .badge.bg-success {
+  background: #e3f4ea !important;
+  color: #1f7a45 !important;
+}
+.app-main .badge.bg-primary {
+  background: var(--cb-primary-soft) !important;
+  color: var(--cb-primary) !important;
+}
+
+/* ---------- Forms ---------- */
+.app-main .form-label {
+  color: var(--cb-heading);
+  font-weight: 600;
+}
+.app-main .btn:disabled,
+.app-main .btn.disabled {
+  opacity: 0.5;
+}
+
+/* ---------- Alerts ---------- */
+.app-main .alert {
+  border-radius: var(--cb-radius);
+  border-width: 1px;
+  border-left-width: 3px;
+}
+.app-main .alert-info {
+  background: #eef5ff;
+  border-color: #c9dcf8;
+  border-left-color: var(--cb-primary);
+  color: #1d3d6e;
+}
+
+/* ---------- Project > App Settings sections: one consistent width ---------- */
+.app-main .settings-section {
+  max-width: 1080px;
+}
+.app-main .settings-section > h5,
+.app-main .settings-section h5.mb-0 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cb-heading);
+}
+.app-main .settings-section > h5 .bi,
+.app-main .settings-section h5.mb-0 .bi {
+  color: var(--cb-primary);
+}
+
+/* ---------- Sidebar groups ---------- */
+.app-sidebar .nav-group + .nav-group {
+  margin-top: 6px;
+}
+.app-sidebar .nav-group .nav-section {
+  padding-top: 6px;
+}
+
+/* ---------- Status badges used by build requests ---------- */
+.status-badge.status-pending {
+  background: #fff3df;
+  color: #8a5300;
+  border-color: #f3d29b;
+}
+.status-badge.status-approved,
+.status-badge.status-completed {
+  background: #e4f5eb;
+  color: #1f7a45;
+  border-color: #aedbbf;
+}
+.status-badge.status-rejected {
+  background: #fde8eb;
+  color: #b42318;
+  border-color: #f3b4be;
+}
+
+/* ---------- Dashboard: clickable stat card ---------- */
+.stat-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.stat-card-link:hover .stat-card {
+  border-color: var(--cb-primary);
+}
+
+/* ---------- Assignments ---------- */
+.assign-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--cb-primary-soft);
+  border: 1px solid #b9d0f5;
+  color: var(--cb-heading);
+}
+
+/* ---------- Disabled buttons that explain why ---------- */
+.why-disabled {
+  cursor: help;
+}
+.why-disabled:focus-visible {
+  outline: 2px solid var(--cb-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---------- Designer palette: nothing to add yet ---------- */
+.palette-blocked {
+  font-size: 0.8rem;
+}
+
+/* Location & Tracking (Project > Settings > Device Permissions), Increment 76 */
+.loc-settings { border-top: 1px solid var(--bs-border-color, #dbe4f0); padding-top: 0.75rem; }
+.loc-settings .loc-block { border: 1px solid var(--bs-border-color, #dbe4f0); border-radius: 8px; padding: 0.6rem 0.8rem; margin-bottom: 0.6rem; }
+.loc-settings .loc-block legend { float: none; width: auto; }
+.loc-settings .loc-params td, .loc-settings .loc-params th { vertical-align: middle; }
+.loc-settings .loc-params select { max-width: 260px; }
+
+/* Screen appearance (Increment 77): background and decoration on the designer canvas; hidden title bar. */
+.device-body-styled { position: relative; overflow: hidden; }
+.device-body-styled > .canvas-decoration { position: absolute; left: 0; right: 0; top: 0; width: 100%; aspect-ratio: 1.5; pointer-events: none; z-index: 0; }
+.device-body-styled > .canvas-decoration.is-bottom { top: auto; bottom: 0; }
+.device-body-styled > :not(.canvas-decoration) { position: relative; z-index: 1; }
+.device-header.device-header-hidden { height: 26px; background: repeating-linear-gradient(135deg, #e9eef6 0 8px, #f4f7fb 8px 16px); color: #6b7a90; font-size: 0.75rem; justify-content: center; }
+.preview-back-floating { position: absolute; top: 8px; left: 8px; z-index: 5; background: rgba(255, 255, 255, 0.85); border-radius: 50%; width: 32px; height: 32px; border: 0; }
+.preview-frame { position: relative; }
+/* Canvas: leaf controls sit in a flex column like on the phone, so "Align" (alignSelf) shows on the canvas too. */
+.cn.cn-leaf-node, .cn.cn-leaf-node > .cn-content { display: flex; flex-direction: column; }
+/* Dock badge on canvas containers (Increment 78) */
+.cn-dock-badge { position: absolute; top: -9px; right: 6px; z-index: 3; font-size: 0.65rem; line-height: 1; padding: 2px 6px; border-radius: 8px; background: #e8f0fe; color: #1a5fd0; border: 1px solid #c6d8fb; pointer-events: none; }
+/* App Theme (Increment 79): centred title bar on the canvas and in Preview */
+.device-header.is-centered { justify-content: center; text-align: center; }
+
+/* App Theme section (Project > Settings), Increment 79 */
+.app-theme-grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 1.25rem; align-items: start; }
+@media (max-width: 900px) { .app-theme-grid { grid-template-columns: 1fr; } }
+.theme-presets { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.theme-preset { display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid var(--bs-border-color, #dbe4f0); background: #fff; border-radius: 8px; padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+.theme-preset.is-active { border-color: var(--cb-primary, #1a5fd0); box-shadow: 0 0 0 2px rgba(26, 95, 208, 0.18); }
+.theme-preset-swatch { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.12); }
+.theme-colors { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.35rem 0.75rem; }
+.theme-color { display: flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; cursor: pointer; }
+.theme-color input[type='color'] { width: 30px; height: 26px; padding: 0; border: 1px solid var(--bs-border-color, #dbe4f0); border-radius: 6px; background: none; }
+.theme-sample { border: 8px solid #1b2a41; border-radius: 26px; overflow: hidden; min-height: 470px; position: sticky; top: 1rem; }
+.theme-sample-header { height: 46px; display: flex; align-items: center; padding: 0 14px; font-weight: 600; }
+.theme-sample-badge { font-size: 0.68rem; padding: 2px 8px; border-radius: 10px; }
+.theme-sample-button { display: inline-block; font-weight: 600; }
+
+/* Build statuses (Increment 93: Expo APK build monitor) */
+.status-badge.status-failed {
+  background: #fde8eb;
+  color: #b42318;
+  border-color: #f3b4be;
+}
+.status-badge.status-building,
+.status-badge.status-preparing,
+.status-badge.status-queued {
+  background: #e8f0fd;
+  color: #1d4ed8;
+  border-color: #b9cdf6;
+}
+.status-badge.status-cancelled,
+.status-badge.status-notstarted {
+  background: #eef1f5;
+  color: #56657a;
+  border-color: #d6dde7;
+}
+.bi.spin {
+  display: inline-block;
+  animation: studio-spin 1.2s linear infinite;
+}
+@keyframes studio-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bi.spin {
+    animation: none;
+  }
+}

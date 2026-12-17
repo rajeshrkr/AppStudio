@@ -1,0 +1,24 @@
+{
+  "preset": "custom",
+  "colors": {
+    "primary": "#d81b4a",
+    "secondary": "#6d5a73",
+    "background": "#faf7fb",
+    "surface": "#ffffff",
+    "text": "#2a2230",
+    "heading": "#1c1424",
+    "muted": "#7c7083",
+    "border": "#eadfe8",
+    "danger": "#c62828",
+    "success": "#2e7d32",
+    "warning": "#b26a00"
+  },
+  "fontSize": "normal",
+  "radius": 12,
+  "density": "comfortable",
+  "buttonShape": "rounded",
+  "buttonStyle": "filled",
+  "inputStyle": "outlined",
+  "headerStyle": "primary",
+  "centerTitle": false
+}

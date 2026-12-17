@@ -1,0 +1,24 @@
+{
+  "preset": "sunset",
+  "colors": {
+    "primary": "#e8630a",
+    "secondary": "#7a5c3e",
+    "background": "#fff8f2",
+    "surface": "#ffffff",
+    "text": "#1b2a41",
+    "heading": "#0f2547",
+    "muted": "#6b7a90",
+    "border": "#f3dfcd",
+    "danger": "#d6334a",
+    "success": "#1e8e4f",
+    "warning": "#c77700"
+  },
+  "fontSize": "normal",
+  "radius": 12,
+  "density": "comfortable",
+  "buttonShape": "rounded",
+  "buttonStyle": "filled",
+  "inputStyle": "filled",
+  "headerStyle": "primary",
+  "centerTitle": false
+}

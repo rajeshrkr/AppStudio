@@ -1,0 +1,680 @@
+/* =====================================================================
+   Visual Actions designer polish (presentation only).
+   Colour-coded step groups, cleaner flow nodes, grouped step palette,
+   dotted canvas. Loaded after theme.css / density.css / page-polish.css.
+   ===================================================================== */
+
+/* ---------- Tones (one per step group) ---------- */
+.tone-data { --tone: #1a5fd0; --tone-soft: #e7f0fd; --tone-line: #b9d0f5; }
+.tone-logic { --tone: #b86e00; --tone-soft: #fff3df; --tone-line: #f3d29b; }
+.tone-ui { --tone: #0d8381; --tone-soft: #e0f4f3; --tone-line: #a6dcd9; }
+.tone-nav { --tone: #1f8a4c; --tone-soft: #e4f5eb; --tone-line: #aedbbf; }
+.tone-code { --tone: #6f4fd6; --tone-soft: #eee9fd; --tone-line: #cfc2f5; }
+.tone-stop { --tone: #d6334a; --tone-soft: #fde8eb; --tone-line: #f3b4be; }
+.tone-other { --tone: #5f6f86; --tone-soft: #eef2f7; --tone-line: #cfd8e5; }
+
+/* ---------- Workspace frame ---------- */
+.actions-stage {
+  background: #f6f9fd;
+}
+.actions-left .action-item {
+  position: relative;
+}
+.actions-left .action-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--cb-primary);
+}
+
+/* ---------- Toolbar ---------- */
+.actions-toolbar {
+  gap: 0.45rem;
+  padding: 0.4rem 0.6rem;
+}
+.actions-toolbar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 7px;
+  background: var(--cb-primary-soft);
+  color: var(--cb-primary);
+}
+.actions-toolbar .action-name {
+  margin-right: 0;
+  border-color: transparent;
+  background: transparent;
+  font-size: 0.9rem;
+  color: var(--cb-heading);
+}
+.actions-toolbar .action-name:hover {
+  border-color: var(--cb-border);
+}
+.actions-toolbar .action-name:focus {
+  background: #fff;
+  border-color: var(--cb-primary);
+}
+.actions-toolbar .action-name {
+  flex: 1 1 160px;
+  min-width: 120px;
+}
+.actions-toolbar .btn {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.actions-toolbar .btn .bi {
+  margin: 0 !important;
+}
+.actions-toolbar-meta {
+  margin-right: auto;
+  font-size: 0.72rem;
+  color: var(--cb-text-muted);
+  background: #f1f5fb;
+  border: 1px solid var(--cb-border);
+  border-radius: 999px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+
+/* ---------- Grouped step palette ---------- */
+.step-palette {
+  gap: 4px 4px;
+  padding: 0.4rem 0.6rem;
+  background: #fff;
+}
+.step-palette-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--cb-heading);
+  margin-right: 2px;
+}
+.step-palette-label .bi {
+  color: var(--cb-primary);
+}
+.step-group {
+  display: contents;
+}
+.step-group-label {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tone);
+  padding: 0 2px 0 8px;
+  margin-left: 2px;
+  border-left: 2px solid var(--tone-line);
+  white-space: nowrap;
+  line-height: 20px;
+}
+.step-chip {
+  border-radius: 6px;
+  border: 1px solid var(--tone-line);
+  background: var(--tone-soft);
+  color: var(--cb-heading);
+  transition: background 0.12s, color 0.12s, box-shadow 0.12s;
+}
+.step-chip .bi {
+  color: var(--tone);
+}
+.step-chip:hover,
+.step-chip:focus-visible {
+  background: var(--tone);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 1px 4px rgba(15, 37, 71, 0.18);
+}
+.step-chip:hover .bi,
+.step-chip:focus-visible .bi {
+  color: #fff;
+}
+
+/* ---------- Canvas ---------- */
+.flow-canvas {
+  background: #f6f9fd;
+}
+.flow-canvas .react-flow__controls {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--cb-shadow);
+  border: 1px solid var(--cb-border);
+}
+.flow-canvas .react-flow__controls-button {
+  border-bottom-color: var(--cb-border);
+  width: 24px;
+  height: 24px;
+}
+.flow-canvas .react-flow__controls-button:hover {
+  background: var(--cb-primary-soft);
+}
+.flow-canvas .react-flow__edge.selected .react-flow__edge-path,
+.flow-canvas .react-flow__edge:focus .react-flow__edge-path {
+  stroke-width: 2.6 !important;
+  filter: drop-shadow(0 0 3px rgba(26, 95, 208, 0.35));
+}
+
+/* ---------- Step nodes ---------- */
+.flow-step {
+  border: 1px solid var(--cb-border);
+  border-left: 4px solid var(--tone, var(--cb-primary));
+  border-radius: 10px;
+  padding: 8px 10px 26px 10px;
+  box-shadow: 0 1px 2px rgba(15, 37, 71, 0.06), 0 4px 12px rgba(15, 37, 71, 0.06);
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.flow-canvas .react-flow__node:hover .flow-step {
+  box-shadow: 0 2px 4px rgba(15, 37, 71, 0.08), 0 8px 20px rgba(15, 37, 71, 0.1);
+}
+.flow-step.is-selected {
+  border-color: var(--tone, var(--cb-primary));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone, #1a5fd0) 25%, transparent), 0 6px 16px rgba(15, 37, 71, 0.1);
+}
+.flow-step.has-issue {
+  border-color: var(--cb-danger);
+  border-left-color: var(--cb-danger);
+  background: #fffafb;
+}
+.flow-step.is-loose {
+  border-style: dashed;
+  border-left-style: solid;
+  opacity: 0.9;
+}
+.flow-step-head {
+  gap: 8px;
+  min-width: 0;
+}
+.flow-step-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  border-radius: 7px;
+  background: var(--tone-soft, var(--cb-primary-soft));
+}
+.flow-step-icon .bi,
+.flow-step-head .flow-step-icon .bi {
+  color: var(--tone, var(--cb-primary));
+  font-size: 0.85rem;
+}
+.flow-step-label {
+  font-weight: 650;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.flow-step-flag {
+  margin-left: auto;
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: #8a6100;
+  background: #fff3df;
+  border: 1px solid #f3d29b;
+  border-radius: 999px;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+.flow-step-summary {
+  margin-top: 5px;
+  font-size: 0.74rem;
+  line-height: 1.3;
+  color: #4d5d74;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+/* Exit labels sit as small pills above their dots, never on top of them. */
+.flow-step-edges {
+  bottom: 9px;
+  height: 14px;
+}
+.flow-edge-tag {
+  font-size: 0.6rem;
+  line-height: 14px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--cb-primary-soft);
+  white-space: nowrap;
+}
+.flow-edge-tag.edge-onError {
+  background: #fde8eb;
+}
+.flow-edge-tag.edge-nextTrue {
+  background: #e4f5eb;
+}
+.flow-edge-tag.edge-nextFalse {
+  background: #eef2f7;
+}
+.flow-handle {
+  width: 11px !important;
+  height: 11px !important;
+  transition: transform 0.12s;
+}
+.flow-canvas .react-flow__node:hover .flow-handle {
+  transform: translate(-50%, 0) scale(1.15);
+}
+.flow-canvas .react-flow__node:hover .flow-handle.react-flow__handle-top {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+.flow-canvas .react-flow__node:hover .flow-handle.react-flow__handle-bottom {
+  transform: translate(-50%, 50%) scale(1.15);
+}
+.flow-handle.handle-next {
+  background: #1a5fd0 !important;
+}
+
+/* ---------- Start node ---------- */
+.flow-start {
+  background: linear-gradient(135deg, #0b3a86 0%, #1a5fd0 100%);
+  border: 0;
+  border-radius: 12px;
+  padding: 9px 11px 12px;
+  box-shadow: 0 4px 14px rgba(11, 58, 134, 0.28);
+}
+.flow-start .flow-step-icon {
+  background: rgba(255, 255, 255, 0.18);
+}
+.flow-start .flow-step-icon .bi {
+  color: #ffd166;
+}
+.flow-start-count {
+  margin-left: auto;
+  font-size: 0.62rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+.flow-start-triggers {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.flow-start-trigger {
+  font-size: 0.72rem;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 2px 7px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.flow-start-trigger.is-empty {
+  font-style: italic;
+  opacity: 0.85;
+}
+
+/* ---------- Right panel ---------- */
+.actions-right .prop-head {
+  background: #f9fbfe;
+}
+.runs-when-head > i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #fff3df;
+  color: #b86e00 !important;
+  font-size: 1rem !important;
+}
+.step-head {
+  background: linear-gradient(90deg, var(--tone-soft), #fff 80%) !important;
+  border-left: 3px solid var(--tone);
+}
+.step-head .flow-step-icon {
+  width: 30px;
+  height: 30px;
+  flex-basis: 30px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--tone-line);
+}
+.step-head .flow-step-icon .bi {
+  font-size: 1rem;
+}
+.actions-right .triggers .trigger-row {
+  padding: 5px 4px;
+  border-radius: 6px;
+}
+.actions-right .triggers .trigger-row:hover {
+  background: #f6f9fd;
+}
+.actions-help {
+  background: #f4f8fe;
+  border: 1px solid #dbe7f8;
+  border-radius: 8px;
+  padding: 8px 10px;
+  line-height: 1.45;
+}
+.actions-help .bi {
+  color: var(--cb-primary);
+}
+
+/* ---------- "Call SP with standard handling" template ---------- */
+.step-template-chip {
+  --tone: #fff;
+  background: linear-gradient(135deg, #0b3a86, #1a5fd0);
+  color: #fff;
+  border: 0;
+  font-weight: 600;
+  margin-right: 4px;
+}
+.step-template-chip .bi {
+  color: #ffd166;
+}
+.step-template-chip:hover,
+.step-template-chip:focus-visible {
+  background: linear-gradient(135deg, #082d6b, #154fb0);
+  color: #fff;
+}
+.sp-template-form {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 8px 10px;
+  align-items: center;
+  font-size: 0.82rem;
+}
+.sp-template-form .form-label {
+  margin: 0;
+  font-size: 0.78rem;
+}
+.sp-template-form > span.form-label {
+  align-self: start;
+  padding-top: 2px;
+}
+
+/* ---------- Response field picker ---------- */
+.response-picker .form-text.text-mono {
+  font-size: 0.68rem;
+  color: #8a9ab0;
+  margin-top: 2px;
+  word-break: break-all;
+}
+
+/* ---------- Fill options from a stored procedure ---------- */
+.options-source-bound {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 9px;
+  margin-bottom: 6px;
+  border: 1px solid #b9d0f5;
+  border-left: 3px solid var(--cb-primary);
+  border-radius: 6px;
+  background: #f4f8fe;
+  font-size: 0.76rem;
+}
+.options-source-bound > .bi {
+  color: var(--cb-primary);
+  font-size: 1rem;
+  margin-top: 1px;
+}
+.options-static > summary {
+  cursor: pointer;
+  font-size: 0.72rem;
+  color: var(--cb-text-muted);
+  margin-bottom: 4px;
+}
+.options-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.options-preview-item {
+  font-size: 0.74rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--cb-primary-soft);
+  color: var(--cb-heading);
+  border: 1px solid #b9d0f5;
+}
+.options-source-bound > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.value-editor {
+  grid-template-columns: 138px minmax(0, 1fr);
+}
+.value-editor .value-prop {
+  max-width: 120px;
+}
+
+/* ---------- Generate form from stored procedure ---------- */
+.form-gen-launch {
+  background: linear-gradient(135deg, #0b3a86, #1a5fd0);
+  color: #fff;
+  border: 0;
+  font-weight: 600;
+  font-size: 0.76rem;
+}
+.form-gen-launch:hover,
+.form-gen-launch:focus-visible {
+  background: linear-gradient(135deg, #082d6b, #154fb0);
+  color: #fff;
+}
+.form-gen-launch .bi {
+  color: #ffd166;
+}
+.app-modal:has(.form-gen) {
+  max-width: 760px;
+  width: calc(100vw - 32px);
+}
+.form-gen-table td,
+.form-gen-table th {
+  vertical-align: middle;
+  font-size: 0.78rem;
+  padding: 4px 6px;
+}
+.form-gen-table tr.is-excluded td:not(:first-child) {
+  opacity: 0.45;
+}
+.form-gen-type {
+  font-family: inherit;
+  font-size: 0.66rem;
+  color: var(--cb-text-muted);
+}
+
+/* ---------- Preview step inspector ---------- */
+.trace-line.has-detail {
+  flex-wrap: wrap;
+}
+.trace-toggle {
+  display: flex;
+  gap: 0.4rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.trace-toggle:hover span {
+  text-decoration: underline;
+  text-decoration-color: #9db7e0;
+}
+.trace-chevron {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: #8a9ab0 !important;
+}
+.trace-detail {
+  width: 100%;
+  margin: 4px 0 6px 1.2rem;
+  padding: 6px 8px;
+  border: 1px solid var(--cb-border);
+  border-left: 3px solid var(--cb-primary);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 0.72rem;
+  color: var(--cb-text);
+}
+.trace-error .trace-detail,
+.trace-failed .trace-detail {
+  border-left-color: var(--cb-danger);
+}
+.trace-detail-title {
+  font-weight: 700;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cb-text-muted);
+  margin: 4px 0 2px;
+}
+.trace-detail pre {
+  margin: 0;
+  max-height: 180px;
+  overflow: auto;
+  font-size: 0.68rem;
+  background: #f6f9fd;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+.trace-kv th {
+  font-family: var(--bs-font-monospace);
+  font-weight: 500;
+  color: var(--cb-text-muted);
+  padding: 1px 10px 1px 0;
+  white-space: nowrap;
+  vertical-align: top;
+}
+.trace-kv td {
+  word-break: break-word;
+}
+.trace-rows {
+  overflow-x: auto;
+}
+.trace-rows table {
+  border-collapse: collapse;
+  font-size: 0.68rem;
+}
+.trace-rows th,
+.trace-rows td {
+  border: 1px solid #e3e9f2;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+.trace-rows th {
+  background: #f4f7fc;
+  font-weight: 600;
+}
+.trace-detail-error {
+  color: #b42318;
+  word-break: break-word;
+}
+
+/* Increment 59: compact, non-scrolling workflow toolbar and focusable canvas. */
+.actions-workspace-v59 { height: calc(100dvh - 210px); min-height: 540px; }
+.actions-workspace-v59.hide-actions { grid-template-columns: minmax(0,1fr) 360px; }
+.actions-workspace-v59.hide-settings { grid-template-columns: 250px minmax(0,1fr); }
+.actions-workspace-v59.hide-actions.hide-settings { grid-template-columns: minmax(0,1fr); }
+.actions-workspace-v59.hide-actions > .actions-left, .actions-workspace-v59.hide-settings > .actions-right { display: none; }
+.actions-workspace-v59 .actions-stage { min-height: 0; overflow: hidden; }
+.actions-workspace-v59 .actions-toolbar { flex-wrap: wrap; flex-shrink: 0; }
+.actions-view-controls { display: flex; gap: 3px; align-items: center; }
+.actions-workspace-v59 .step-palette-compact { flex-wrap: nowrap; min-height: 45px; flex-shrink: 0; overflow: visible; position: relative; z-index: 5; }
+.actions-workspace-v59 .step-picker { width: clamp(170px, 22vw, 290px); flex: 0 1 290px; }
+.actions-workspace-v59 .step-picker-browse { position: relative; flex: 0 0 auto; }
+.actions-workspace-v59 .step-picker-browse summary { list-style: none; cursor: pointer; }
+.actions-workspace-v59 .step-picker-browse summary::-webkit-details-marker { display: none; }
+.actions-workspace-v59 .step-picker-menu { position: absolute; z-index: 25; top: calc(100% + 7px); left: 0; width: min(420px, 75vw); max-height: min(430px, 55vh); overflow: auto; padding: 12px; background: #fff; border: 1px solid var(--cb-border); border-radius: 8px; box-shadow: 0 12px 28px #162e4c33; }
+.actions-workspace-v59 .step-picker-group-title { font-size: 0.74rem; font-weight: 700; margin-bottom: 5px; }
+.actions-workspace-v59 .step-picker-items { display: flex; flex-wrap: wrap; gap: 4px; }
+.actions-workspace-v59 .actions-stage > .react-flow, .actions-workspace-v59 .actions-stage > .flow-canvas { flex: 1; min-height: 0; }
+@media (max-width: 1279.98px) {
+ .actions-workspace-v59.hide-actions { grid-template-columns: minmax(0,1fr) 320px; }
+ .actions-workspace-v59.hide-settings { grid-template-columns: 220px minmax(0,1fr); }
+}
+@media (max-width: 991.98px) {
+ .actions-workspace-v59, .actions-workspace-v59.hide-actions, .actions-workspace-v59.hide-settings, .actions-workspace-v59.hide-actions.hide-settings { grid-template-columns: minmax(0,1fr); height: auto; }
+ .actions-workspace-v59 .step-palette-compact { flex-wrap: wrap; }
+ .actions-workspace-v59 .actions-stage { min-height: 520px; }
+ .actions-control-label { display: none; }
+}
+
+/* Increment 60: workflow navigation stays visible while the diagram pans/zooms. */
+.flow-navigation-shell { display:flex; flex-direction:column; width:100%; height:100%; min-height:0; }
+.flow-navigation-bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding:7px 9px; border-bottom:1px solid #dbe3ed; background:#f8fafc; flex-shrink:0; }
+.flow-jump-select { width:min(340px, 36vw); min-width:150px; flex:1 1 190px; }
+.flow-navigation-count { margin-left:auto; color:#64748b; font-size:12px; white-space:nowrap; }
+.flow-navigation-stage { position:relative; flex:1 1 auto; min-height:200px; }
+.flow-navigation-stage .react-flow { width:100%; height:100%; }
+.flow-navigation-stage .react-flow__minimap { border:1px solid #cbd5e1; border-radius:6px; box-shadow:0 3px 12px #102a4322; }
+@media(max-width:700px) { .flow-navigation-bar { gap:4px; } .flow-navigation-count { display:none; } }
+
+/* Increment 61: compact static workflow diagnostics, alongside the canvas. */
+.workflow-debug-layout { display:flex; flex:1 1 auto; min-height:0; min-width:0; overflow:hidden; }
+.workflow-debug-layout > .flow-canvas { flex:1 1 auto; min-width:0; min-height:0; }
+.workflow-debug-inspector { width:310px; flex:0 0 310px; display:flex; flex-direction:column; min-height:0; background:#fff; border-left:1px solid #dbe3ed; }
+.workflow-debug-head { display:flex; align-items:center; flex-wrap:wrap; gap:7px; padding:9px; border-bottom:1px solid #e2e8f0; font-size:12px; }
+.workflow-debug-controls { display:flex; flex-direction:column; gap:6px; padding:8px; border-bottom:1px solid #e2e8f0; }
+.workflow-debug-results { flex:1; overflow:auto; min-height:0; }
+.workflow-debug-row { width:100%; display:flex; gap:8px; align-items:flex-start; padding:9px; background:transparent; border:0; border-bottom:1px solid #edf1f6; text-align:left; font-size:12px; }
+.workflow-debug-row:hover, .workflow-debug-row:focus-visible { background:#edf5ff; }
+.workflow-debug-row span { min-width:0; overflow-wrap:anywhere; }
+.workflow-debug-row strong, .workflow-debug-row small, .workflow-debug-row code { display:block; }
+.workflow-debug-row small { margin:3px 0; color:#52657a; }
+.workflow-debug-row code { font-size:10px; }
+.workflow-debug-footer { border-top:1px solid #e2e8f0; padding:8px; font-size:10px; color:#64748b; }
+@media(max-width:850px) { .workflow-debug-layout { flex-direction:column; } .workflow-debug-inspector { width:100%; flex:0 0 210px; border-left:0; border-top:1px solid #dbe3ed; } }
+
+/* Increment 67: isolated, viewport-sized SP workspace. No changes to data-source behavior. */
+.rnlcs-sp-modal-backdrop { position:fixed; inset:0; z-index:1100; background:rgba(12,24,43,.65); display:flex; align-items:center; justify-content:center; padding:18px; }
+.rnlcs-sp-modal { width:min(1040px,100%); max-height:min(92vh,960px); display:flex; flex-direction:column; background:var(--bs-body-bg,#fff); color:var(--bs-body-color,#222); border-radius:12px; box-shadow:0 20px 70px rgba(0,0,0,.28); overflow:hidden; }
+.rnlcs-sp-modal-head,.rnlcs-sp-modal-foot { padding:12px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-shrink:0; }
+.rnlcs-sp-modal-head { border-bottom:1px solid var(--bs-border-color,#ddd); }
+.rnlcs-sp-modal-foot { border-top:1px solid var(--bs-border-color,#ddd); }
+.rnlcs-sp-modal-tabs { display:flex; flex-wrap:wrap; gap:8px; padding:10px 18px; border-bottom:1px solid var(--bs-border-color,#ddd); }
+.rnlcs-sp-modal-content { padding:16px 18px; overflow-y:auto; flex:1; min-height:0; }
+.rnlcs-sp-modal-content .ds-row { max-width:none; }
+.rnlcs-sp-modal-content pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+@media(max-width:600px) { .rnlcs-sp-modal-backdrop {padding:0;} .rnlcs-sp-modal {height:100dvh;max-height:100dvh;border-radius:0;} .rnlcs-sp-modal-head,.rnlcs-sp-modal-foot,.rnlcs-sp-modal-content {padding:12px;} }
+
+/* Details from stored procedure: test values for the procedure's parameters, wrapping beside the Run button. */
+.detail-gen-params {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.detail-gen-params .form-control {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+.ds-automatch {
+  font-size: 12px;
+  color: var(--bs-success, #198754);
+  margin: 4px 0;
+}
+
+/* Component palette: library version line above the Basic / Data / Layout groups. */
+.palette-library {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--cb-heading, #0f2547);
+  padding: 0.45rem 0.6rem 0;
+}

@@ -1,0 +1,29 @@
+/* Increment 89: Screen Designer and Preview fit a laptop screen (1366 x 768): compact controls, phone sized to the window. */
+.preview-layout { grid-template-columns: minmax(0, 1fr) 290px; gap: 0.75rem; }
+.preview-stage { padding: 0.6rem 0.75rem; }
+.preview-toolbar { gap: 0.5rem 0.75rem; margin-bottom: 0.45rem; }
+.preview-field { font-size: 0.78rem; gap: 0.3rem; }
+.preview-field .form-select { min-width: 0; max-width: 200px; font-size: 0.8rem; padding-top: 0.2rem; padding-bottom: 0.2rem; }
+.preview-toolbar .btn-sm { font-size: 0.78rem; padding: 0.2rem 0.55rem; }
+.preview-info { font-size: 0.74rem; color: var(--cb-muted, #5f6f86); margin-bottom: 0.35rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.preview-viewport { padding: 0.6rem; }
+.preview-stage .alert { font-size: 0.78rem; padding: 0.3rem 0.6rem; margin-bottom: 0.4rem; }
+.preview-side { max-height: calc(100vh - 150px); min-height: 360px; font-size: 0.82rem; }
+/* Screen Designer: the phone fills the canvas height; on short screens it is drawn smaller (see DesignerWorkspace). */
+.designer-workspace.designer-flex-layout { height: max(440px, calc(100vh - 205px)); }
+.designer-flex-layout .canvas-viewport { padding: 0.6rem; }
+.designer-flex-layout .canvas-viewport .device-frame { border-width: 6px; border-radius: 22px; }
+.designer-flex-layout .canvas-viewport .device-header { height: 44px; font-size: 0.95rem; }
+@media (max-width: 1440px) {
+  .preview-layout { grid-template-columns: minmax(0, 1fr) 255px; }
+  .preview-field .form-select { max-width: 150px; }
+}
+@media (max-height: 820px) {
+  /* Laptop: the designer fills the window down to its bottom edge (save comment and API Inspector are below). */
+  .designer-workspace.designer-flex-layout { height: max(420px, calc(100vh - 128px)); min-height: 420px; }
+  .app-breadcrumb { margin-bottom: 0.15rem; }
+  .page-header { margin-bottom: 0.5rem; }
+  .page-header h1 { font-size: 1.15rem; }
+}
+.designer-flex-layout .canvas-viewport .device-space { margin: 0 auto; }
+.designer-flex-layout .canvas-viewport .device-space > .device-frame { margin: 0; }

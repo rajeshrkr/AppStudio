@@ -1,0 +1,712 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Register Visitor",
+    "routeName": "register",
+    "isInitial": false,
+    "parameters": [],
+    "events": {
+      "onLoad": "wf_rgload01",
+      "onFocus": null
+    },
+    "background": {
+      "color": "#f4f7fb"
+    }
+  },
+  "variables": [
+    {
+      "id": "var_gateId",
+      "type": "number",
+      "defaultValue": null
+    },
+    {
+      "id": "var_locationId",
+      "type": "number",
+      "defaultValue": null
+    },
+    {
+      "id": "var_passId",
+      "type": "number",
+      "defaultValue": null
+    },
+    {
+      "id": "var_passNo",
+      "type": "string",
+      "defaultValue": ""
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "bnd_rgemps01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_Visitor_EmployeeList_sp",
+      "inputs": [],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_rghost01",
+            "property": "options"
+          }
+        }
+      ],
+      "loadOn": "manual"
+    },
+    {
+      "id": "bnd_rgmast01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_Visitor_NavigationMasters_sp",
+      "inputs": [],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_rggate01",
+            "property": "options"
+          }
+        },
+        {
+          "resultSet": 1,
+          "path": "$",
+          "target": {
+            "component": "cmp_rgdest01",
+            "property": "options"
+          }
+        }
+      ],
+      "loadOn": "manual"
+    },
+    {
+      "id": "bnd_rgrout01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_Visitor_RoutePreview_sp",
+      "inputs": [
+        {
+          "param": "GateID",
+          "from": {
+            "type": "variable",
+            "id": "var_gateId"
+          }
+        },
+        {
+          "param": "LocationID",
+          "from": {
+            "type": "variable",
+            "id": "var_locationId"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$[0].RoutePoints",
+          "target": {
+            "component": "cmp_rgmap001",
+            "property": "routePoints"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].GateName",
+          "target": {
+            "component": "cmp_rgmap001",
+            "property": "originLabel"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].LocationName",
+          "target": {
+            "component": "cmp_rgmap001",
+            "property": "destinationLabel"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].Instructions",
+          "target": {
+            "component": "cmp_rginst01",
+            "property": "text"
+          }
+        }
+      ],
+      "loadOn": "manual"
+    },
+    {
+      "id": "bnd_rgcrea01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_Visitor_CreatePass_sp",
+      "inputs": [
+        {
+          "param": "VisitorName",
+          "from": {
+            "type": "component",
+            "id": "cmp_rgname01",
+            "property": "value"
+          }
+        },
+        {
+          "param": "MobileNo",
+          "from": {
+            "type": "component",
+            "id": "cmp_rgmob001",
+            "property": "value"
+          }
+        },
+        {
+          "param": "EmployeeID",
+          "from": {
+            "type": "component",
+            "id": "cmp_rghost01",
+            "property": "value"
+          }
+        },
+        {
+          "param": "Purpose",
+          "from": {
+            "type": "component",
+            "id": "cmp_rgpurp01",
+            "property": "value"
+          }
+        },
+        {
+          "param": "CreatedBy",
+          "from": {
+            "type": "formula",
+            "expr": "app.userCode"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    },
+    {
+      "id": "bnd_rgasgn01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_Visitor_AssignNavigation_sp",
+      "inputs": [
+        {
+          "param": "PassID",
+          "from": {
+            "type": "variable",
+            "id": "var_passId"
+          }
+        },
+        {
+          "param": "GateID",
+          "from": {
+            "type": "variable",
+            "id": "var_gateId"
+          }
+        },
+        {
+          "param": "LocationID",
+          "from": {
+            "type": "variable",
+            "id": "var_locationId"
+          }
+        },
+        {
+          "param": "UserCode",
+          "from": {
+            "type": "formula",
+            "expr": "app.userCode"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_rgintr01",
+      "type": "Text",
+      "name": "introText",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Fill in the visitor and the host, then choose where they enter and where they go.",
+        "variant": "caption"
+      },
+      "style": {
+        "marginBottom": 4
+      }
+    },
+    {
+      "id": "cmp_rgvis001",
+      "type": "Container",
+      "name": "visitorSection",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "style": {
+        "borderRadius": 14,
+        "paddingVertical": 12,
+        "paddingHorizontal": 14,
+        "backgroundColor": "#ffffff"
+      },
+      "children": [
+        {
+          "id": "cmp_rgvis0h1",
+          "type": "Text",
+          "name": "visitorSectionTitle",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Visitor",
+            "variant": "heading3",
+            "icon": "person-vcard",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_rgname01",
+          "type": "TextBox",
+          "name": "nameBox",
+          "masterComponentId": "__MASTER_TextBox__",
+          "props": {
+            "label": "Full name",
+            "placeholder": "As on the ID card",
+            "inputType": "text",
+            "required": true,
+            "maxLength": 120,
+            "icon": "person",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_rgmob001",
+          "type": "TextBox",
+          "name": "mobileBox",
+          "masterComponentId": "__MASTER_TextBox__",
+          "props": {
+            "label": "Mobile number",
+            "placeholder": "10-digit mobile number",
+            "inputType": "phone",
+            "required": true,
+            "minLength": 10,
+            "maxLength": 10,
+            "pattern": "^[6-9][0-9]{9}$",
+            "icon": "phone",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_rgpurp01",
+          "type": "TextBox",
+          "name": "purposeBox",
+          "masterComponentId": "__MASTER_TextBox__",
+          "props": {
+            "label": "Purpose of visit",
+            "placeholder": "e.g. Vendor meeting, interview, audit",
+            "inputType": "text",
+            "required": true,
+            "maxLength": 250,
+            "icon": "briefcase",
+            "iconPosition": "left"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_rghst001",
+      "type": "Container",
+      "name": "hostSection",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "style": {
+        "borderRadius": 14,
+        "paddingVertical": 12,
+        "paddingHorizontal": 14,
+        "backgroundColor": "#ffffff"
+      },
+      "children": [
+        {
+          "id": "cmp_rghst0h1",
+          "type": "Text",
+          "name": "hostSectionTitle",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Host",
+            "variant": "heading3",
+            "icon": "person-check",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_rghost01",
+          "type": "Dropdown",
+          "name": "hostPicker",
+          "masterComponentId": "__MASTER_Dropdown__",
+          "props": {
+            "label": "Whom are they meeting?",
+            "placeholder": "Select employee",
+            "options": {
+              "source": "static",
+              "items": []
+            },
+            "valueField": "EmployeeID",
+            "displayField": "EmployeeName",
+            "searchable": true,
+            "required": true,
+            "icon": "person-badge",
+            "iconPosition": "left"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_rgrte001",
+      "type": "Container",
+      "name": "routeSection",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "style": {
+        "borderRadius": 14,
+        "paddingVertical": 12,
+        "paddingHorizontal": 14,
+        "backgroundColor": "#ffffff"
+      },
+      "children": [
+        {
+          "id": "cmp_rgrte0h1",
+          "type": "Text",
+          "name": "routeSectionTitle",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Entry and destination",
+            "variant": "heading3",
+            "icon": "signpost-split",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_rggate01",
+          "type": "Dropdown",
+          "name": "gatePicker",
+          "masterComponentId": "__MASTER_Dropdown__",
+          "props": {
+            "label": "Entry gate",
+            "placeholder": "Select gate",
+            "options": {
+              "source": "static",
+              "items": []
+            },
+            "valueField": "GateID",
+            "displayField": "GateName",
+            "required": true,
+            "icon": "door-open",
+            "iconPosition": "left"
+          },
+          "events": {
+            "onChange": "wf_rggate01"
+          }
+        },
+        {
+          "id": "cmp_rgdest01",
+          "type": "Dropdown",
+          "name": "destinationPicker",
+          "masterComponentId": "__MASTER_Dropdown__",
+          "props": {
+            "label": "Destination",
+            "placeholder": "Select building",
+            "options": {
+              "source": "static",
+              "items": []
+            },
+            "valueField": "LocationID",
+            "displayField": "LocationName",
+            "required": true,
+            "icon": "building",
+            "iconPosition": "left"
+          },
+          "events": {
+            "onChange": "wf_rgdest01"
+          }
+        },
+        {
+          "id": "cmp_rgmap001",
+          "type": "IndoorNavigationMap",
+          "name": "routeMap",
+          "masterComponentId": "__MASTER_IndoorNavigationMap__",
+          "props": {
+            "title": "Route preview",
+            "mapUrl": "",
+            "originLabel": "Entry gate",
+            "destinationLabel": "Destination",
+            "height": 220,
+            "markers": [],
+            "routePoints": []
+          }
+        },
+        {
+          "id": "cmp_rginst01",
+          "type": "Text",
+          "name": "instructionsText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "caption",
+            "icon": "info-circle",
+            "iconPosition": "left"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_rgbar001",
+      "type": "Container",
+      "name": "bottomBar",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false,
+        "dock": "bottom"
+      },
+      "children": [
+        {
+          "id": "cmp_rgsave01",
+          "type": "Button",
+          "name": "createButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "Create visitor pass",
+            "variant": "primary",
+            "fullWidth": true,
+            "icon": "person-check-fill"
+          },
+          "events": {
+            "onPress": "wf_rgsave01"
+          }
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_rgload01",
+      "name": "Load hosts and gates",
+      "start": "act_rgauth01",
+      "nodes": [
+        {
+          "id": "act_rgauth01",
+          "action": "Condition",
+          "args": {
+            "expr": "isEmpty(app.userCode)"
+          },
+          "nextTrue": "act_rgauth02",
+          "nextFalse": "act_rgload01"
+        },
+        {
+          "id": "act_rgauth02",
+          "action": "Navigate",
+          "args": {
+            "routeName": "login",
+            "mode": "reset",
+            "params": {}
+          }
+        },
+        {
+          "id": "act_rgload01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_rgemps01"
+          },
+          "onError": "act_rglerr01",
+          "next": "act_rgload02"
+        },
+        {
+          "id": "act_rgload02",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_rgmast01"
+          },
+          "onError": "act_rglerr01"
+        },
+        {
+          "id": "act_rglerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Lists not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_rggate01",
+      "name": "Gate chosen",
+      "start": "act_rggset01",
+      "nodes": [
+        {
+          "id": "act_rggset01",
+          "action": "SetVariable",
+          "args": {
+            "variable": "var_gateId",
+            "value": {
+              "type": "eventArg",
+              "path": "value"
+            }
+          },
+          "next": "act_rggchk01"
+        },
+        {
+          "id": "act_rggchk01",
+          "action": "Condition",
+          "args": {
+            "expr": "not isEmpty(vars.gateId) and not isEmpty(vars.locationId)"
+          },
+          "nextTrue": "act_rggref01"
+        },
+        {
+          "id": "act_rggref01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_rgrout01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_rgdest01",
+      "name": "Destination chosen",
+      "start": "act_rgdset01",
+      "nodes": [
+        {
+          "id": "act_rgdset01",
+          "action": "SetVariable",
+          "args": {
+            "variable": "var_locationId",
+            "value": {
+              "type": "eventArg",
+              "path": "value"
+            }
+          },
+          "next": "act_rgdchk01"
+        },
+        {
+          "id": "act_rgdchk01",
+          "action": "Condition",
+          "args": {
+            "expr": "not isEmpty(vars.gateId) and not isEmpty(vars.locationId)"
+          },
+          "nextTrue": "act_rgdref01"
+        },
+        {
+          "id": "act_rgdref01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_rgrout01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_rgsave01",
+      "name": "Create visitor pass",
+      "start": "act_rgval001",
+      "nodes": [
+        {
+          "id": "act_rgval001",
+          "action": "Validate",
+          "args": {},
+          "next": "act_rgcall01",
+          "onError": "act_rgvmsg01"
+        },
+        {
+          "id": "act_rgvmsg01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "toast",
+            "message": "Fill in the visitor, the host, the entry gate and the destination."
+          }
+        },
+        {
+          "id": "act_rgcall01",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_rgcrea01",
+            "onSuccess": "none",
+            "onFailure": "alert",
+            "failureTitle": "Pass not created"
+          },
+          "next": "act_rgset001"
+        },
+        {
+          "id": "act_rgset001",
+          "action": "SetVariable",
+          "args": {
+            "variable": "var_passId",
+            "value": {
+              "type": "response",
+              "path": "$.resultSets[0].rows[0].PassID"
+            }
+          },
+          "next": "act_rgset002"
+        },
+        {
+          "id": "act_rgset002",
+          "action": "SetVariable",
+          "args": {
+            "variable": "var_passNo",
+            "value": {
+              "type": "response",
+              "path": "$.resultSets[0].rows[0].PassNo"
+            }
+          },
+          "next": "act_rgcall02"
+        },
+        {
+          "id": "act_rgcall02",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_rgasgn01",
+            "onSuccess": "none",
+            "onFailure": "alert",
+            "failureTitle": "Route not assigned"
+          },
+          "next": "act_rgmsg001"
+        },
+        {
+          "id": "act_rgmsg001",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "toast",
+            "message": {
+              "type": "formula",
+              "expr": "'Visitor pass ' + vars.passNo + ' created.'"
+            }
+          },
+          "next": "act_rgnav001"
+        },
+        {
+          "id": "act_rgnav001",
+          "action": "Navigate",
+          "args": {
+            "routeName": "pass",
+            "mode": "replace",
+            "params": {
+              "passId": {
+                "type": "variable",
+                "id": "var_passId"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "rnlcs-generator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "React Native Low-Code Studio - Design JSON validator and deterministic Expo generator",
+  "main": "src/index.js",
+  "bin": {
+    "rnlcs-generate": "bin/generate.js"
+  },
+  "scripts": {
+    "test": "jest --runInBand",
+    "generate:sample": "node bin/generate.js --input ../samples/demo-project.json --out ../generated-artifacts"
+  },
+  "dependencies": {
+    "bootstrap-icons": "^1.13.2",
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "jest": "^25.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ]
+  }
+}

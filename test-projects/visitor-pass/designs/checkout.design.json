@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Security · Gate Out",
+    "routeName": "visitor-checkout",
+    "isInitial": false,
+    "parameters": [],
+    "events": {
+      "onLoad": null,
+      "onFocus": null
+    }
+  },
+  "variables": [],
+  "components": [
+    {
+      "id": "title",
+      "type": "Text",
+      "name": "heading",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Security · Gate Out",
+        "variant": "heading1"
+      }
+    },
+    {
+      "id": "passId",
+      "type": "TextBox",
+      "name": "passId",
+      "masterComponentId": "__MASTER_TextBox__",
+      "props": {
+        "label": "Visitor Pass ID",
+        "placeholder": "Visitor Pass ID"
+      }
+    },
+    {
+      "id": "securityCode",
+      "type": "TextBox",
+      "name": "securityCode",
+      "masterComponentId": "__MASTER_TextBox__",
+      "props": {
+        "label": "Security user code",
+        "placeholder": "Security user code"
+      }
+    },
+    {
+      "id": "btn_out",
+      "type": "Button",
+      "name": "btn_out",
+      "masterComponentId": "__MASTER_Button__",
+      "props": {
+        "text": "Confirm Gate Out",
+        "variant": "primary",
+        "fullWidth": true
+      },
+      "events": {
+        "onPress": "wf_out"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "ds_out",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_Visitor_Transition_sp",
+      "inputs": [
+        {
+          "param": "PassID",
+          "from": {
+            "type": "component",
+            "id": "passId",
+            "property": "value"
+          }
+        },
+        {
+          "param": "Action",
+          "from": {
+            "type": "literal",
+            "value": "GATE_OUT"
+          }
+        },
+        {
+          "param": "UserCode",
+          "from": {
+            "type": "component",
+            "id": "securityCode",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_out",
+      "name": "Confirm Gate Out",
+      "start": "call",
+      "nodes": [
+        {
+          "id": "call",
+          "action": "CallDataSource",
+          "args": {
+            "dataSourceId": "ds_out"
+          },
+          "next": "ok",
+          "onError": "err"
+        },
+        {
+          "id": "ok",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "toast",
+            "message": "Request completed. Refresh the visitor list to view updated status."
+          }
+        },
+        {
+          "id": "err",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Request failed",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

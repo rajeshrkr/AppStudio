@@ -1,0 +1,4038 @@
+{
+  "$comment": "SINGLE SOURCE OF TRUTH for components (FRD V2.8 \u00a7B6 + CR-002). Used by the Studio palette, property panel, style editor and canvas, by the server validator and by the generator. Change a component here, not in the consumers.",
+  "catalogVersion": "1.4",
+  "styleGroups": {
+    "layout": {
+      "label": "Size & position",
+      "properties": [
+        "width",
+        "height",
+        "alignSelf"
+      ]
+    },
+    "spacing": {
+      "label": "Spacing",
+      "properties": [
+        "marginTop",
+        "marginBottom",
+        "marginHorizontal",
+        "paddingVertical",
+        "paddingHorizontal"
+      ]
+    },
+    "background": {
+      "label": "Background",
+      "properties": [
+        "backgroundColor"
+      ]
+    },
+    "border": {
+      "label": "Border",
+      "properties": [
+        "borderColor",
+        "borderWidth",
+        "borderRadius"
+      ]
+    },
+    "text": {
+      "label": "Text",
+      "properties": [
+        "color",
+        "fontSize",
+        "fontWeight",
+        "textAlign"
+      ]
+    },
+    "placeholder": {
+      "label": "Placeholder",
+      "properties": [
+        "placeholderColor"
+      ]
+    }
+  },
+  "styleProperties": {
+    "width": {
+      "label": "Width",
+      "editor": "size",
+      "min": 20,
+      "max": 1200,
+      "keywords": [
+        "auto",
+        "100%",
+        "75%",
+        "50%",
+        "25%"
+      ]
+    },
+    "height": {
+      "label": "Height",
+      "editor": "number",
+      "min": 20,
+      "max": 1200,
+      "unit": "dp"
+    },
+    "alignSelf": {
+      "label": "Align",
+      "editor": "select",
+      "options": [
+        "auto",
+        "flex-start",
+        "center",
+        "flex-end",
+        "stretch"
+      ]
+    },
+    "marginTop": {
+      "label": "Margin top",
+      "editor": "number",
+      "min": 0,
+      "max": 64,
+      "unit": "dp"
+    },
+    "marginBottom": {
+      "label": "Margin bottom",
+      "editor": "number",
+      "min": 0,
+      "max": 64,
+      "unit": "dp"
+    },
+    "marginHorizontal": {
+      "label": "Margin left/right",
+      "editor": "number",
+      "min": 0,
+      "max": 64,
+      "unit": "dp"
+    },
+    "paddingVertical": {
+      "label": "Padding top/bottom",
+      "editor": "number",
+      "min": 0,
+      "max": 64,
+      "unit": "dp"
+    },
+    "paddingHorizontal": {
+      "label": "Padding left/right",
+      "editor": "number",
+      "min": 0,
+      "max": 64,
+      "unit": "dp"
+    },
+    "backgroundColor": {
+      "label": "Background colour",
+      "editor": "color"
+    },
+    "borderColor": {
+      "label": "Border colour",
+      "editor": "color"
+    },
+    "borderWidth": {
+      "label": "Border width",
+      "editor": "number",
+      "min": 0,
+      "max": 8,
+      "unit": "dp"
+    },
+    "borderRadius": {
+      "label": "Corner radius",
+      "editor": "number",
+      "min": 0,
+      "max": 999,
+      "unit": "dp"
+    },
+    "color": {
+      "label": "Text colour",
+      "editor": "color"
+    },
+    "fontSize": {
+      "label": "Font size",
+      "editor": "number",
+      "min": 10,
+      "max": 40,
+      "unit": "sp"
+    },
+    "fontWeight": {
+      "label": "Font weight",
+      "editor": "select",
+      "options": [
+        "400",
+        "500",
+        "600",
+        "700"
+      ]
+    },
+    "textAlign": {
+      "label": "Text align",
+      "editor": "select",
+      "options": [
+        "left",
+        "center",
+        "right"
+      ]
+    },
+    "placeholderColor": {
+      "label": "Placeholder colour",
+      "editor": "color"
+    }
+  },
+  "inputProps": [
+    {
+      "key": "label",
+      "label": "Label",
+      "editor": "text",
+      "maxLength": 100
+    },
+    {
+      "key": "required",
+      "label": "Required",
+      "editor": "boolean",
+      "default": false
+    },
+    {
+      "key": "requiredMessage",
+      "label": "Message when empty",
+      "editor": "text",
+      "maxLength": 200
+    },
+    {
+      "key": "readOnly",
+      "label": "Read only",
+      "editor": "boolean",
+      "default": false
+    },
+    {
+      "key": "helpText",
+      "label": "Help text",
+      "editor": "text",
+      "maxLength": 200
+    },
+    {
+      "key": "validationMessage",
+      "label": "Message when invalid",
+      "editor": "text",
+      "maxLength": 200
+    }
+  ],
+  "components": {
+    "TextBox": {
+      "label": "Text Box",
+      "icon": "bi-input-cursor-text",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": true,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text",
+        "placeholder"
+      ],
+      "events": [
+        "onChange",
+        "onFocus",
+        "onBlur"
+      ],
+      "props": [
+        {
+          "key": "placeholder",
+          "label": "Placeholder",
+          "editor": "text",
+          "maxLength": 100,
+          "default": "Enter value"
+        },
+        {
+          "key": "defaultValue",
+          "label": "Default value",
+          "editor": "text",
+          "maxLength": 500
+        },
+        {
+          "key": "inputType",
+          "label": "Input type",
+          "editor": "select",
+          "options": [
+            "text",
+            "number",
+            "email",
+            "phone",
+            "password",
+            "multiline"
+          ],
+          "default": "text"
+        },
+        {
+          "key": "maxLength",
+          "label": "Max length",
+          "editor": "number",
+          "min": 1,
+          "max": 4000
+        },
+        {
+          "key": "minLength",
+          "label": "Min length",
+          "editor": "number",
+          "min": 0,
+          "max": 4000
+        },
+        {
+          "key": "pattern",
+          "label": "Pattern (regex)",
+          "editor": "text",
+          "maxLength": 200
+        },
+        {
+          "key": "matchField",
+          "label": "Must match field",
+          "editor": "componentRef",
+          "refTypes": [
+            "TextBox"
+          ]
+        },
+        {
+          "key": "min",
+          "label": "Min value",
+          "editor": "number"
+        },
+        {
+          "key": "max",
+          "label": "Max value",
+          "editor": "number"
+        },
+        {
+          "key": "icon",
+          "label": "Icon (optional)",
+          "editor": "icon"
+        },
+        {
+          "key": "iconPosition",
+          "label": "Icon position",
+          "editor": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "left"
+        }
+      ],
+      "defaults": {
+        "label": "Text Box"
+      }
+    },
+    "Dropdown": {
+      "label": "Dropdown",
+      "icon": "bi-menu-button-wide",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": true,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onChange"
+      ],
+      "props": [
+        {
+          "key": "placeholder",
+          "label": "Placeholder",
+          "editor": "text",
+          "maxLength": 100,
+          "default": "Select..."
+        },
+        {
+          "key": "options",
+          "label": "Options",
+          "editor": "optionsList",
+          "required": true,
+          "default": {
+            "source": "static",
+            "items": [
+              {
+                "value": "1",
+                "label": "Option 1"
+              },
+              {
+                "value": "2",
+                "label": "Option 2"
+              }
+            ]
+          }
+        },
+        {
+          "key": "valueField",
+          "label": "Value field",
+          "editor": "text",
+          "default": "value"
+        },
+        {
+          "key": "displayField",
+          "label": "Display field",
+          "editor": "text",
+          "default": "label"
+        },
+        {
+          "key": "searchable",
+          "label": "Searchable",
+          "editor": "boolean",
+          "default": false
+        },
+        {
+          "key": "icon",
+          "label": "Icon (optional)",
+          "editor": "icon"
+        },
+        {
+          "key": "iconPosition",
+          "label": "Icon position",
+          "editor": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "left"
+        }
+      ],
+      "defaults": {
+        "label": "Dropdown"
+      }
+    },
+    "CascadingDropdown": {
+      "label": "Cascading Dropdown",
+      "icon": "bi-diagram-2",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": true,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onChange"
+      ],
+      "props": [
+        {
+          "key": "parentId",
+          "label": "Parent dropdown",
+          "editor": "componentRef",
+          "refTypes": [
+            "Dropdown",
+            "CascadingDropdown"
+          ],
+          "required": true
+        },
+        {
+          "key": "placeholder",
+          "label": "Placeholder",
+          "editor": "text",
+          "maxLength": 100,
+          "default": "Select..."
+        },
+        {
+          "key": "options",
+          "label": "Options (with parent value)",
+          "editor": "optionsList",
+          "withParent": true,
+          "required": true,
+          "default": {
+            "source": "static",
+            "items": [
+              {
+                "value": "1a",
+                "label": "Child 1",
+                "parentValue": "1"
+              },
+              {
+                "value": "2a",
+                "label": "Child 2",
+                "parentValue": "2"
+              }
+            ]
+          }
+        },
+        {
+          "key": "valueField",
+          "label": "Value field",
+          "editor": "text",
+          "default": "value"
+        },
+        {
+          "key": "displayField",
+          "label": "Display field",
+          "editor": "text",
+          "default": "label"
+        },
+        {
+          "key": "parentParam",
+          "label": "Parent parameter name",
+          "editor": "text",
+          "maxLength": 100
+        },
+        {
+          "key": "clearOnParentChange",
+          "label": "Clear when parent changes",
+          "editor": "boolean",
+          "default": true
+        },
+        {
+          "key": "searchable",
+          "label": "Searchable",
+          "editor": "boolean",
+          "default": false
+        }
+      ],
+      "defaults": {
+        "label": "Cascading Dropdown"
+      }
+    },
+    "DisplayField": {
+      "label": "Display Field",
+      "icon": "bi-card-text",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onPress"
+      ],
+      "props": [
+        {
+          "key": "label",
+          "label": "Label",
+          "editor": "text",
+          "maxLength": 100,
+          "default": "Display Field"
+        },
+        {
+          "key": "value",
+          "label": "Value",
+          "editor": "text",
+          "maxLength": 500
+        },
+        {
+          "key": "format",
+          "label": "Format",
+          "editor": "select",
+          "options": [
+            "text",
+            "number",
+            "date",
+            "currency"
+          ],
+          "default": "text"
+        },
+        {
+          "key": "prefix",
+          "label": "Prefix",
+          "editor": "text",
+          "maxLength": 20
+        },
+        {
+          "key": "suffix",
+          "label": "Suffix",
+          "editor": "text",
+          "maxLength": 20
+        },
+        {
+          "key": "emptyText",
+          "label": "Empty text",
+          "editor": "text",
+          "maxLength": 50
+        },
+        {
+          "key": "icon",
+          "label": "Icon (optional)",
+          "editor": "icon"
+        },
+        {
+          "key": "iconPosition",
+          "label": "Icon position",
+          "editor": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "left"
+        }
+      ]
+    },
+    "Text": {
+      "label": "Text / Heading",
+      "icon": "bi-fonts",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "since": "1.2",
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onPress"
+      ],
+      "variants": [
+        {
+          "label": "Heading",
+          "icon": "bi-type-h2",
+          "props": {
+            "variant": "heading2",
+            "text": "Heading"
+          }
+        },
+        {
+          "label": "Text",
+          "icon": "bi-fonts",
+          "props": {
+            "variant": "body",
+            "text": "Text"
+          }
+        }
+      ],
+      "props": [
+        {
+          "key": "text",
+          "label": "Text",
+          "editor": "textarea",
+          "maxLength": 2000,
+          "required": true,
+          "default": "Text"
+        },
+        {
+          "key": "variant",
+          "label": "Variant",
+          "editor": "select",
+          "options": [
+            "heading1",
+            "heading2",
+            "heading3",
+            "body",
+            "caption"
+          ],
+          "default": "body"
+        },
+        {
+          "key": "numberOfLines",
+          "label": "Max lines (0 = all)",
+          "editor": "number",
+          "min": 0,
+          "max": 20
+        },
+        {
+          "key": "icon",
+          "label": "Icon (optional)",
+          "editor": "icon"
+        },
+        {
+          "key": "iconPosition",
+          "label": "Icon position",
+          "editor": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "left"
+        }
+      ]
+    },
+    "Checkbox": {
+      "label": "Checkbox",
+      "icon": "bi-check-square",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": true,
+      "since": "1.2",
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onChange"
+      ],
+      "props": [
+        {
+          "key": "text",
+          "label": "Caption",
+          "editor": "text",
+          "maxLength": 200,
+          "default": "I agree"
+        },
+        {
+          "key": "defaultValue",
+          "label": "Checked by default",
+          "editor": "boolean",
+          "default": false
+        },
+        {
+          "key": "icon",
+          "label": "Icon (optional)",
+          "editor": "icon"
+        },
+        {
+          "key": "iconPosition",
+          "label": "Icon position",
+          "editor": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "left"
+        }
+      ],
+      "defaults": {
+        "label": "Confirmation"
+      }
+    },
+    "RadioGroup": {
+      "label": "Radio Button",
+      "icon": "bi-ui-radios",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": true,
+      "since": "1.2",
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onChange"
+      ],
+      "props": [
+        {
+          "key": "options",
+          "label": "Options",
+          "editor": "optionsList",
+          "default": {
+            "source": "static",
+            "items": [
+              {
+                "value": "1",
+                "label": "Option 1"
+              },
+              {
+                "value": "2",
+                "label": "Option 2"
+              }
+            ]
+          }
+        },
+        {
+          "key": "valueField",
+          "label": "Value field",
+          "editor": "text",
+          "maxLength": 60,
+          "default": "value"
+        },
+        {
+          "key": "displayField",
+          "label": "Display field",
+          "editor": "text",
+          "maxLength": 60,
+          "default": "label"
+        },
+        {
+          "key": "direction",
+          "label": "Layout",
+          "editor": "select",
+          "options": [
+            "vertical",
+            "horizontal"
+          ],
+          "default": "vertical"
+        },
+        {
+          "key": "defaultValue",
+          "label": "Default value",
+          "editor": "text",
+          "maxLength": 200
+        },
+        {
+          "key": "icon",
+          "label": "Icon (optional)",
+          "editor": "icon"
+        },
+        {
+          "key": "iconPosition",
+          "label": "Icon position",
+          "editor": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "left"
+        }
+      ],
+      "defaults": {
+        "label": "Choose one"
+      }
+    },
+    "Switch": {
+      "label": "Switch / Toggle",
+      "icon": "bi-toggle-on",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": true,
+      "since": "1.2",
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onChange"
+      ],
+      "props": [
+        {
+          "key": "text",
+          "label": "Caption",
+          "editor": "text",
+          "maxLength": 200,
+          "default": "Enabled"
+        },
+        {
+          "key": "defaultValue",
+          "label": "On by default",
+          "editor": "boolean",
+          "default": false
+        },
+        {
+          "key": "onText",
+          "label": "Text when on",
+          "editor": "text",
+          "maxLength": 30
+        },
+        {
+          "key": "offText",
+          "label": "Text when off",
+          "editor": "text",
+          "maxLength": 30
+        },
+        {
+          "key": "icon",
+          "label": "Icon (optional)",
+          "editor": "icon"
+        },
+        {
+          "key": "iconPosition",
+          "label": "Icon position",
+          "editor": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "left"
+        }
+      ]
+    },
+    "SearchBox": {
+      "label": "Search Box",
+      "icon": "bi-search",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "since": "1.2",
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text",
+        "placeholder"
+      ],
+      "events": [
+        "onChange",
+        "onSearch"
+      ],
+      "props": [
+        {
+          "key": "placeholder",
+          "label": "Placeholder",
+          "editor": "text",
+          "maxLength": 100,
+          "default": "Search..."
+        },
+        {
+          "key": "debounceMs",
+          "label": "Search after typing stops (ms)",
+          "editor": "number",
+          "min": 0,
+          "max": 2000,
+          "default": 300
+        },
+        {
+          "key": "minLength",
+          "label": "Minimum characters",
+          "editor": "number",
+          "min": 0,
+          "max": 10,
+          "default": 0
+        },
+        {
+          "key": "icon",
+          "label": "Icon (optional)",
+          "editor": "icon"
+        },
+        {
+          "key": "iconPosition",
+          "label": "Icon position",
+          "editor": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "left"
+        }
+      ]
+    },
+    "DatePicker": {
+      "label": "Date Picker",
+      "icon": "bi-calendar-event",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": true,
+      "nativeLibrary": "@react-native-community/datetimepicker",
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onChange"
+      ],
+      "props": [
+        {
+          "key": "mode",
+          "label": "Mode",
+          "editor": "select",
+          "options": [
+            "date",
+            "time",
+            "datetime"
+          ],
+          "default": "date"
+        },
+        {
+          "key": "min",
+          "label": "Earliest",
+          "editor": "text",
+          "maxLength": 30
+        },
+        {
+          "key": "max",
+          "label": "Latest",
+          "editor": "text",
+          "maxLength": 30
+        },
+        {
+          "key": "displayFormat",
+          "label": "Display format",
+          "editor": "text",
+          "maxLength": 30,
+          "default": "dd-MMM-yyyy"
+        },
+        {
+          "key": "defaultValue",
+          "label": "Default",
+          "editor": "select",
+          "options": [
+            "none",
+            "today"
+          ],
+          "default": "none"
+        },
+        {
+          "key": "icon",
+          "label": "Icon (optional)",
+          "editor": "icon"
+        },
+        {
+          "key": "iconPosition",
+          "label": "Icon position",
+          "editor": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "left"
+        }
+      ],
+      "defaults": {
+        "label": "Date"
+      },
+      "variants": [
+        {
+          "label": "Date Picker",
+          "icon": "bi-calendar-event",
+          "props": {
+            "mode": "date"
+          }
+        },
+        {
+          "label": "Time Picker",
+          "icon": "bi-clock",
+          "props": {
+            "mode": "time"
+          }
+        }
+      ]
+    },
+    "FileUpload": {
+      "label": "File Upload",
+      "icon": "bi-cloud-arrow-up",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": true,
+      "nativeLibrary": "expo-document-picker, expo-image-picker",
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onUploaded",
+        "onError"
+      ],
+      "props": [
+        {
+          "key": "allowedTypes",
+          "label": "Allowed types",
+          "editor": "stringList",
+          "default": [
+            "image/*",
+            "application/pdf"
+          ]
+        },
+        {
+          "key": "maxSizeMb",
+          "label": "Max size (MB)",
+          "editor": "number",
+          "min": 1,
+          "max": 100,
+          "default": 10
+        },
+        {
+          "key": "maxFiles",
+          "label": "Max files",
+          "editor": "number",
+          "min": 1,
+          "max": 20,
+          "default": 1
+        },
+        {
+          "key": "uploadTarget",
+          "label": "Upload target",
+          "editor": "json",
+          "required": true,
+          "default": {
+            "kind": "rest",
+            "method": "POST",
+            "path": "/uploads"
+          }
+        }
+      ],
+      "defaults": {
+        "label": "Attachments"
+      }
+    },
+    "Map": {
+      "label": "Map",
+      "icon": "bi-geo-alt",
+      "group": "Advanced Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "nativeLibrary": "react-native-maps",
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "border"
+      ],
+      "events": [
+        "onMarkerPress",
+        "onMapPress"
+      ],
+      "props": [
+        {
+          "key": "label",
+          "label": "Label (shown above the map)",
+          "editor": "text",
+          "maxLength": 80,
+          "default": ""
+        },
+        {
+          "key": "markers",
+          "label": "Markers (design-time sample; fill from a stored procedure in the Data tab: one row per place)",
+          "editor": "json",
+          "default": [
+            {
+              "Title": "Head office",
+              "Subtitle": "Anna Salai, Chennai",
+              "Latitude": 13.0604,
+              "Longitude": 80.2496,
+              "Color": "blue"
+            },
+            {
+              "Title": "Warehouse",
+              "Subtitle": "Ambattur",
+              "Latitude": 13.1143,
+              "Longitude": 80.1548,
+              "Color": "green"
+            },
+            {
+              "Title": "Site visit",
+              "Subtitle": "Guindy",
+              "Latitude": 13.0067,
+              "Longitude": 80.2206,
+              "Color": "red"
+            }
+          ]
+        },
+        {
+          "key": "latitudeField",
+          "label": "Latitude column",
+          "editor": "text",
+          "maxLength": 64,
+          "default": "Latitude"
+        },
+        {
+          "key": "longitudeField",
+          "label": "Longitude column",
+          "editor": "text",
+          "maxLength": 64,
+          "default": "Longitude"
+        },
+        {
+          "key": "titleField",
+          "label": "Title column",
+          "editor": "text",
+          "maxLength": 64,
+          "default": "Title"
+        },
+        {
+          "key": "subtitleField",
+          "label": "Subtitle column",
+          "editor": "text",
+          "maxLength": 64,
+          "default": "Subtitle"
+        },
+        {
+          "key": "colorField",
+          "label": "Colour column (red, green, blue, orange, purple, grey or #RRGGBB)",
+          "editor": "text",
+          "maxLength": 64,
+          "default": "Color"
+        },
+        {
+          "key": "fitToMarkers",
+          "label": "Open around all markers",
+          "editor": "boolean",
+          "default": true
+        },
+        {
+          "key": "latitude",
+          "label": "Centre latitude (when not around the markers)",
+          "editor": "number",
+          "min": -90,
+          "max": 90,
+          "default": 13.0827
+        },
+        {
+          "key": "longitude",
+          "label": "Centre longitude",
+          "editor": "number",
+          "min": -180,
+          "max": 180,
+          "default": 80.2707
+        },
+        {
+          "key": "zoom",
+          "label": "Zoom (2 country \u2026 18 street)",
+          "editor": "number",
+          "min": 2,
+          "max": 18,
+          "default": 12
+        },
+        {
+          "key": "showUserLocation",
+          "label": "Show my location (asks for location permission)",
+          "editor": "boolean",
+          "default": false
+        },
+        {
+          "key": "mapType",
+          "label": "Map type",
+          "editor": "select",
+          "options": [
+            "standard",
+            "satellite",
+            "hybrid"
+          ],
+          "default": "standard"
+        },
+        {
+          "key": "height",
+          "label": "Height (px)",
+          "editor": "number",
+          "min": 120,
+          "max": 900,
+          "default": 280
+        }
+      ],
+      "defaults": {
+        "label": ""
+      }
+    },
+    "ListBox": {
+      "label": "List Box",
+      "icon": "bi-list-ul",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": true,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onChange",
+        "onItemPress"
+      ],
+      "props": [
+        {
+          "key": "items",
+          "label": "Items",
+          "editor": "optionsList",
+          "required": true,
+          "default": {
+            "source": "static",
+            "items": [
+              {
+                "value": "a",
+                "label": "Item A"
+              },
+              {
+                "value": "b",
+                "label": "Item B"
+              },
+              {
+                "value": "c",
+                "label": "Item C"
+              }
+            ]
+          }
+        },
+        {
+          "key": "valueField",
+          "label": "Value field",
+          "editor": "text",
+          "default": "value"
+        },
+        {
+          "key": "displayField",
+          "label": "Display field",
+          "editor": "text",
+          "default": "label"
+        },
+        {
+          "key": "selection",
+          "label": "Selection",
+          "editor": "select",
+          "options": [
+            "single",
+            "multiple"
+          ],
+          "default": "single"
+        },
+        {
+          "key": "minSelections",
+          "label": "Min selections",
+          "editor": "number",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "key": "maxSelections",
+          "label": "Max selections",
+          "editor": "number",
+          "min": 1,
+          "max": 100
+        },
+        {
+          "key": "icon",
+          "label": "Icon (optional)",
+          "editor": "icon"
+        },
+        {
+          "key": "iconPosition",
+          "label": "Icon position",
+          "editor": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "left"
+        }
+      ],
+      "defaults": {
+        "label": "List Box"
+      }
+    },
+    "Button": {
+      "label": "Button",
+      "icon": "bi-hand-index-thumb",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onPress"
+      ],
+      "props": [
+        {
+          "key": "text",
+          "label": "Text",
+          "editor": "text",
+          "maxLength": 60,
+          "required": true,
+          "default": "Button"
+        },
+        {
+          "key": "variant",
+          "label": "Variant",
+          "editor": "select",
+          "options": [
+            "primary",
+            "secondary",
+            "danger"
+          ],
+          "default": "primary"
+        },
+        {
+          "key": "icon",
+          "label": "Icon name",
+          "editor": "icon"
+        },
+        {
+          "key": "fullWidth",
+          "label": "Full width",
+          "editor": "boolean",
+          "default": false
+        },
+        {
+          "key": "iconPosition",
+          "label": "Icon position",
+          "editor": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "left"
+        }
+      ]
+    },
+    "Image": {
+      "label": "Image",
+      "icon": "bi-image",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "since": "1.2",
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border"
+      ],
+      "events": [
+        "onPress"
+      ],
+      "props": [
+        {
+          "key": "source",
+          "label": "Picture",
+          "editor": "text",
+          "maxLength": 500,
+          "help": "From Project Resources (Data > Assets), or bound to a data source"
+        },
+        {
+          "key": "alt",
+          "label": "Description (accessibility)",
+          "editor": "text",
+          "maxLength": 200
+        },
+        {
+          "key": "aspectRatio",
+          "label": "Aspect ratio",
+          "editor": "select",
+          "options": [
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "2:1"
+          ],
+          "default": "16:9"
+        },
+        {
+          "key": "resizeMode",
+          "label": "Fit",
+          "editor": "select",
+          "options": [
+            "cover",
+            "contain",
+            "stretch",
+            "center"
+          ],
+          "default": "cover"
+        },
+        {
+          "key": "icon",
+          "label": "Icon (optional)",
+          "editor": "icon"
+        },
+        {
+          "key": "iconPosition",
+          "label": "Icon position",
+          "editor": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "left"
+        }
+      ]
+    },
+    "Icon": {
+      "label": "Icon",
+      "icon": "bi-emoji-smile",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "since": "1.2",
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onPress"
+      ],
+      "props": [
+        {
+          "key": "name",
+          "label": "Icon",
+          "editor": "icon",
+          "required": true,
+          "default": "star-fill"
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "editor": "number",
+          "min": 12,
+          "max": 96,
+          "default": 24
+        },
+        {
+          "key": "label",
+          "label": "Description (accessibility)",
+          "editor": "text",
+          "maxLength": 100
+        }
+      ]
+    },
+    "DataGrid": {
+      "label": "Table / Data Grid",
+      "icon": "bi-table",
+      "group": "Data Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "border"
+      ],
+      "events": [
+        "onRowSelect",
+        "onRowAction",
+        "onCellChange",
+        "onSave",
+        "onLoad"
+      ],
+      "props": [
+        {
+          "key": "columns",
+          "label": "Columns",
+          "editor": "columns",
+          "required": true,
+          "default": [
+            {
+              "field": "name",
+              "header": "Name",
+              "type": "text",
+              "width": 140
+            },
+            {
+              "field": "status",
+              "header": "Status",
+              "type": "text",
+              "width": 100
+            }
+          ]
+        },
+        {
+          "key": "mode",
+          "label": "Mode",
+          "editor": "select",
+          "options": [
+            "readOnly",
+            "editable"
+          ],
+          "default": "readOnly"
+        },
+        {
+          "key": "editStyle",
+          "label": "Edit style",
+          "editor": "select",
+          "options": [
+            "inline",
+            "rowForm"
+          ]
+        },
+        {
+          "key": "saveMode",
+          "label": "Save mode",
+          "editor": "select",
+          "options": [
+            "perRow",
+            "batch"
+          ]
+        },
+        {
+          "key": "paging",
+          "label": "Page size",
+          "editor": "pageSize",
+          "default": {
+            "pageSize": 20
+          }
+        },
+        {
+          "key": "rowActions",
+          "label": "Row actions",
+          "editor": "rowActions",
+          "default": []
+        },
+        {
+          "key": "rowKey",
+          "label": "Row key field",
+          "editor": "text",
+          "maxLength": 100
+        },
+        {
+          "key": "rows",
+          "label": "Rows from formula (e.g. app.cart)",
+          "editor": "listFormula"
+        },
+        {
+          "key": "emptyText",
+          "label": "Empty text",
+          "editor": "text",
+          "maxLength": 100,
+          "default": "No records found."
+        }
+      ]
+    },
+    "MetricCard": {
+      "label": "KPI / Metric Card",
+      "icon": "bi-speedometer2",
+      "group": "Data Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "since": "1.2",
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onPress"
+      ],
+      "props": [
+        {
+          "key": "title",
+          "label": "Title",
+          "editor": "text",
+          "maxLength": 100,
+          "required": true,
+          "default": "Open orders"
+        },
+        {
+          "key": "value",
+          "label": "Value",
+          "editor": "text",
+          "maxLength": 100,
+          "default": "0"
+        },
+        {
+          "key": "format",
+          "label": "Format",
+          "editor": "select",
+          "options": [
+            "text",
+            "number",
+            "currency",
+            "percent"
+          ],
+          "default": "number"
+        },
+        {
+          "key": "prefix",
+          "label": "Prefix",
+          "editor": "text",
+          "maxLength": 10
+        },
+        {
+          "key": "suffix",
+          "label": "Suffix",
+          "editor": "text",
+          "maxLength": 10
+        },
+        {
+          "key": "icon",
+          "label": "Icon",
+          "editor": "icon",
+          "default": "graph-up"
+        },
+        {
+          "key": "trend",
+          "label": "Change (%)",
+          "editor": "number",
+          "min": -100000,
+          "max": 100000
+        },
+        {
+          "key": "trendLabel",
+          "label": "Change caption",
+          "editor": "text",
+          "maxLength": 60
+        },
+        {
+          "key": "positiveIsGood",
+          "label": "Increase is good",
+          "editor": "boolean",
+          "default": true
+        },
+        {
+          "key": "iconPosition",
+          "label": "Icon position",
+          "editor": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "left"
+        }
+      ]
+    },
+    "Chart": {
+      "label": "Chart",
+      "icon": "bi-bar-chart",
+      "group": "Data Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "since": "1.2",
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onPointPress"
+      ],
+      "props": [
+        {
+          "key": "chartType",
+          "label": "Chart type",
+          "editor": "select",
+          "options": [
+            "bar",
+            "line",
+            "pie",
+            "donut"
+          ],
+          "default": "bar"
+        },
+        {
+          "key": "title",
+          "label": "Title",
+          "editor": "text",
+          "maxLength": 100
+        },
+        {
+          "key": "data",
+          "label": "Data (rows)",
+          "editor": "json",
+          "default": [
+            {
+              "label": "Mon",
+              "value": 12
+            },
+            {
+              "label": "Tue",
+              "value": 19
+            },
+            {
+              "label": "Wed",
+              "value": 8
+            },
+            {
+              "label": "Thu",
+              "value": 15
+            },
+            {
+              "label": "Fri",
+              "value": 11
+            }
+          ]
+        },
+        {
+          "key": "labelField",
+          "label": "Label field",
+          "editor": "text",
+          "maxLength": 60,
+          "default": "label"
+        },
+        {
+          "key": "valueField",
+          "label": "Value field",
+          "editor": "text",
+          "maxLength": 60,
+          "default": "value"
+        },
+        {
+          "key": "height",
+          "label": "Height",
+          "editor": "number",
+          "min": 120,
+          "max": 480,
+          "default": 220
+        },
+        {
+          "key": "showValues",
+          "label": "Show values",
+          "editor": "boolean",
+          "default": false
+        },
+        {
+          "key": "showLegend",
+          "label": "Show legend (pie / donut)",
+          "editor": "boolean",
+          "default": true
+        },
+        {
+          "key": "icon",
+          "label": "Icon (optional)",
+          "editor": "icon"
+        },
+        {
+          "key": "iconPosition",
+          "label": "Icon position",
+          "editor": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "left"
+        }
+      ]
+    },
+    "ProgressBar": {
+      "label": "Progress Bar",
+      "icon": "bi-hourglass-split",
+      "group": "Data Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "since": "1.2",
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [],
+      "props": [
+        {
+          "key": "label",
+          "label": "Label",
+          "editor": "text",
+          "maxLength": 100,
+          "default": "Progress"
+        },
+        {
+          "key": "value",
+          "label": "Value",
+          "editor": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 40
+        },
+        {
+          "key": "max",
+          "label": "Maximum",
+          "editor": "number",
+          "min": 1,
+          "max": 1000000000,
+          "default": 100
+        },
+        {
+          "key": "showValue",
+          "label": "Show value",
+          "editor": "boolean",
+          "default": true
+        },
+        {
+          "key": "format",
+          "label": "Value format",
+          "editor": "select",
+          "options": [
+            "percent",
+            "value"
+          ],
+          "default": "percent"
+        },
+        {
+          "key": "barColor",
+          "label": "Bar colour",
+          "editor": "color"
+        },
+        {
+          "key": "icon",
+          "label": "Icon (optional)",
+          "editor": "icon"
+        },
+        {
+          "key": "iconPosition",
+          "label": "Icon position",
+          "editor": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "left"
+        }
+      ]
+    },
+    "Container": {
+      "label": "Container",
+      "icon": "bi-square",
+      "group": "Layout Components",
+      "container": "children",
+      "generated": true,
+      "input": false,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border"
+      ],
+      "events": [],
+      "props": [
+        {
+          "key": "direction",
+          "label": "Direction",
+          "editor": "select",
+          "options": [
+            "vertical",
+            "horizontal"
+          ],
+          "default": "vertical"
+        },
+        {
+          "key": "border",
+          "label": "Card border",
+          "editor": "boolean",
+          "default": true
+        },
+        {
+          "key": "dock",
+          "label": "Dock",
+          "editor": "select",
+          "options": [
+            "none",
+            "top",
+            "bottom",
+            "left",
+            "right",
+            "fill"
+          ],
+          "default": "none"
+        },
+        {
+          "key": "justifyContent",
+          "label": "Content position (main direction)",
+          "editor": "select",
+          "options": [
+            "auto",
+            "start",
+            "center",
+            "end",
+            "space-between",
+            "space-around"
+          ],
+          "default": "auto"
+        },
+        {
+          "key": "alignItems",
+          "label": "Content alignment (cross direction)",
+          "editor": "select",
+          "options": [
+            "auto",
+            "stretch",
+            "start",
+            "center",
+            "end"
+          ],
+          "default": "auto"
+        },
+        {
+          "key": "background",
+          "label": "Background (legacy)",
+          "editor": "color",
+          "hidden": true
+        },
+        {
+          "key": "icon",
+          "label": "Icon (optional)",
+          "editor": "icon"
+        },
+        {
+          "key": "iconPosition",
+          "label": "Icon position",
+          "editor": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "left"
+        }
+      ]
+    },
+    "Tabs": {
+      "label": "Tabs",
+      "icon": "bi-segmented-nav",
+      "group": "Layout Components",
+      "container": "slots",
+      "generated": true,
+      "input": false,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border"
+      ],
+      "events": [
+        "onTabChange"
+      ],
+      "props": [
+        {
+          "key": "tabs",
+          "label": "Tabs",
+          "editor": "tabs",
+          "required": true,
+          "default": [
+            {
+              "id": "tab_one",
+              "title": "Tab 1"
+            },
+            {
+              "id": "tab_two",
+              "title": "Tab 2"
+            }
+          ]
+        },
+        {
+          "key": "defaultTab",
+          "label": "Default tab",
+          "editor": "tabRef"
+        }
+      ]
+    },
+    "Columns": {
+      "label": "Columns",
+      "icon": "bi-layout-split",
+      "group": "Layout Components",
+      "container": "slots",
+      "generated": true,
+      "input": false,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border"
+      ],
+      "events": [],
+      "variants": [
+        {
+          "label": "1 Column",
+          "icon": "bi-layout-sidebar-inset",
+          "props": {
+            "count": 1
+          }
+        },
+        {
+          "label": "2 Columns",
+          "icon": "bi-layout-split",
+          "props": {
+            "count": 2
+          }
+        },
+        {
+          "label": "3 Columns",
+          "icon": "bi-layout-three-columns",
+          "props": {
+            "count": 3
+          }
+        },
+        {
+          "label": "4 Columns",
+          "icon": "bi-grid-1x2",
+          "props": {
+            "count": 4
+          }
+        }
+      ],
+      "props": [
+        {
+          "key": "count",
+          "label": "Columns",
+          "editor": "select",
+          "options": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "required": true,
+          "default": 2
+        },
+        {
+          "key": "gap",
+          "label": "Gap",
+          "editor": "select",
+          "options": [
+            "none",
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "key": "widths",
+          "label": "Relative widths",
+          "editor": "numberList",
+          "min": 1,
+          "max": 12
+        },
+        {
+          "key": "phone",
+          "label": "On phones",
+          "editor": "select",
+          "options": [
+            "stack",
+            "keep"
+          ],
+          "default": "stack"
+        }
+      ]
+    },
+    "Divider": {
+      "label": "Divider / Spacer",
+      "icon": "bi-hr",
+      "group": "Layout Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "since": "1.2",
+      "styleGroups": [
+        "spacing",
+        "border"
+      ],
+      "events": [],
+      "variants": [
+        {
+          "label": "Divider",
+          "icon": "bi-hr",
+          "props": {
+            "kind": "line"
+          }
+        },
+        {
+          "label": "Spacer",
+          "icon": "bi-arrows-expand",
+          "props": {
+            "kind": "space"
+          }
+        }
+      ],
+      "props": [
+        {
+          "key": "kind",
+          "label": "Kind",
+          "editor": "select",
+          "options": [
+            "line",
+            "space"
+          ],
+          "default": "line"
+        },
+        {
+          "key": "size",
+          "label": "Space",
+          "editor": "select",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": "md"
+        },
+        {
+          "key": "thickness",
+          "label": "Line thickness",
+          "editor": "number",
+          "min": 1,
+          "max": 8,
+          "default": 1
+        },
+        {
+          "key": "icon",
+          "label": "Icon (optional)",
+          "editor": "icon"
+        },
+        {
+          "key": "iconPosition",
+          "label": "Icon position",
+          "editor": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "left"
+        }
+      ]
+    },
+    "Modal": {
+      "label": "Modal / Popup",
+      "icon": "bi-window-stack",
+      "group": "Layout Components",
+      "container": "children",
+      "generated": true,
+      "input": false,
+      "since": "1.2",
+      "topLevelOnly": true,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border"
+      ],
+      "events": [
+        "onClose"
+      ],
+      "props": [
+        {
+          "key": "title",
+          "label": "Title",
+          "editor": "text",
+          "maxLength": 100,
+          "default": "Details"
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "editor": "select",
+          "options": [
+            "small",
+            "medium",
+            "full"
+          ],
+          "default": "medium"
+        },
+        {
+          "key": "showClose",
+          "label": "Close button",
+          "editor": "boolean",
+          "default": true
+        },
+        {
+          "key": "dismissOnBackdrop",
+          "label": "Close on outside tap",
+          "editor": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "BlinkText": {
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [],
+      "label": "Flash / Blink",
+      "icon": "bi-lightning-charge",
+      "props": [
+        {
+          "key": "text",
+          "label": "Text",
+          "editor": "text",
+          "maxLength": 1000,
+          "default": "Important notice"
+        },
+        {
+          "key": "intervalMs",
+          "label": "Blink interval (ms)",
+          "editor": "number",
+          "min": 250,
+          "max": 10000,
+          "default": 700
+        },
+        {
+          "key": "enabled",
+          "label": "Enable blinking",
+          "editor": "boolean",
+          "default": true
+        },
+        {
+          "key": "startVisible",
+          "label": "Start visible",
+          "editor": "boolean",
+          "default": true
+        },
+        {
+          "key": "visibleOpacity",
+          "label": "Visible opacity",
+          "editor": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1
+        },
+        {
+          "key": "hiddenOpacity",
+          "label": "Hidden opacity",
+          "editor": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0
+        },
+        {
+          "key": "numberOfLines",
+          "label": "Max lines",
+          "editor": "number",
+          "min": 1,
+          "max": 20,
+          "default": 2
+        }
+      ]
+    },
+    "MarqueeText": {
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [],
+      "label": "Marquee",
+      "icon": "bi-text-paragraph",
+      "props": [
+        {
+          "key": "text",
+          "label": "Scrolling text",
+          "editor": "text",
+          "maxLength": 2000,
+          "default": "Latest updates and announcements"
+        },
+        {
+          "key": "direction",
+          "label": "Direction",
+          "editor": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "left"
+        },
+        {
+          "key": "speed",
+          "label": "Speed (dp/sec)",
+          "editor": "number",
+          "min": 5,
+          "max": 300,
+          "default": 45
+        },
+        {
+          "key": "pauseMs",
+          "label": "Pause between cycles (ms)",
+          "editor": "number",
+          "min": 0,
+          "max": 10000,
+          "default": 600
+        },
+        {
+          "key": "enabled",
+          "label": "Enable scrolling",
+          "editor": "boolean",
+          "default": true
+        },
+        {
+          "key": "numberOfLines",
+          "label": "Max lines",
+          "editor": "number",
+          "min": 1,
+          "max": 3,
+          "default": 1
+        }
+      ]
+    },
+    "ProgressLoader": {
+      "label": "Progress Loader",
+      "icon": "bi-arrow-repeat",
+      "group": "Data Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "since": "1.3",
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [],
+      "props": [
+        {
+          "key": "type",
+          "label": "Loader type",
+          "editor": "select",
+          "options": [
+            "spinner",
+            "linear",
+            "overlay"
+          ],
+          "default": "spinner"
+        },
+        {
+          "key": "message",
+          "label": "Loading message",
+          "editor": "text",
+          "default": "Please wait..."
+        },
+        {
+          "key": "loading",
+          "label": "Loading",
+          "editor": "boolean",
+          "default": true
+        },
+        {
+          "key": "progress",
+          "label": "Progress percent",
+          "editor": "number",
+          "min": 0,
+          "max": 100,
+          "default": 35
+        },
+        {
+          "key": "color",
+          "label": "Loader color",
+          "editor": "color"
+        },
+        {
+          "key": "blockInteraction",
+          "label": "Block interaction",
+          "editor": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "EventCalendar": {
+      "label": "Event Calendar",
+      "icon": "bi-calendar3",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": true,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onChange",
+        "onEventPress"
+      ],
+      "props": [
+        {
+          "key": "label",
+          "label": "Title",
+          "editor": "text",
+          "default": "Events"
+        },
+        {
+          "key": "value",
+          "label": "Selected date (YYYY-MM-DD)",
+          "editor": "text",
+          "default": ""
+        },
+        {
+          "key": "events",
+          "label": "Events (JSON array)",
+          "editor": "json",
+          "default": []
+        },
+        {
+          "key": "minDate",
+          "label": "Minimum date (YYYY-MM-DD)",
+          "editor": "text"
+        },
+        {
+          "key": "maxDate",
+          "label": "Maximum date (YYYY-MM-DD)",
+          "editor": "text"
+        },
+        {
+          "key": "readOnly",
+          "label": "Read only",
+          "editor": "boolean",
+          "default": false
+        }
+      ]
+    },
+    "Rating": {
+      "label": "Rating",
+      "icon": "bi-star-fill",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": true,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onChange"
+      ],
+      "props": [
+        {
+          "key": "label",
+          "label": "Label",
+          "editor": "text",
+          "default": "Rate this"
+        },
+        {
+          "key": "maxRating",
+          "label": "Maximum stars",
+          "editor": "number",
+          "min": 1,
+          "max": 10,
+          "default": 5
+        },
+        {
+          "key": "value",
+          "label": "Initial rating",
+          "editor": "number",
+          "min": 0,
+          "max": 10,
+          "default": 0
+        },
+        {
+          "key": "allowHalf",
+          "label": "Half-star steps",
+          "editor": "boolean",
+          "default": false
+        },
+        {
+          "key": "readOnly",
+          "label": "Read only",
+          "editor": "boolean",
+          "default": false
+        },
+        {
+          "key": "showValue",
+          "label": "Show rating",
+          "editor": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "Accept": {
+      "label": "Accept",
+      "icon": "bi-check-circle",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onPress"
+      ],
+      "props": [
+        {
+          "key": "text",
+          "label": "Button text",
+          "editor": "text",
+          "default": "Accept"
+        },
+        {
+          "key": "confirmTitle",
+          "label": "Confirmation title",
+          "editor": "text",
+          "default": "Confirm accept"
+        },
+        {
+          "key": "confirmMessage",
+          "label": "Confirmation message",
+          "editor": "text",
+          "default": "Are you sure you want to accept?"
+        },
+        {
+          "key": "requireReason",
+          "label": "Require reason",
+          "editor": "boolean",
+          "default": false
+        },
+        {
+          "key": "statusValue",
+          "label": "Status value",
+          "editor": "text",
+          "default": "ACCEPT"
+        },
+        {
+          "key": "enabled",
+          "label": "Enabled",
+          "editor": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "Reject": {
+      "label": "Reject",
+      "icon": "bi-x-circle",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onPress"
+      ],
+      "props": [
+        {
+          "key": "text",
+          "label": "Button text",
+          "editor": "text",
+          "default": "Reject"
+        },
+        {
+          "key": "confirmTitle",
+          "label": "Confirmation title",
+          "editor": "text",
+          "default": "Confirm reject"
+        },
+        {
+          "key": "confirmMessage",
+          "label": "Confirmation message",
+          "editor": "text",
+          "default": "Are you sure you want to reject?"
+        },
+        {
+          "key": "requireReason",
+          "label": "Require reason",
+          "editor": "boolean",
+          "default": true
+        },
+        {
+          "key": "statusValue",
+          "label": "Status value",
+          "editor": "text",
+          "default": "REJECT"
+        },
+        {
+          "key": "enabled",
+          "label": "Enabled",
+          "editor": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "ApprovalAction": {
+      "label": "Accept / Reject",
+      "icon": "bi-hand-thumbs-up",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onAccept",
+        "onReject"
+      ],
+      "props": [
+        {
+          "key": "acceptText",
+          "label": "Accept label",
+          "editor": "text",
+          "default": "Accept"
+        },
+        {
+          "key": "rejectText",
+          "label": "Reject label",
+          "editor": "text",
+          "default": "Reject"
+        },
+        {
+          "key": "acceptStatus",
+          "label": "Accept status",
+          "editor": "text",
+          "default": "APPROVED"
+        },
+        {
+          "key": "rejectStatus",
+          "label": "Reject status",
+          "editor": "text",
+          "default": "REJECTED"
+        },
+        {
+          "key": "requireRejectReason",
+          "label": "Require rejection reason",
+          "editor": "boolean",
+          "default": true
+        },
+        {
+          "key": "confirmMessage",
+          "label": "Confirmation message",
+          "editor": "text",
+          "default": "Confirm this action?"
+        }
+      ]
+    },
+    "OTPInput": {
+      "label": "OTP / Secret Code",
+      "icon": "bi-shield-lock",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": true,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onChange",
+        "onComplete"
+      ],
+      "props": [
+        {
+          "key": "label",
+          "label": "Label",
+          "editor": "text",
+          "default": "Verification code"
+        },
+        {
+          "key": "length",
+          "label": "Code length",
+          "editor": "number",
+          "min": 1,
+          "max": 12,
+          "default": 6
+        },
+        {
+          "key": "codeType",
+          "label": "Code type",
+          "editor": "select",
+          "options": [
+            "numeric",
+            "alphanumeric"
+          ],
+          "default": "numeric"
+        },
+        {
+          "key": "secure",
+          "label": "Mask code (secret/PIN)",
+          "editor": "boolean",
+          "default": false
+        },
+        {
+          "key": "required",
+          "label": "Required",
+          "editor": "boolean",
+          "default": true
+        },
+        {
+          "key": "autoFocus",
+          "label": "Auto focus",
+          "editor": "boolean",
+          "default": false
+        },
+        {
+          "key": "autoSubmit",
+          "label": "Trigger onComplete when filled",
+          "editor": "boolean",
+          "default": true
+        },
+        {
+          "key": "cellSize",
+          "label": "Cell size (px)",
+          "editor": "number",
+          "min": 32,
+          "max": 72,
+          "default": 46
+        },
+        {
+          "key": "placeholder",
+          "label": "Empty cell placeholder",
+          "editor": "text",
+          "default": ""
+        }
+      ],
+      "defaults": {
+        "label": "Verification code"
+      }
+    },
+    "BarcodeGenerate": {
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "label": "Barcode / QR Generate",
+      "icon": "bi-qr-code",
+      "input": false,
+      "events": [],
+      "props": [
+        {
+          "key": "label",
+          "label": "Label",
+          "editor": "text",
+          "default": "Code"
+        },
+        {
+          "key": "value",
+          "label": "Code value",
+          "editor": "text",
+          "default": "DEMO123"
+        },
+        {
+          "key": "format",
+          "label": "Code format",
+          "editor": "select",
+          "options": [
+            "qr",
+            "CODE128",
+            "CODE39",
+            "EAN13",
+            "EAN8",
+            "UPC"
+          ],
+          "default": "qr"
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "editor": "number",
+          "min": 100,
+          "max": 320,
+          "default": 180
+        },
+        {
+          "key": "showValue",
+          "label": "Show value",
+          "editor": "boolean",
+          "default": true
+        }
+      ],
+      "defaults": {
+        "label": "Code",
+        "value": "DEMO123",
+        "format": "qr"
+      }
+    },
+    "BarcodeScan": {
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "label": "Barcode / QR Reader",
+      "icon": "bi-upc-scan",
+      "input": true,
+      "events": [
+        "onChange",
+        "onScan"
+      ],
+      "props": [
+        {
+          "key": "label",
+          "label": "Label",
+          "editor": "text",
+          "default": "Scan code"
+        },
+        {
+          "key": "scanType",
+          "label": "Scan type",
+          "editor": "select",
+          "options": [
+            "both",
+            "qr",
+            "barcode"
+          ],
+          "default": "both"
+        }
+      ],
+      "defaults": {
+        "label": "Scan code",
+        "scanType": "both"
+      }
+    },
+    "Workflow": {
+      "label": "Workflow / Timeline",
+      "icon": "bi-diagram-3",
+      "group": "Data Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border"
+      ],
+      "events": [
+        "onItemPress"
+      ],
+      "props": [
+        {
+          "key": "title",
+          "label": "Heading",
+          "editor": "text",
+          "default": "Workflow Trail"
+        },
+        {
+          "key": "nameField",
+          "label": "Name - data column",
+          "editor": "text",
+          "default": "name"
+        },
+        {
+          "key": "statusField",
+          "label": "Status - data column",
+          "editor": "text",
+          "default": "status"
+        },
+        {
+          "key": "updatedTimeField",
+          "label": "Updated time - data column",
+          "editor": "text",
+          "default": "updtime"
+        },
+        {
+          "key": "orderField",
+          "label": "Order number - data column",
+          "editor": "text",
+          "default": "orderno"
+        },
+        {
+          "key": "showOrder",
+          "label": "Show order number",
+          "editor": "boolean",
+          "default": true
+        },
+        {
+          "key": "emptyText",
+          "label": "Empty message",
+          "editor": "text",
+          "default": "No workflow history"
+        }
+      ]
+    },
+    "CardList": {
+      "label": "List / Card List",
+      "icon": "bi-card-list",
+      "group": "Data Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border"
+      ],
+      "events": [
+        "onItemPress"
+      ],
+      "props": [
+        {
+          "key": "title",
+          "label": "Heading",
+          "editor": "text",
+          "maxLength": 100,
+          "default": ""
+        },
+        {
+          "key": "titleField",
+          "label": "Title - data column",
+          "editor": "text",
+          "maxLength": 100,
+          "default": "title"
+        },
+        {
+          "key": "subtitleField",
+          "label": "Subtitle - data column",
+          "editor": "text",
+          "maxLength": 100,
+          "default": "subtitle"
+        },
+        {
+          "key": "descriptionField",
+          "label": "Description - data column",
+          "editor": "text",
+          "maxLength": 100
+        },
+        {
+          "key": "statusField",
+          "label": "Status - data column",
+          "editor": "text",
+          "maxLength": 100,
+          "default": "status"
+        },
+        {
+          "key": "rightField",
+          "label": "Right text - data column",
+          "editor": "text",
+          "maxLength": 100
+        },
+        {
+          "key": "imageField",
+          "label": "Image URL - data column",
+          "editor": "text",
+          "maxLength": 100
+        },
+        {
+          "key": "keyField",
+          "label": "Key - data column",
+          "editor": "text",
+          "maxLength": 100,
+          "default": "id"
+        },
+        {
+          "key": "rows",
+          "label": "Rows from formula (e.g. app.cart)",
+          "editor": "listFormula"
+        },
+        {
+          "key": "layout",
+          "label": "Layout",
+          "editor": "select",
+          "options": [
+            "card",
+            "list"
+          ],
+          "default": "card"
+        },
+        {
+          "key": "showChevron",
+          "label": "Show arrow",
+          "editor": "boolean",
+          "default": true
+        },
+        {
+          "key": "emptyText",
+          "label": "Empty message",
+          "editor": "text",
+          "maxLength": 100,
+          "default": "No items"
+        }
+      ]
+    },
+    "SignaturePad": {
+      "label": "Signature Pad",
+      "icon": "bi-pen",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": true,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onChange"
+      ],
+      "props": [
+        {
+          "key": "height",
+          "label": "Pad height",
+          "editor": "number",
+          "min": 80,
+          "max": 400,
+          "default": 160
+        },
+        {
+          "key": "penColor",
+          "label": "Pen colour",
+          "editor": "color",
+          "default": "#0f2547"
+        },
+        {
+          "key": "penWidth",
+          "label": "Pen width",
+          "editor": "number",
+          "min": 1,
+          "max": 8,
+          "default": 2
+        },
+        {
+          "key": "placeholder",
+          "label": "Hint",
+          "editor": "text",
+          "maxLength": 100,
+          "default": "Sign here"
+        },
+        {
+          "key": "clearText",
+          "label": "Clear button text",
+          "editor": "text",
+          "maxLength": 40,
+          "default": "Clear"
+        }
+      ],
+      "defaults": {
+        "label": "Signature"
+      }
+    },
+    "NumberInput": {
+      "label": "Number / Currency",
+      "icon": "bi-123",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": true,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text",
+        "placeholder"
+      ],
+      "events": [
+        "onChange",
+        "onBlur"
+      ],
+      "props": [
+        {
+          "key": "format",
+          "label": "Format",
+          "editor": "select",
+          "options": [
+            "number",
+            "currency",
+            "percent"
+          ],
+          "default": "number"
+        },
+        {
+          "key": "currencySymbol",
+          "label": "Currency symbol",
+          "editor": "text",
+          "maxLength": 5,
+          "default": "\u20b9"
+        },
+        {
+          "key": "decimals",
+          "label": "Decimal places",
+          "editor": "number",
+          "min": 0,
+          "max": 6,
+          "default": 2
+        },
+        {
+          "key": "grouping",
+          "label": "Digit grouping",
+          "editor": "select",
+          "options": [
+            "indian",
+            "international",
+            "none"
+          ],
+          "default": "indian"
+        },
+        {
+          "key": "min",
+          "label": "Min value",
+          "editor": "number"
+        },
+        {
+          "key": "max",
+          "label": "Max value",
+          "editor": "number"
+        },
+        {
+          "key": "defaultValue",
+          "label": "Default value",
+          "editor": "number"
+        },
+        {
+          "key": "placeholder",
+          "label": "Placeholder",
+          "editor": "text",
+          "maxLength": 100,
+          "default": "0"
+        }
+      ],
+      "defaults": {
+        "label": "Amount"
+      }
+    },
+    "ChipSelect": {
+      "label": "Multi-select Chips",
+      "icon": "bi-tags",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": true,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onChange"
+      ],
+      "props": [
+        {
+          "key": "items",
+          "label": "Options",
+          "editor": "optionsList",
+          "required": true,
+          "default": {
+            "source": "static",
+            "items": [
+              {
+                "value": "red",
+                "label": "Red"
+              },
+              {
+                "value": "green",
+                "label": "Green"
+              },
+              {
+                "value": "blue",
+                "label": "Blue"
+              }
+            ]
+          }
+        },
+        {
+          "key": "valueField",
+          "label": "Value field",
+          "editor": "text",
+          "default": "value"
+        },
+        {
+          "key": "displayField",
+          "label": "Display field",
+          "editor": "text",
+          "default": "label"
+        },
+        {
+          "key": "minSelections",
+          "label": "Min selections",
+          "editor": "number",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "key": "maxSelections",
+          "label": "Max selections",
+          "editor": "number",
+          "min": 1,
+          "max": 100
+        }
+      ],
+      "defaults": {
+        "label": "Choose"
+      }
+    },
+    "Accordion": {
+      "label": "Collapsible Section",
+      "icon": "bi-arrows-collapse",
+      "group": "Layout Components",
+      "container": "children",
+      "generated": true,
+      "input": false,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border"
+      ],
+      "events": [
+        "onToggle"
+      ],
+      "props": [
+        {
+          "key": "title",
+          "label": "Title",
+          "editor": "text",
+          "maxLength": 100,
+          "default": "Section"
+        },
+        {
+          "key": "subtitle",
+          "label": "Subtitle",
+          "editor": "text",
+          "maxLength": 200
+        },
+        {
+          "key": "defaultOpen",
+          "label": "Open at start",
+          "editor": "boolean",
+          "default": true
+        },
+        {
+          "key": "icon",
+          "label": "Icon (optional)",
+          "editor": "icon"
+        }
+      ]
+    },
+    "StepWizard": {
+      "label": "Step Wizard",
+      "icon": "bi-signpost-split",
+      "group": "Layout Components",
+      "container": "slots",
+      "generated": true,
+      "input": false,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border"
+      ],
+      "events": [
+        "onStepChange",
+        "onFinish"
+      ],
+      "props": [
+        {
+          "key": "steps",
+          "label": "Steps",
+          "editor": "steps",
+          "required": true,
+          "default": [
+            {
+              "id": "step_one",
+              "title": "Details"
+            },
+            {
+              "id": "step_two",
+              "title": "Review"
+            }
+          ]
+        },
+        {
+          "key": "validateSteps",
+          "label": "Check fields before Next",
+          "editor": "boolean",
+          "default": true
+        },
+        {
+          "key": "nextText",
+          "label": "Next button",
+          "editor": "text",
+          "maxLength": 40,
+          "default": "Next"
+        },
+        {
+          "key": "backText",
+          "label": "Back button",
+          "editor": "text",
+          "maxLength": 40,
+          "default": "Back"
+        },
+        {
+          "key": "finishText",
+          "label": "Finish button",
+          "editor": "text",
+          "maxLength": 40,
+          "default": "Submit"
+        }
+      ]
+    },
+    "StatusBadge": {
+      "label": "Status Badge",
+      "icon": "bi-tag-fill",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "styleGroups": [
+        "layout",
+        "spacing"
+      ],
+      "events": [
+        "onPress"
+      ],
+      "props": [
+        {
+          "key": "value",
+          "label": "Status text",
+          "editor": "text",
+          "maxLength": 100,
+          "default": "Approved"
+        },
+        {
+          "key": "tone",
+          "label": "Colour",
+          "editor": "select",
+          "options": [
+            "auto",
+            "success",
+            "warning",
+            "danger",
+            "info",
+            "neutral"
+          ],
+          "default": "auto"
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "editor": "select",
+          "options": [
+            "sm",
+            "md"
+          ],
+          "default": "md"
+        },
+        {
+          "key": "icon",
+          "label": "Icon (optional)",
+          "editor": "icon"
+        }
+      ]
+    },
+    "LocationCapture": {
+      "label": "Location Capture",
+      "icon": "bi-crosshair",
+      "group": "Basic Components",
+      "container": null,
+      "generated": true,
+      "input": true,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border",
+        "text"
+      ],
+      "events": [
+        "onChange",
+        "onError"
+      ],
+      "props": [
+        {
+          "key": "buttonText",
+          "label": "Button text",
+          "editor": "text",
+          "maxLength": 40,
+          "default": "Capture location"
+        },
+        {
+          "key": "accuracy",
+          "label": "Accuracy",
+          "editor": "select",
+          "options": [
+            "balanced",
+            "high"
+          ],
+          "default": "balanced"
+        },
+        {
+          "key": "showCoordinates",
+          "label": "Show coordinates",
+          "editor": "boolean",
+          "default": true
+        }
+      ],
+      "defaults": {
+        "label": "Location"
+      }
+    },
+    "IndoorNavigationMap": {
+      "group": "Advanced Components",
+      "container": null,
+      "generated": true,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border"
+      ],
+      "label": "Indoor Navigation Map",
+      "icon": "bi-map",
+      "input": false,
+      "events": [],
+      "props": [
+        {
+          "key": "title",
+          "label": "Title",
+          "editor": "text",
+          "default": "Factory navigation"
+        },
+        {
+          "key": "mapUrl",
+          "label": "Common map image URL",
+          "editor": "text",
+          "default": ""
+        },
+        {
+          "key": "originLabel",
+          "label": "Entry gate",
+          "editor": "text",
+          "default": "Main Gate"
+        },
+        {
+          "key": "destinationLabel",
+          "label": "Destination",
+          "editor": "text",
+          "default": "Administration Block"
+        },
+        {
+          "key": "height",
+          "label": "Map height",
+          "editor": "number",
+          "min": 160,
+          "max": 800,
+          "default": 280
+        },
+        {
+          "key": "markers",
+          "label": "Markers (array of x,y,label,type)",
+          "editor": "json",
+          "default": [
+            {
+              "x": 12,
+              "y": 75,
+              "label": "Main Gate",
+              "type": "origin"
+            },
+            {
+              "x": 78,
+              "y": 25,
+              "label": "Administration Block",
+              "type": "destination"
+            }
+          ]
+        },
+        {
+          "key": "routePoints",
+          "label": "Route points (array of x,y)",
+          "editor": "json",
+          "default": [
+            {
+              "x": 12,
+              "y": 75
+            },
+            {
+              "x": 35,
+              "y": 75
+            },
+            {
+              "x": 35,
+              "y": 25
+            },
+            {
+              "x": 78,
+              "y": 25
+            }
+          ]
+        }
+      ],
+      "defaults": {
+        "title": "Factory navigation",
+        "originLabel": "Main Gate",
+        "destinationLabel": "Administration Block",
+        "height": 280,
+        "markers": [
+          {
+            "x": 12,
+            "y": 75,
+            "label": "Main Gate",
+            "type": "origin"
+          },
+          {
+            "x": 78,
+            "y": 25,
+            "label": "Administration Block",
+            "type": "destination"
+          }
+        ],
+        "routePoints": [
+          {
+            "x": 12,
+            "y": 75
+          },
+          {
+            "x": 35,
+            "y": 75
+          },
+          {
+            "x": 35,
+            "y": 25
+          },
+          {
+            "x": 78,
+            "y": 25
+          }
+        ]
+      }
+    },
+    "TrackingMap": {
+      "label": "Tracking Map",
+      "icon": "bi-map",
+      "group": "Data Components",
+      "container": null,
+      "generated": true,
+      "input": false,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "border"
+      ],
+      "events": [
+        "onTick"
+      ],
+      "props": [
+        {
+          "key": "progress",
+          "label": "Rider position (% of the way)",
+          "editor": "number",
+          "min": 0,
+          "max": 100,
+          "default": 0
+        },
+        {
+          "key": "routeNo",
+          "label": "Route shape",
+          "editor": "number",
+          "min": 1,
+          "max": 4,
+          "default": 1
+        },
+        {
+          "key": "restaurantLabel",
+          "label": "Start label",
+          "editor": "text",
+          "maxLength": 60,
+          "default": "Restaurant"
+        },
+        {
+          "key": "homeLabel",
+          "label": "Destination label",
+          "editor": "text",
+          "maxLength": 60,
+          "default": "Home"
+        },
+        {
+          "key": "riderLabel",
+          "label": "Rider label",
+          "editor": "text",
+          "maxLength": 60,
+          "default": ""
+        },
+        {
+          "key": "etaText",
+          "label": "Banner text (e.g. arriving in 10 min)",
+          "editor": "text",
+          "maxLength": 80,
+          "default": ""
+        },
+        {
+          "key": "showRider",
+          "label": "Show rider",
+          "editor": "boolean",
+          "default": true
+        },
+        {
+          "key": "refreshSeconds",
+          "label": "Refresh every (seconds, 0 = off)",
+          "editor": "number",
+          "min": 0,
+          "max": 3600,
+          "default": 0
+        }
+      ]
+    },
+    "SeatMap": {
+      "label": "Seat Map",
+      "icon": "bi-grid-3x3-gap",
+      "group": "Advanced Components",
+      "container": null,
+      "generated": true,
+      "input": true,
+      "styleGroups": [
+        "layout",
+        "spacing",
+        "background",
+        "border"
+      ],
+      "events": [
+        "onChange"
+      ],
+      "props": [
+        {
+          "key": "seats",
+          "label": "Seats (from a stored procedure in the Data tab: one row per seat)",
+          "editor": "optionsList",
+          "required": true,
+          "default": {
+            "source": "static",
+            "items": [
+              {
+                "SeatCode": "A1",
+                "RowLabel": "A",
+                "SeatNo": 1,
+                "Status": "Available",
+                "SeatClass": "Gold",
+                "Price": 250
+              },
+              {
+                "SeatCode": "A2",
+                "RowLabel": "A",
+                "SeatNo": 2,
+                "Status": "Available",
+                "SeatClass": "Gold",
+                "Price": 250
+              },
+              {
+                "SeatCode": "A3",
+                "RowLabel": "A",
+                "SeatNo": 3,
+                "Status": "Booked",
+                "SeatClass": "Gold",
+                "Price": 250
+              },
+              {
+                "SeatCode": "A4",
+                "RowLabel": "A",
+                "SeatNo": 4,
+                "Status": "Booked",
+                "SeatClass": "Gold",
+                "Price": 250
+              },
+              {
+                "SeatCode": "A5",
+                "RowLabel": "A",
+                "SeatNo": 5,
+                "Status": "Available",
+                "SeatClass": "Gold",
+                "Price": 250
+              },
+              {
+                "SeatCode": "A6",
+                "RowLabel": "A",
+                "SeatNo": 6,
+                "Status": "Available",
+                "SeatClass": "Gold",
+                "Price": 250
+              },
+              {
+                "SeatCode": "A7",
+                "RowLabel": "A",
+                "SeatNo": 7,
+                "Status": "Available",
+                "SeatClass": "Gold",
+                "Price": 250
+              },
+              {
+                "SeatCode": "A8",
+                "RowLabel": "A",
+                "SeatNo": 8,
+                "Status": "Available",
+                "SeatClass": "Gold",
+                "Price": 250
+              },
+              {
+                "SeatCode": "B1",
+                "RowLabel": "B",
+                "SeatNo": 1,
+                "Status": "Available",
+                "SeatClass": "Gold",
+                "Price": 250
+              },
+              {
+                "SeatCode": "B2",
+                "RowLabel": "B",
+                "SeatNo": 2,
+                "Status": "Available",
+                "SeatClass": "Gold",
+                "Price": 250
+              },
+              {
+                "SeatCode": "B3",
+                "RowLabel": "B",
+                "SeatNo": 3,
+                "Status": "Available",
+                "SeatClass": "Gold",
+                "Price": 250
+              },
+              {
+                "SeatCode": "B4",
+                "RowLabel": "B",
+                "SeatNo": 4,
+                "Status": "Available",
+                "SeatClass": "Gold",
+                "Price": 250
+              },
+              {
+                "SeatCode": "B5",
+                "RowLabel": "B",
+                "SeatNo": 5,
+                "Status": "Available",
+                "SeatClass": "Gold",
+                "Price": 250
+              },
+              {
+                "SeatCode": "B6",
+                "RowLabel": "B",
+                "SeatNo": 6,
+                "Status": "Available",
+                "SeatClass": "Gold",
+                "Price": 250
+              },
+              {
+                "SeatCode": "B7",
+                "RowLabel": "B",
+                "SeatNo": 7,
+                "Status": "Available",
+                "SeatClass": "Gold",
+                "Price": 250
+              },
+              {
+                "SeatCode": "B8",
+                "RowLabel": "B",
+                "SeatNo": 8,
+                "Status": "Available",
+                "SeatClass": "Gold",
+                "Price": 250
+              },
+              {
+                "SeatCode": "C1",
+                "RowLabel": "C",
+                "SeatNo": 1,
+                "Status": "Available",
+                "SeatClass": "Silver",
+                "Price": 180
+              },
+              {
+                "SeatCode": "C2",
+                "RowLabel": "C",
+                "SeatNo": 2,
+                "Status": "Available",
+                "SeatClass": "Silver",
+                "Price": 180
+              },
+              {
+                "SeatCode": "C3",
+                "RowLabel": "C",
+                "SeatNo": 3,
+                "Status": "Available",
+                "SeatClass": "Silver",
+                "Price": 180
+              },
+              {
+                "SeatCode": "C4",
+                "RowLabel": "C",
+                "SeatNo": 4,
+                "Status": "Available",
+                "SeatClass": "Silver",
+                "Price": 180
+              },
+              {
+                "SeatCode": "C5",
+                "RowLabel": "C",
+                "SeatNo": 5,
+                "Status": "Available",
+                "SeatClass": "Silver",
+                "Price": 180
+              },
+              {
+                "SeatCode": "C6",
+                "RowLabel": "C",
+                "SeatNo": 6,
+                "Status": "Booked",
+                "SeatClass": "Silver",
+                "Price": 180
+              },
+              {
+                "SeatCode": "C7",
+                "RowLabel": "C",
+                "SeatNo": 7,
+                "Status": "Available",
+                "SeatClass": "Silver",
+                "Price": 180
+              },
+              {
+                "SeatCode": "C8",
+                "RowLabel": "C",
+                "SeatNo": 8,
+                "Status": "Available",
+                "SeatClass": "Silver",
+                "Price": 180
+              }
+            ]
+          }
+        },
+        {
+          "key": "seatField",
+          "label": "Seat code field",
+          "editor": "text",
+          "maxLength": 60,
+          "default": "SeatCode"
+        },
+        {
+          "key": "rowField",
+          "label": "Row field",
+          "editor": "text",
+          "maxLength": 60,
+          "default": "RowLabel"
+        },
+        {
+          "key": "numberField",
+          "label": "Seat number field",
+          "editor": "text",
+          "maxLength": 60,
+          "default": "SeatNo"
+        },
+        {
+          "key": "statusField",
+          "label": "Status field (Available / Booked / Blocked)",
+          "editor": "text",
+          "maxLength": 60,
+          "default": "Status"
+        },
+        {
+          "key": "classField",
+          "label": "Class field (e.g. Gold, Silver)",
+          "editor": "text",
+          "maxLength": 60,
+          "default": "SeatClass"
+        },
+        {
+          "key": "priceField",
+          "label": "Price field",
+          "editor": "text",
+          "maxLength": 60,
+          "default": "Price"
+        },
+        {
+          "key": "aisleAfter",
+          "label": "Aisle after seat numbers (e.g. 4,10)",
+          "editor": "text",
+          "maxLength": 60,
+          "default": ""
+        },
+        {
+          "key": "maxSelections",
+          "label": "Max seats per booking",
+          "editor": "number",
+          "min": 1,
+          "max": 20,
+          "default": 6
+        },
+        {
+          "key": "screenLabel",
+          "label": "Screen text (empty = no screen)",
+          "editor": "text",
+          "maxLength": 60,
+          "default": "All eyes this way please"
+        },
+        {
+          "key": "currency",
+          "label": "Currency symbol",
+          "editor": "text",
+          "maxLength": 5,
+          "default": "\u20b9"
+        },
+        {
+          "key": "showLegend",
+          "label": "Show legend",
+          "editor": "boolean",
+          "default": true
+        },
+        {
+          "key": "showSummary",
+          "label": "Show selected seats and total",
+          "editor": "boolean",
+          "default": true
+        }
+      ],
+      "defaults": {
+        "label": "Select seats"
+      }
+    }
+  },
+  "commonProps": [
+    {
+      "key": "visible",
+      "label": "Visible",
+      "editor": "boolean",
+      "default": true
+    },
+    {
+      "key": "enabled",
+      "label": "Enabled",
+      "editor": "boolean",
+      "default": true
+    },
+    {
+      "key": "responsive",
+      "label": "Show on",
+      "editor": "select",
+      "options": [
+        "all",
+        "phone",
+        "tablet"
+      ],
+      "default": "all"
+    }
+  ],
+  "legacyCommonKeys": [
+    "margin",
+    "padding"
+  ],
+  "paletteGroups": [
+    "Basic Components",
+    "Data Components",
+    "Layout Components",
+    "Advanced Components"
+  ]
+}

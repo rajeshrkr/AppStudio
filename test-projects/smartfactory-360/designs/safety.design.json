@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Safety Observations",
+    "routeName": "safety",
+    "isInitial": false,
+    "parameters": [],
+    "events": {
+      "onLoad": null,
+      "onFocus": null
+    }
+  },
+  "variables": [],
+  "components": [
+    {
+      "id": "heading",
+      "type": "Text",
+      "name": "heading",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Safety Observations",
+        "variant": "heading1"
+      }
+    },
+    {
+      "id": "subtitle",
+      "type": "Text",
+      "name": "subtitle",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "SMARTFACTORY 360  /  SAFETY",
+        "variant": "caption"
+      }
+    },
+    {
+      "id": "plant",
+      "type": "TextBox",
+      "name": "plant",
+      "masterComponentId": "__MASTER_TextBox__",
+      "props": {
+        "label": "Plant code",
+        "placeholder": "PLANT01"
+      }
+    },
+    {
+      "id": "reference",
+      "type": "TextBox",
+      "name": "reference",
+      "masterComponentId": "__MASTER_TextBox__",
+      "props": {
+        "label": "Reference / record ID",
+        "placeholder": "Optional reference"
+      }
+    },
+    {
+      "id": "value",
+      "type": "TextBox",
+      "name": "value",
+      "masterComponentId": "__MASTER_TextBox__",
+      "props": {
+        "label": "Value / remarks",
+        "placeholder": "Enter value or remarks"
+      }
+    },
+    {
+      "id": "load",
+      "type": "Button",
+      "name": "load",
+      "masterComponentId": "__MASTER_Button__",
+      "props": {
+        "text": "Load Safety Observations",
+        "variant": "primary",
+        "fullWidth": true
+      },
+      "events": {
+        "onPress": "wf_load"
+      }
+    },
+    {
+      "id": "save",
+      "type": "Button",
+      "name": "save",
+      "masterComponentId": "__MASTER_Button__",
+      "props": {
+        "text": "Save mock transaction",
+        "variant": "secondary",
+        "fullWidth": true
+      },
+      "events": {
+        "onPress": "wf_save"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "ds_load",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_SF_Safety_sp",
+      "inputs": [
+        {
+          "param": "PlantCode",
+          "from": {
+            "type": "component",
+            "id": "plant",
+            "property": "value"
+          }
+        },
+        {
+          "param": "ReferenceNo",
+          "from": {
+            "type": "component",
+            "id": "reference",
+            "property": "value"
+          }
+        },
+        {
+          "param": "InputValue",
+          "from": {
+            "type": "component",
+            "id": "value",
+            "property": "value"
+          }
+        },
+        {
+          "param": "Action",
+          "from": {
+            "type": "literal",
+            "value": "LIST"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    },
+    {
+      "id": "ds_save",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_SF_Safety_sp",
+      "inputs": [
+        {
+          "param": "PlantCode",
+          "from": {
+            "type": "component",
+            "id": "plant",
+            "property": "value"
+          }
+        },
+        {
+          "param": "ReferenceNo",
+          "from": {
+            "type": "component",
+            "id": "reference",
+            "property": "value"
+          }
+        },
+        {
+          "param": "InputValue",
+          "from": {
+            "type": "component",
+            "id": "value",
+            "property": "value"
+          }
+        },
+        {
+          "param": "Action",
+          "from": {
+            "type": "literal",
+            "value": "SAVE"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_load",
+      "name": "Load",
+      "start": "call",
+      "nodes": [
+        {
+          "id": "call",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "ds_load",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "successTitle": "Load completed",
+            "failureTitle": "Load failed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_save",
+      "name": "Save",
+      "start": "call",
+      "nodes": [
+        {
+          "id": "call",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "ds_save",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "successTitle": "Save completed",
+            "failureTitle": "Save failed"
+          }
+        }
+      ]
+    }
+  ]
+}

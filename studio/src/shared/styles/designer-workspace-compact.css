@@ -1,0 +1,13 @@
+/* Increment 70: presentation-only Screen Designer workspace. */
+.designer-workspace.designer-flex-layout { grid-template-columns: minmax(205px, 235px) minmax(0,1fr) minmax(260px,305px); height: max(620px, calc(100vh - 225px)); }
+.designer-workspace.designer-flex-layout.palette-collapsed { grid-template-columns: minmax(0,1fr) minmax(260px,305px); }
+.designer-workspace.designer-flex-layout.inspector-collapsed { grid-template-columns: minmax(205px,235px) minmax(0,1fr); }
+.designer-workspace.designer-flex-layout.palette-collapsed.inspector-collapsed { grid-template-columns: minmax(0,1fr); }
+.designer-flex-layout .designer-right { font-size: .805rem; }
+.designer-flex-layout .designer-right .form-label, .designer-flex-layout .designer-right label { font-size: .76rem; margin-bottom: .2rem; }
+.designer-flex-layout .designer-right .form-control, .designer-flex-layout .designer-right .form-select { font-size: .8rem; min-height: 30px; padding: .25rem .45rem; }
+.designer-flex-layout .designer-right .btn { font-size: .78rem; }
+.designer-flex-layout .designer-right .detail-tabs button { font-size: .77rem; padding: .4rem .5rem; }
+.designer-flex-layout .stage-toolbar { flex-wrap: wrap; gap: .35rem; }
+.designer-flex-layout .canvas-viewport { min-width: 0; }
+@media (max-width: 900px) { .designer-workspace.designer-flex-layout { height: auto; min-height: 620px; } }

@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Pending Approvals",
+    "routeName": "approvals",
+    "isInitial": false,
+    "parameters": [
+      {
+        "name": "approverCode",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "events": {
+      "onLoad": null,
+      "onFocus": "wf_aplist01"
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_aplist01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_Cert_PendingList_sp",
+      "inputs": [
+        {
+          "param": "ApproverCode",
+          "from": {
+            "type": "screenParam",
+            "name": "approverCode"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_aplist01",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "event"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_aplhead1",
+      "type": "Text",
+      "name": "headingText",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Waiting for your approval",
+        "variant": "heading3"
+      }
+    },
+    {
+      "id": "cmp_aplhint1",
+      "type": "Text",
+      "name": "hintText",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Tap a certificate to review and authorize or return it.",
+        "variant": "caption"
+      }
+    },
+    {
+      "id": "cmp_aplist01",
+      "type": "CardList",
+      "name": "pendingList",
+      "masterComponentId": "__MASTER_CardList__",
+      "props": {
+        "title": "",
+        "titleField": "CertTitle",
+        "subtitleField": "SubTitle",
+        "descriptionField": "RaisedByText",
+        "statusField": "ApprovalStatus",
+        "rightField": "WeekYear",
+        "keyField": "CertID",
+        "layout": "card",
+        "showChevron": true,
+        "emptyText": "Nothing is waiting for your approval."
+      },
+      "events": {
+        "onItemPress": "wf_apopen01"
+      }
+    },
+    {
+      "id": "cmp_aplout01",
+      "type": "Button",
+      "name": "signOutButton",
+      "masterComponentId": "__MASTER_Button__",
+      "props": {
+        "text": "Sign out",
+        "variant": "secondary",
+        "fullWidth": true
+      },
+      "events": {
+        "onPress": "wf_aplout01"
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_aplist01",
+      "name": "Load pending certificates",
+      "start": "act_aplref01",
+      "nodes": [
+        {
+          "id": "act_aplref01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_aplist01"
+          },
+          "onError": "act_aplrer01"
+        },
+        {
+          "id": "act_aplrer01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "List not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_apopen01",
+      "name": "Open certificate",
+      "start": "act_aplnav02",
+      "nodes": [
+        {
+          "id": "act_aplnav02",
+          "action": "Navigate",
+          "args": {
+            "routeName": "approval-details",
+            "mode": "push",
+            "params": {
+              "certId": {
+                "type": "eventArg",
+                "path": "row.CertID"
+              },
+              "approverCode": {
+                "type": "screenParam",
+                "name": "approverCode"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_aplout01",
+      "name": "Sign out",
+      "start": "act_aplout01",
+      "nodes": [
+        {
+          "id": "act_aplout01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "login",
+            "mode": "replace"
+          }
+        }
+      ]
+    }
+  ]
+}

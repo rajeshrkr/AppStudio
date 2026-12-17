@@ -1,0 +1,449 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "QuickBite",
+    "routeName": "home",
+    "isInitial": false,
+    "parameters": [
+      {
+        "name": "customerId",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "customerName",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": {
+      "onLoad": null,
+      "onFocus": "wf_hmload01"
+    },
+    "hideHeader": true,
+    "background": {
+      "color": "#fffaf6"
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_hmhome01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_FD_Home_Get_sp",
+      "inputs": [
+        {
+          "param": "CustomerID",
+          "from": {
+            "type": "screenParam",
+            "name": "customerId"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$[0].Greeting",
+          "target": {
+            "component": "cmp_hmgreet1",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].AddressText",
+          "target": {
+            "component": "cmp_hmaddr01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ActiveOrderText",
+          "target": {
+            "component": "cmp_hmactx01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ActiveOrderID",
+          "target": {
+            "component": "cmp_hmaoid01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowActiveOrder",
+          "target": {
+            "component": "cmp_hmact001",
+            "property": "visible"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_hmlist01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_FD_Restaurant_List_sp",
+      "inputs": [
+        {
+          "param": "Search",
+          "from": {
+            "type": "component",
+            "id": "cmp_hmsrch01",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_hmlist01",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "event"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_hmtop001",
+      "type": "Container",
+      "name": "topBar",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false,
+        "dock": "top"
+      },
+      "style": {
+        "backgroundColor": "#e8630a",
+        "borderRadius": 16,
+        "paddingVertical": 14,
+        "paddingHorizontal": 14,
+        "marginTop": 8
+      },
+      "children": [
+        {
+          "id": "cmp_hmrow001",
+          "type": "Container",
+          "name": "greetingRow",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "horizontal",
+            "border": false,
+            "justifyContent": "space-between",
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_hmgreet1",
+              "type": "Text",
+              "name": "greetingText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Hi",
+                "variant": "heading3"
+              },
+              "style": {
+                "color": "#ffffff"
+              }
+            },
+            {
+              "id": "cmp_hmout001",
+              "type": "Icon",
+              "name": "signOutIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "box-arrow-right",
+                "size": 22,
+                "label": "Sign out"
+              },
+              "events": {
+                "onPress": "wf_hmout001"
+              },
+              "style": {
+                "color": "#ffffff"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_hmdlv001",
+          "type": "Text",
+          "name": "deliverTo",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Deliver to",
+            "variant": "caption"
+          },
+          "style": {
+            "color": "#ffe3cf"
+          }
+        },
+        {
+          "id": "cmp_hmaddr01",
+          "type": "Text",
+          "name": "addressText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "body",
+            "icon": "geo-alt-fill",
+            "iconPosition": "left",
+            "numberOfLines": 2
+          },
+          "style": {
+            "color": "#ffffff",
+            "fontWeight": "600"
+          }
+        },
+        {
+          "id": "cmp_hmsrch01",
+          "type": "SearchBox",
+          "name": "searchBox",
+          "masterComponentId": "__MASTER_SearchBox__",
+          "props": {
+            "placeholder": "Search restaurants or dishes",
+            "debounceMs": 400,
+            "minLength": 0,
+            "icon": "search"
+          },
+          "events": {
+            "onSearch": "wf_hmsrch01"
+          },
+          "style": {
+            "marginTop": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_hmact001",
+      "type": "Container",
+      "name": "activeOrderBanner",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "common": {
+        "visible": false
+      },
+      "style": {
+        "backgroundColor": "#ffffff",
+        "borderColor": "#ffc59b",
+        "borderRadius": 14,
+        "paddingVertical": 10,
+        "paddingHorizontal": 12,
+        "marginTop": 4
+      },
+      "children": [
+        {
+          "id": "cmp_hmactx01",
+          "type": "Text",
+          "name": "activeOrderText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "body",
+            "icon": "scooter",
+            "iconPosition": "left"
+          },
+          "events": {
+            "onPress": "wf_hmtrk001"
+          },
+          "style": {
+            "color": "#2b1d12",
+            "fontWeight": "600"
+          }
+        },
+        {
+          "id": "cmp_hmaoid01",
+          "type": "DisplayField",
+          "name": "activeOrderId",
+          "masterComponentId": "__MASTER_DisplayField__",
+          "props": {
+            "label": "",
+            "value": "",
+            "format": "text"
+          },
+          "common": {
+            "visible": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_hmhead01",
+      "type": "Text",
+      "name": "listHeading",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Restaurants near you",
+        "variant": "heading3"
+      },
+      "style": {
+        "marginTop": 6
+      }
+    },
+    {
+      "id": "cmp_hmlist01",
+      "type": "CardList",
+      "name": "restaurantList",
+      "masterComponentId": "__MASTER_CardList__",
+      "props": {
+        "title": "",
+        "titleField": "RestaurantName",
+        "subtitleField": "SubTitle",
+        "descriptionField": "InfoText",
+        "statusField": "OfferText",
+        "imageField": "ImageUrl",
+        "keyField": "RestaurantID",
+        "layout": "card",
+        "showChevron": true,
+        "emptyText": "No restaurants match your search."
+      },
+      "events": {
+        "onItemPress": "wf_hmopen01"
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_hmload01",
+      "name": "Load home",
+      "start": "act_hmload01",
+      "nodes": [
+        {
+          "id": "act_hmload01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_hmhome01"
+          },
+          "onError": "act_hmlerr01",
+          "next": "act_hmload02"
+        },
+        {
+          "id": "act_hmload02",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_hmlist01"
+          },
+          "onError": "act_hmlerr01"
+        },
+        {
+          "id": "act_hmlerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Restaurants not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_hmsrch01",
+      "name": "Search",
+      "start": "act_hmsrf001",
+      "nodes": [
+        {
+          "id": "act_hmsrf001",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_hmlist01"
+          },
+          "onError": "act_hmserr01"
+        },
+        {
+          "id": "act_hmserr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Search failed",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_hmopen01",
+      "name": "Open restaurant",
+      "start": "act_hmnav001",
+      "nodes": [
+        {
+          "id": "act_hmnav001",
+          "action": "Navigate",
+          "args": {
+            "routeName": "menu",
+            "mode": "push",
+            "params": {
+              "restaurantId": {
+                "type": "eventArg",
+                "path": "row.RestaurantID"
+              },
+              "customerId": {
+                "type": "screenParam",
+                "name": "customerId"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_hmtrk001",
+      "name": "Track active order",
+      "start": "act_hmnav002",
+      "nodes": [
+        {
+          "id": "act_hmnav002",
+          "action": "Navigate",
+          "args": {
+            "routeName": "track",
+            "mode": "push",
+            "params": {
+              "orderId": {
+                "type": "component",
+                "id": "cmp_hmaoid01",
+                "property": "value"
+              },
+              "customerId": {
+                "type": "screenParam",
+                "name": "customerId"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_hmout001",
+      "name": "Sign out",
+      "start": "act_hmout001",
+      "nodes": [
+        {
+          "id": "act_hmout001",
+          "action": "Navigate",
+          "args": {
+            "routeName": "login",
+            "mode": "reset"
+          }
+        }
+      ]
+    }
+  ]
+}

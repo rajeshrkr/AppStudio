@@ -1,0 +1,792 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Approval Details",
+    "routeName": "approval-details",
+    "isInitial": false,
+    "parameters": [
+      {
+        "name": "certId",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "approverCode",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "events": {
+      "onLoad": "wf_dtload01",
+      "onFocus": null
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_dtget001",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_Cert_Get_sp",
+      "inputs": [
+        {
+          "param": "CertID",
+          "from": {
+            "type": "screenParam",
+            "name": "certId"
+          }
+        },
+        {
+          "param": "ApproverCode",
+          "from": {
+            "type": "screenParam",
+            "name": "approverCode"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$[0].CertTitle",
+          "target": {
+            "component": "cmp_dttitle1",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].Location",
+          "target": {
+            "component": "cmp_dtloc001",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].CertType",
+          "target": {
+            "component": "cmp_dttype01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].WorkCentre",
+          "target": {
+            "component": "cmp_dtwork01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].WeekYear",
+          "target": {
+            "component": "cmp_dtweek01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].RaisedBy",
+          "target": {
+            "component": "cmp_dtraise1",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ApproverText",
+          "target": {
+            "component": "cmp_dtappr01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].PeriodText",
+          "target": {
+            "component": "cmp_dtperd01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].WorkStatus",
+          "target": {
+            "component": "cmp_dtstat01",
+            "property": "value"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_dtdocs01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_Cert_Documents_sp",
+      "inputs": [
+        {
+          "param": "CertID",
+          "from": {
+            "type": "screenParam",
+            "name": "certId"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_dtdocl01",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "manual"
+    },
+    {
+      "id": "bnd_dttrail1",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_Cert_Trail_sp",
+      "inputs": [
+        {
+          "param": "CertID",
+          "from": {
+            "type": "screenParam",
+            "name": "certId"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_dttrl001",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "manual"
+    },
+    {
+      "id": "bnd_dtauth01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_Cert_Authorize_sp",
+      "inputs": [
+        {
+          "param": "CertID",
+          "from": {
+            "type": "screenParam",
+            "name": "certId"
+          }
+        },
+        {
+          "param": "ApproverCode",
+          "from": {
+            "type": "screenParam",
+            "name": "approverCode"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    },
+    {
+      "id": "bnd_dtret001",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_Cert_Return_sp",
+      "inputs": [
+        {
+          "param": "CertID",
+          "from": {
+            "type": "screenParam",
+            "name": "certId"
+          }
+        },
+        {
+          "param": "ApproverCode",
+          "from": {
+            "type": "screenParam",
+            "name": "approverCode"
+          }
+        },
+        {
+          "param": "Reason",
+          "from": {
+            "type": "component",
+            "id": "cmp_dtrsn001",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_dtcard01",
+      "type": "Container",
+      "name": "certificateCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "children": [
+        {
+          "id": "cmp_dttitle1",
+          "type": "Text",
+          "name": "certificateTitle",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Loading…",
+            "variant": "heading3"
+          }
+        },
+        {
+          "id": "cmp_dtcols01",
+          "type": "Columns",
+          "name": "detailColumns",
+          "masterComponentId": "__MASTER_Columns__",
+          "props": {
+            "count": 2,
+            "gap": "md",
+            "phone": "keep"
+          },
+          "slots": {
+            "col1": [
+              {
+                "id": "cmp_dtloc001",
+                "type": "DisplayField",
+                "name": "locationField",
+                "masterComponentId": "__MASTER_DisplayField__",
+                "props": {
+                  "label": "",
+                  "icon": "geo-alt",
+                  "iconPosition": "left",
+                  "emptyText": "—"
+                }
+              },
+              {
+                "id": "cmp_dtwork01",
+                "type": "DisplayField",
+                "name": "workCentreField",
+                "masterComponentId": "__MASTER_DisplayField__",
+                "props": {
+                  "label": "",
+                  "icon": "wrench",
+                  "iconPosition": "left",
+                  "emptyText": "—"
+                }
+              },
+              {
+                "id": "cmp_dtraise1",
+                "type": "DisplayField",
+                "name": "raisedByField",
+                "masterComponentId": "__MASTER_DisplayField__",
+                "props": {
+                  "label": "",
+                  "icon": "person",
+                  "iconPosition": "left",
+                  "emptyText": "—"
+                }
+              },
+              {
+                "id": "cmp_dtperd01",
+                "type": "DisplayField",
+                "name": "periodField",
+                "masterComponentId": "__MASTER_DisplayField__",
+                "props": {
+                  "label": "",
+                  "icon": "calendar",
+                  "iconPosition": "left",
+                  "emptyText": "—"
+                }
+              }
+            ],
+            "col2": [
+              {
+                "id": "cmp_dttype01",
+                "type": "DisplayField",
+                "name": "typeField",
+                "masterComponentId": "__MASTER_DisplayField__",
+                "props": {
+                  "label": "",
+                  "icon": "file-earmark-text",
+                  "iconPosition": "left",
+                  "emptyText": "—"
+                }
+              },
+              {
+                "id": "cmp_dtweek01",
+                "type": "DisplayField",
+                "name": "weekField",
+                "masterComponentId": "__MASTER_DisplayField__",
+                "props": {
+                  "label": "",
+                  "icon": "calendar-week",
+                  "iconPosition": "left",
+                  "emptyText": "—"
+                }
+              },
+              {
+                "id": "cmp_dtappr01",
+                "type": "DisplayField",
+                "name": "approverField",
+                "masterComponentId": "__MASTER_DisplayField__",
+                "props": {
+                  "label": "",
+                  "icon": "person",
+                  "iconPosition": "left",
+                  "emptyText": "—"
+                }
+              },
+              {
+                "id": "cmp_dtstat01",
+                "type": "DisplayField",
+                "name": "statusField",
+                "masterComponentId": "__MASTER_DisplayField__",
+                "props": {
+                  "label": "",
+                  "icon": "file-earmark-text",
+                  "iconPosition": "left",
+                  "emptyText": "—"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "cmp_dtdiv001",
+          "type": "Divider",
+          "name": "cardDivider",
+          "masterComponentId": "__MASTER_Divider__",
+          "props": {}
+        },
+        {
+          "id": "cmp_dticons1",
+          "type": "Container",
+          "name": "iconRow",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "horizontal",
+            "border": false
+          },
+          "children": [
+            {
+              "id": "cmp_dtdocb01",
+              "type": "Icon",
+              "name": "documentsIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "file-earmark-richtext",
+                "size": 26,
+                "label": "Documents"
+              },
+              "events": {
+                "onPress": "wf_dtdocs01"
+              },
+              "style": {
+                "borderWidth": 1,
+                "borderColor": "#dbe4f0",
+                "borderRadius": 10,
+                "paddingVertical": 12,
+                "paddingHorizontal": 12,
+                "color": "#4b5a70"
+              }
+            },
+            {
+              "id": "cmp_dttrlb01",
+              "type": "Icon",
+              "name": "trailIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "diagram-3",
+                "size": 26,
+                "label": "Approval trail"
+              },
+              "events": {
+                "onPress": "wf_dttrail1"
+              },
+              "style": {
+                "borderWidth": 1,
+                "borderColor": "#dbe4f0",
+                "borderRadius": 10,
+                "paddingVertical": 12,
+                "paddingHorizontal": 12,
+                "color": "#4b5a70"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cmp_dtrbox01",
+      "type": "Container",
+      "name": "reasonCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "children": [
+        {
+          "id": "cmp_dtrsn001",
+          "type": "TextBox",
+          "name": "rejectReasonBox",
+          "masterComponentId": "__MASTER_TextBox__",
+          "props": {
+            "label": "Reject Reason",
+            "placeholder": "Enter Reject Reason",
+            "inputType": "multiline",
+            "maxLength": 500,
+            "minLength": 5,
+            "required": true,
+            "requiredMessage": "Enter the reject reason before returning this certificate.",
+            "helpText": "Needed only for Return."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_dtbtns01",
+      "type": "Columns",
+      "name": "actionButtons",
+      "masterComponentId": "__MASTER_Columns__",
+      "props": {
+        "count": 2,
+        "gap": "md",
+        "phone": "keep"
+      },
+      "slots": {
+        "col1": [
+          {
+            "id": "cmp_dtauth01",
+            "type": "Button",
+            "name": "authorizeButton",
+            "masterComponentId": "__MASTER_Button__",
+            "props": {
+              "text": "AUTHORIZE",
+              "variant": "primary",
+              "fullWidth": true
+            },
+            "events": {
+              "onPress": "wf_dtauth01"
+            },
+            "style": {
+              "backgroundColor": "#14b86f",
+              "borderColor": "#14b86f"
+            }
+          }
+        ],
+        "col2": [
+          {
+            "id": "cmp_dtret001",
+            "type": "Button",
+            "name": "returnButton",
+            "masterComponentId": "__MASTER_Button__",
+            "props": {
+              "text": "Return",
+              "variant": "danger",
+              "fullWidth": true
+            },
+            "events": {
+              "onPress": "wf_dtret001"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "cmp_dtdocm01",
+      "type": "Modal",
+      "name": "documentsModal",
+      "masterComponentId": "__MASTER_Modal__",
+      "props": {
+        "title": "Documents",
+        "size": "medium",
+        "showClose": true,
+        "dismissOnBackdrop": true
+      },
+      "children": [
+        {
+          "id": "cmp_dtdocl01",
+          "type": "CardList",
+          "name": "documentsList",
+          "masterComponentId": "__MASTER_CardList__",
+          "props": {
+            "title": "",
+            "titleField": "DocName",
+            "subtitleField": "DocInfo",
+            "descriptionField": "UploadedText",
+            "statusField": "",
+            "rightField": "UploadedOn",
+            "keyField": "DocumentID",
+            "layout": "list",
+            "showChevron": false,
+            "emptyText": "No documents attached."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_dttrlm01",
+      "type": "Modal",
+      "name": "trailModal",
+      "masterComponentId": "__MASTER_Modal__",
+      "props": {
+        "title": "Approval trail",
+        "size": "medium",
+        "showClose": true,
+        "dismissOnBackdrop": true
+      },
+      "children": [
+        {
+          "id": "cmp_dttrl001",
+          "type": "Workflow",
+          "name": "approvalTrail",
+          "masterComponentId": "__MASTER_Workflow__",
+          "props": {
+            "title": "",
+            "nameField": "ActorName",
+            "statusField": "StepStatus",
+            "updatedTimeField": "ActionTime",
+            "orderField": "StepNo",
+            "showOrder": true,
+            "emptyText": "No approval history."
+          }
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_dtload01",
+      "name": "Load certificate",
+      "start": "act_dtlcal01",
+      "nodes": [
+        {
+          "id": "act_dtlcal01",
+          "action": "CallDataSource",
+          "args": {
+            "dataSourceId": "bnd_dtget001"
+          },
+          "next": "act_dtlchk01",
+          "onError": "act_dtlerr01"
+        },
+        {
+          "id": "act_dtlerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Certificate not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        },
+        {
+          "id": "act_dtlchk01",
+          "action": "ResponseCondition",
+          "args": {
+            "path": "$.resultSets[0].rows[0].CertID",
+            "operator": "notEmpty"
+          },
+          "nextTrue": "act_dtlstp01",
+          "nextFalse": "act_dtlnf001"
+        },
+        {
+          "id": "act_dtlnf001",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Not available",
+            "message": "This certificate is not assigned to you."
+          },
+          "next": "act_dtlbck01"
+        },
+        {
+          "id": "act_dtlbck01",
+          "action": "Navigate",
+          "args": {
+            "back": true
+          }
+        },
+        {
+          "id": "act_dtlstp01",
+          "action": "StopWorkflow",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "wf_dtauth01",
+      "name": "Authorize",
+      "start": "act_dtacnf01",
+      "nodes": [
+        {
+          "id": "act_dtacnf01",
+          "action": "Confirm",
+          "args": {
+            "title": "Authorize certificate",
+            "message": {
+              "type": "component",
+              "id": "cmp_dttitle1",
+              "property": "text"
+            },
+            "okText": "Authorize",
+            "cancelText": "Cancel"
+          },
+          "next": "act_autcall1"
+        },
+        {
+          "id": "act_autcall1",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_dtauth01",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "successTitle": "Authorized",
+            "failureTitle": "Not authorized"
+          },
+          "next": "act_dtabck01"
+        },
+        {
+          "id": "act_dtabck01",
+          "action": "Navigate",
+          "args": {
+            "back": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_dtret001",
+      "name": "Return",
+      "start": "act_dtrval01",
+      "nodes": [
+        {
+          "id": "act_dtrval01",
+          "action": "Validate",
+          "args": {
+            "container": "cmp_dtrbox01"
+          },
+          "next": "act_dtrcnf01",
+          "onError": "act_dtrvms01"
+        },
+        {
+          "id": "act_dtrvms01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "toast",
+            "message": "Enter the reject reason first."
+          }
+        },
+        {
+          "id": "act_dtrcnf01",
+          "action": "Confirm",
+          "args": {
+            "title": "Return certificate",
+            "message": "Return this certificate to the originator?",
+            "okText": "Return",
+            "cancelText": "Cancel"
+          },
+          "next": "act_retcall1"
+        },
+        {
+          "id": "act_retcall1",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_dtret001",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "successTitle": "Returned",
+            "failureTitle": "Not returned"
+          },
+          "next": "act_dtrbck01"
+        },
+        {
+          "id": "act_dtrbck01",
+          "action": "Navigate",
+          "args": {
+            "back": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_dtdocs01",
+      "name": "Show documents",
+      "start": "act_dtdref01",
+      "nodes": [
+        {
+          "id": "act_dtdref01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_dtdocs01"
+          },
+          "next": "act_dtdopn01",
+          "onError": "act_dtderr01"
+        },
+        {
+          "id": "act_dtderr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Documents not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        },
+        {
+          "id": "act_dtdopn01",
+          "action": "OpenModal",
+          "args": {
+            "modal": "cmp_dtdocm01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_dttrail1",
+      "name": "Show approval trail",
+      "start": "act_dttref01",
+      "nodes": [
+        {
+          "id": "act_dttref01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_dttrail1"
+          },
+          "next": "act_dttopn01",
+          "onError": "act_dtterr01"
+        },
+        {
+          "id": "act_dtterr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Trail not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        },
+        {
+          "id": "act_dttopn01",
+          "action": "OpenModal",
+          "args": {
+            "modal": "cmp_dttrlm01"
+          }
+        }
+      ]
+    }
+  ]
+}

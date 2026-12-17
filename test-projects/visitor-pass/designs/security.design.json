@@ -1,0 +1,563 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Security Desk",
+    "routeName": "security",
+    "isInitial": false,
+    "parameters": [],
+    "events": {
+      "onLoad": null,
+      "onFocus": "wf_sdload01"
+    },
+    "hideHeader": true,
+    "background": {
+      "color": "#f4f7fb"
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_sddash01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_Visitor_Dashboard_sp",
+      "inputs": [
+        {
+          "param": "UserCode",
+          "from": {
+            "type": "formula",
+            "expr": "app.userCode"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$[0].Greeting",
+          "target": {
+            "component": "cmp_sdgreet1",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].TodayText",
+          "target": {
+            "component": "cmp_sdtoday1",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ExpectedCount",
+          "target": {
+            "component": "cmp_sdkpi001",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].OnSiteCount",
+          "target": {
+            "component": "cmp_sdkpi002",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ReadyToLeaveCount",
+          "target": {
+            "component": "cmp_sdkpi003",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].CheckedOutTodayCount",
+          "target": {
+            "component": "cmp_sdkpi004",
+            "property": "value"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_sdlist01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_Visitor_PassSearch_sp",
+      "inputs": [
+        {
+          "param": "UserCode",
+          "from": {
+            "type": "formula",
+            "expr": "app.userCode"
+          }
+        },
+        {
+          "param": "Search",
+          "from": {
+            "type": "component",
+            "id": "cmp_sdsrch01",
+            "property": "value"
+          }
+        },
+        {
+          "param": "Filter",
+          "from": {
+            "type": "component",
+            "id": "cmp_sdfilt01",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_sdlist01",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "event"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_sdtop001",
+      "type": "Container",
+      "name": "topBar",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false
+      },
+      "style": {
+        "backgroundColor": "#0b2a4a",
+        "borderRadius": 16,
+        "paddingVertical": 14,
+        "paddingHorizontal": 14,
+        "marginTop": 8
+      },
+      "children": [
+        {
+          "id": "cmp_sdrow001",
+          "type": "Container",
+          "name": "greetingRow",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "horizontal",
+            "border": false,
+            "justifyContent": "space-between",
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_sdrole01",
+              "type": "Text",
+              "name": "roleText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "SECURITY DESK",
+                "variant": "caption",
+                "icon": "shield-check",
+                "iconPosition": "left"
+              },
+              "style": {
+                "color": "#9fc0f5",
+                "fontWeight": "700"
+              }
+            },
+            {
+              "id": "cmp_sdout001",
+              "type": "Icon",
+              "name": "signOutIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "box-arrow-right",
+                "size": 22,
+                "label": "Sign out"
+              },
+              "events": {
+                "onPress": "wf_sdout001"
+              },
+              "style": {
+                "color": "#ffffff"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_sdgreet1",
+          "type": "Text",
+          "name": "greetingText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Welcome",
+            "variant": "heading2"
+          },
+          "style": {
+            "color": "#ffffff",
+            "marginTop": 2
+          }
+        },
+        {
+          "id": "cmp_sdtoday1",
+          "type": "Text",
+          "name": "todayText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "caption"
+          },
+          "style": {
+            "color": "#cfe0fb"
+          }
+        },
+        {
+          "id": "cmp_sdsrch01",
+          "type": "SearchBox",
+          "name": "searchBox",
+          "masterComponentId": "__MASTER_SearchBox__",
+          "props": {
+            "placeholder": "Search name, mobile, pass no. or host",
+            "debounceMs": 400,
+            "minLength": 0,
+            "icon": "search"
+          },
+          "events": {
+            "onSearch": "wf_sdsrch01"
+          },
+          "style": {
+            "marginTop": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_sdcols01",
+      "type": "Columns",
+      "name": "countColumns",
+      "masterComponentId": "__MASTER_Columns__",
+      "props": {
+        "count": 2,
+        "gap": "sm",
+        "phone": "keep"
+      },
+      "style": {
+        "marginTop": 4
+      },
+      "slots": {
+        "col1": [
+          {
+            "id": "cmp_sdkpi001",
+            "type": "MetricCard",
+            "name": "expectedCard",
+            "masterComponentId": "__MASTER_MetricCard__",
+            "props": {
+              "title": "Expected",
+              "value": "0",
+              "format": "number",
+              "icon": "calendar-check",
+              "iconPosition": "left"
+            },
+            "style": {
+              "paddingVertical": 10,
+              "paddingHorizontal": 12
+            }
+          },
+          {
+            "id": "cmp_sdkpi003",
+            "type": "MetricCard",
+            "name": "readyCard",
+            "masterComponentId": "__MASTER_MetricCard__",
+            "props": {
+              "title": "Ready to leave",
+              "value": "0",
+              "format": "number",
+              "icon": "box-arrow-right",
+              "iconPosition": "left"
+            },
+            "style": {
+              "paddingVertical": 10,
+              "paddingHorizontal": 12
+            }
+          }
+        ],
+        "col2": [
+          {
+            "id": "cmp_sdkpi002",
+            "type": "MetricCard",
+            "name": "onSiteCard",
+            "masterComponentId": "__MASTER_MetricCard__",
+            "props": {
+              "title": "On site",
+              "value": "0",
+              "format": "number",
+              "icon": "people-fill",
+              "iconPosition": "left"
+            },
+            "style": {
+              "paddingVertical": 10,
+              "paddingHorizontal": 12
+            }
+          },
+          {
+            "id": "cmp_sdkpi004",
+            "type": "MetricCard",
+            "name": "outCard",
+            "masterComponentId": "__MASTER_MetricCard__",
+            "props": {
+              "title": "Out today",
+              "value": "0",
+              "format": "number",
+              "icon": "check2-circle",
+              "iconPosition": "left"
+            },
+            "style": {
+              "paddingVertical": 10,
+              "paddingHorizontal": 12
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "cmp_sdfilt01",
+      "type": "RadioGroup",
+      "name": "statusFilter",
+      "masterComponentId": "__MASTER_RadioGroup__",
+      "props": {
+        "label": "",
+        "options": {
+          "source": "static",
+          "items": [
+            {
+              "value": "ACTIVE",
+              "label": "Active"
+            },
+            {
+              "value": "EXPECTED",
+              "label": "Expected"
+            },
+            {
+              "value": "OUT",
+              "label": "Checked out"
+            }
+          ]
+        },
+        "direction": "horizontal",
+        "defaultValue": "ACTIVE"
+      },
+      "events": {
+        "onChange": "wf_sdsrch01"
+      },
+      "style": {
+        "marginTop": 2
+      }
+    },
+    {
+      "id": "cmp_sdlist01",
+      "type": "CardList",
+      "name": "visitorList",
+      "masterComponentId": "__MASTER_CardList__",
+      "props": {
+        "title": "Visitors",
+        "titleField": "VisitorName",
+        "subtitleField": "SubTitle",
+        "descriptionField": "InfoText",
+        "statusField": "StatusText",
+        "rightField": "TimeText",
+        "keyField": "PassID",
+        "layout": "card",
+        "showChevron": true,
+        "emptyText": "No visitors here. Register a visitor to get started."
+      },
+      "events": {
+        "onItemPress": "wf_sdopen01"
+      }
+    },
+    {
+      "id": "cmp_sdbar001",
+      "type": "Container",
+      "name": "bottomBar",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false,
+        "dock": "bottom"
+      },
+      "children": [
+        {
+          "id": "cmp_sdreg001",
+          "type": "Button",
+          "name": "registerButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "Register visitor",
+            "variant": "primary",
+            "fullWidth": true,
+            "icon": "person-plus-fill"
+          },
+          "events": {
+            "onPress": "wf_sdreg001"
+          }
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_sdload01",
+      "name": "Load security desk",
+      "start": "act_sdauth01",
+      "nodes": [
+        {
+          "id": "act_sdauth01",
+          "action": "Condition",
+          "args": {
+            "expr": "isEmpty(app.userCode)"
+          },
+          "nextTrue": "act_sdauth02",
+          "nextFalse": "act_sdload01"
+        },
+        {
+          "id": "act_sdauth02",
+          "action": "Navigate",
+          "args": {
+            "routeName": "login",
+            "mode": "reset",
+            "params": {}
+          }
+        },
+        {
+          "id": "act_sdload01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_sddash01"
+          },
+          "onError": "act_sdlerr01",
+          "next": "act_sdload02"
+        },
+        {
+          "id": "act_sdload02",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_sdlist01"
+          },
+          "onError": "act_sdlerr01"
+        },
+        {
+          "id": "act_sdlerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Visitors not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_sdsrch01",
+      "name": "Search",
+      "start": "act_sdsrf001",
+      "nodes": [
+        {
+          "id": "act_sdsrf001",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_sdlist01"
+          },
+          "onError": "act_sdserr01"
+        },
+        {
+          "id": "act_sdserr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Search failed",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_sdopen01",
+      "name": "Open visitor pass",
+      "start": "act_sdnav001",
+      "nodes": [
+        {
+          "id": "act_sdnav001",
+          "action": "Navigate",
+          "args": {
+            "routeName": "pass",
+            "mode": "push",
+            "params": {
+              "passId": {
+                "type": "eventArg",
+                "path": "row.PassID"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_sdreg001",
+      "name": "Register visitor",
+      "start": "act_sdnav002",
+      "nodes": [
+        {
+          "id": "act_sdnav002",
+          "action": "Navigate",
+          "args": {
+            "routeName": "register",
+            "mode": "push",
+            "params": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_sdout001",
+      "name": "Sign out",
+      "start": "act_sdout001",
+      "nodes": [
+        {
+          "id": "act_sdout001",
+          "action": "Confirm",
+          "args": {
+            "title": "Sign out",
+            "message": "Sign out of Visitor Pass?",
+            "okText": "Sign out",
+            "cancelText": "Cancel"
+          },
+          "next": "act_sdout002"
+        },
+        {
+          "id": "act_sdout002",
+          "action": "ClearSession",
+          "args": {},
+          "next": "act_sdout003"
+        },
+        {
+          "id": "act_sdout003",
+          "action": "Navigate",
+          "args": {
+            "routeName": "login",
+            "mode": "reset",
+            "params": {}
+          }
+        }
+      ]
+    }
+  ]
+}

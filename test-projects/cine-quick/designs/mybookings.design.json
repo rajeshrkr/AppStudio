@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "My bookings",
+    "routeName": "mybookings",
+    "isInitial": false,
+    "parameters": [],
+    "events": {
+      "onLoad": null,
+      "onFocus": "wf_mbload01"
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_mblist01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_CQ_Booking_List_sp",
+      "inputs": [],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_mblist01",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "event"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_mblist01",
+      "type": "CardList",
+      "name": "bookingList",
+      "masterComponentId": "__MASTER_CardList__",
+      "props": {
+        "title": "",
+        "titleField": "Title",
+        "subtitleField": "SubTitle",
+        "descriptionField": "InfoText",
+        "statusField": "StatusText",
+        "keyField": "BookingID",
+        "layout": "card",
+        "showChevron": true,
+        "emptyText": "No bookings yet. Pick a movie to book your first show."
+      },
+      "events": {
+        "onItemPress": "wf_mbopen01"
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_mbload01",
+      "name": "Load bookings",
+      "start": "act_mbload01",
+      "nodes": [
+        {
+          "id": "act_mbload01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_mblist01"
+          },
+          "onError": "act_mblerr01"
+        },
+        {
+          "id": "act_mblerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Bookings not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_mbopen01",
+      "name": "Open ticket",
+      "start": "act_mbnav001",
+      "nodes": [
+        {
+          "id": "act_mbnav001",
+          "action": "Navigate",
+          "args": {
+            "routeName": "ticket",
+            "mode": "push",
+            "params": {
+              "bookingId": {
+                "type": "eventArg",
+                "path": "row.BookingID"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

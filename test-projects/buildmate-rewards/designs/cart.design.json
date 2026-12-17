@@ -1,0 +1,411 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "My cart",
+    "routeName": "cart",
+    "isInitial": false,
+    "parameters": [],
+    "events": {
+      "onLoad": null,
+      "onFocus": "wf_ctload01"
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_ctsumm01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_BM_Cart_Summary_sp",
+      "inputs": [],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$[0].TotalText",
+          "target": {
+            "component": "cmp_cttotl01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].AvailableText",
+          "target": {
+            "component": "cmp_ctavl001",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].NoteText",
+          "target": {
+            "component": "cmp_ctnote01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].CanOrder",
+          "target": {
+            "component": "cmp_ctordr01",
+            "property": "visible"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_ctlist01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_BM_Cart_List_sp",
+      "inputs": [],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_ctlist01",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_ctords01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_BM_Order_List_sp",
+      "inputs": [],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_ctords01",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_ctrmv001",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_BM_Cart_Remove_sp",
+      "inputs": [
+        {
+          "param": "RewardID",
+          "from": {
+            "type": "eventArg",
+            "path": "row.RewardID"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    },
+    {
+      "id": "bnd_ctplce01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_BM_Order_Place_sp",
+      "inputs": [],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_ctsumc01",
+      "type": "Container",
+      "name": "cartSummaryCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false
+      },
+      "style": {
+        "borderRadius": 18,
+        "paddingVertical": 16,
+        "paddingHorizontal": 16,
+        "backgroundColor": "#dfe7fb",
+        "marginTop": 6
+      },
+      "children": [
+        {
+          "id": "cmp_ctttl001",
+          "type": "Text",
+          "name": "totalLabel",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Cart total",
+            "variant": "caption"
+          }
+        },
+        {
+          "id": "cmp_cttotl01",
+          "type": "Text",
+          "name": "totalText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "heading2"
+          },
+          "style": {
+            "color": "#1b2433"
+          }
+        },
+        {
+          "id": "cmp_ctavl001",
+          "type": "Text",
+          "name": "availableText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "caption",
+            "icon": "coin",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_ctnote01",
+          "type": "Text",
+          "name": "noteText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "caption"
+          },
+          "style": {
+            "color": "#b26a00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_cthint01",
+      "type": "Text",
+      "name": "hintText",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Tap an item to remove it.",
+        "variant": "caption"
+      },
+      "style": {
+        "marginTop": 6
+      }
+    },
+    {
+      "id": "cmp_ctlist01",
+      "type": "CardList",
+      "name": "cartList",
+      "masterComponentId": "__MASTER_CardList__",
+      "props": {
+        "title": "",
+        "titleField": "RewardName",
+        "subtitleField": "QtyText",
+        "rightField": "PointsText",
+        "keyField": "RewardID",
+        "layout": "list",
+        "showChevron": false,
+        "emptyText": "No items in your cart."
+      },
+      "events": {
+        "onItemPress": "wf_ctrmv001"
+      }
+    },
+    {
+      "id": "cmp_ctordr01",
+      "type": "Button",
+      "name": "placeOrderButton",
+      "masterComponentId": "__MASTER_Button__",
+      "props": {
+        "text": "Place order",
+        "variant": "primary",
+        "fullWidth": true,
+        "icon": "bag"
+      },
+      "common": {
+        "visible": false
+      },
+      "events": {
+        "onPress": "wf_ctplce01"
+      },
+      "style": {
+        "marginTop": 8
+      }
+    },
+    {
+      "id": "cmp_ctordh01",
+      "type": "Text",
+      "name": "ordersHeading",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Recent orders",
+        "variant": "heading3"
+      },
+      "style": {
+        "marginTop": 14,
+        "color": "#1b2433"
+      }
+    },
+    {
+      "id": "cmp_ctords01",
+      "type": "CardList",
+      "name": "orderList",
+      "masterComponentId": "__MASTER_CardList__",
+      "props": {
+        "title": "",
+        "titleField": "ItemsText",
+        "subtitleField": "OrderCode",
+        "descriptionField": "InfoText",
+        "statusField": "StatusText",
+        "keyField": "OrderID",
+        "layout": "card",
+        "showChevron": false,
+        "emptyText": "No orders yet."
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_ctload01",
+      "name": "Load cart",
+      "start": "act_ctload01",
+      "nodes": [
+        {
+          "id": "act_ctload01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_ctsumm01"
+          },
+          "onError": "act_ctlerr01",
+          "next": "act_ctload02"
+        },
+        {
+          "id": "act_ctload02",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_ctlist01"
+          },
+          "onError": "act_ctlerr01",
+          "next": "act_ctload03"
+        },
+        {
+          "id": "act_ctload03",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_ctords01"
+          },
+          "onError": "act_ctlerr01"
+        },
+        {
+          "id": "act_ctlerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Cart not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_ctrmv001",
+      "name": "Remove item",
+      "start": "act_ctcnf001",
+      "nodes": [
+        {
+          "id": "act_ctcnf001",
+          "action": "Confirm",
+          "args": {
+            "title": "Remove item",
+            "message": "Remove this reward from your cart?",
+            "okText": "Remove",
+            "cancelText": "Keep"
+          },
+          "next": "act_ctcall01"
+        },
+        {
+          "id": "act_ctcall01",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_ctrmv001",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "Not removed"
+          },
+          "next": "act_ctref001"
+        },
+        {
+          "id": "act_ctref001",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_ctsumm01"
+          },
+          "next": "act_ctref002"
+        },
+        {
+          "id": "act_ctref002",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_ctlist01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_ctplce01",
+      "name": "Place order",
+      "start": "act_ctcnf002",
+      "nodes": [
+        {
+          "id": "act_ctcnf002",
+          "action": "Confirm",
+          "args": {
+            "title": "Place order",
+            "message": "Order these rewards with your points? Your engineer delivers them.",
+            "okText": "Place order",
+            "cancelText": "Cancel"
+          },
+          "next": "act_ctcall02"
+        },
+        {
+          "id": "act_ctcall02",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_ctplce01",
+            "onSuccess": "alert",
+            "onFailure": "alert",
+            "failureTitle": "Order not placed"
+          },
+          "next": "act_ctref003"
+        },
+        {
+          "id": "act_ctref003",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_ctsumm01"
+          },
+          "next": "act_ctref004"
+        },
+        {
+          "id": "act_ctref004",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_ctlist01"
+          },
+          "next": "act_ctref005"
+        },
+        {
+          "id": "act_ctref005",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_ctords01"
+          }
+        }
+      ]
+    }
+  ]
+}

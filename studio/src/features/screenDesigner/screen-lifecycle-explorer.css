@@ -1,0 +1,6 @@
+.lifecycle-explorer .lifecycle-search { width: min(100%, 330px); }
+.lifecycle-explorer .lifecycle-filter { width: 165px; }
+.lifecycle-explorer .lifecycle-table { max-height: min(65vh, 640px); overflow: auto; }
+.lifecycle-explorer .lifecycle-table thead th { position: sticky; top: 0; z-index: 1; white-space: nowrap; }
+.lifecycle-explorer .lifecycle-meta { font-size: .72rem; }
+.lifecycle-explorer td { padding: .4rem .55rem; }

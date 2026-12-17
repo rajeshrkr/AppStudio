@@ -1,0 +1,700 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Cart",
+    "routeName": "cart",
+    "isInitial": false,
+    "parameters": [
+      {
+        "name": "customerId",
+        "type": "number",
+        "required": true
+      }
+    ],
+    "events": {
+      "onLoad": null,
+      "onFocus": "wf_ctload01"
+    }
+  },
+  "variables": [
+    {
+      "id": "var_itemId",
+      "type": "number",
+      "defaultValue": null
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "bnd_ctlist01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_FD_Cart_Get_sp",
+      "inputs": [
+        {
+          "param": "CustomerID",
+          "from": {
+            "type": "screenParam",
+            "name": "customerId"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_ctlist01",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_ctsumm01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_FD_Cart_Summary_sp",
+      "inputs": [
+        {
+          "param": "CustomerID",
+          "from": {
+            "type": "screenParam",
+            "name": "customerId"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$[0].RestaurantName",
+          "target": {
+            "component": "cmp_ctrest01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ItemTotalText",
+          "target": {
+            "component": "cmp_ctitem01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].DeliveryFeeText",
+          "target": {
+            "component": "cmp_ctfee001",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].TaxText",
+          "target": {
+            "component": "cmp_cttax001",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ToPayText",
+          "target": {
+            "component": "cmp_ctpay001",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].Address",
+          "target": {
+            "component": "cmp_ctaddr01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].PlaceText",
+          "target": {
+            "component": "cmp_ctplace2",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowPlace",
+          "target": {
+            "component": "cmp_ctbill01",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowPlace",
+          "target": {
+            "component": "cmp_ctdlv001",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowPlace",
+          "target": {
+            "component": "cmp_ctplace1",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowPlace",
+          "target": {
+            "component": "cmp_cthint01",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowEmpty",
+          "target": {
+            "component": "cmp_ctempt01",
+            "property": "visible"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_ctrem001",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_FD_Cart_Remove_sp",
+      "inputs": [
+        {
+          "param": "CustomerID",
+          "from": {
+            "type": "screenParam",
+            "name": "customerId"
+          }
+        },
+        {
+          "param": "ItemID",
+          "from": {
+            "type": "variable",
+            "id": "var_itemId"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    },
+    {
+      "id": "bnd_ctplace1",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_FD_Order_Place_sp",
+      "inputs": [
+        {
+          "param": "CustomerID",
+          "from": {
+            "type": "screenParam",
+            "name": "customerId"
+          }
+        },
+        {
+          "param": "Address",
+          "from": {
+            "type": "component",
+            "id": "cmp_ctaddr01",
+            "property": "value"
+          }
+        },
+        {
+          "param": "PaymentMode",
+          "from": {
+            "type": "component",
+            "id": "cmp_ctpaym01",
+            "property": "value"
+          }
+        },
+        {
+          "param": "Instructions",
+          "from": {
+            "type": "component",
+            "id": "cmp_ctnote01",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_ctrest01",
+      "type": "Text",
+      "name": "restaurantName",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "",
+        "variant": "heading2",
+        "icon": "shop",
+        "iconPosition": "left"
+      }
+    },
+    {
+      "id": "cmp_cthint01",
+      "type": "Text",
+      "name": "removeHint",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Tap an item to remove one.",
+        "variant": "caption"
+      },
+      "common": {
+        "visible": false
+      }
+    },
+    {
+      "id": "cmp_ctlist01",
+      "type": "CardList",
+      "name": "cartList",
+      "masterComponentId": "__MASTER_CardList__",
+      "props": {
+        "title": "",
+        "titleField": "ItemName",
+        "subtitleField": "SubTitle",
+        "statusField": "VegText",
+        "rightField": "AmountText",
+        "imageField": "ImageUrl",
+        "keyField": "ItemID",
+        "layout": "list",
+        "showChevron": false,
+        "emptyText": ""
+      },
+      "events": {
+        "onItemPress": "wf_ctrem001"
+      }
+    },
+    {
+      "id": "cmp_ctempt01",
+      "type": "Container",
+      "name": "emptyCart",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false,
+        "alignItems": "center"
+      },
+      "common": {
+        "visible": false
+      },
+      "style": {
+        "paddingVertical": 24
+      },
+      "children": [
+        {
+          "id": "cmp_ctemic01",
+          "type": "Icon",
+          "name": "emptyIcon",
+          "masterComponentId": "__MASTER_Icon__",
+          "props": {
+            "name": "cart3",
+            "size": 48,
+            "label": "Empty cart"
+          },
+          "style": {
+            "color": "#f0a571"
+          }
+        },
+        {
+          "id": "cmp_ctemtx01",
+          "type": "Text",
+          "name": "emptyText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Your cart is empty. Add something tasty!",
+            "variant": "body"
+          },
+          "style": {
+            "textAlign": "center",
+            "marginTop": 8
+          }
+        },
+        {
+          "id": "cmp_ctembt01",
+          "type": "Button",
+          "name": "browseButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "Browse restaurants",
+            "variant": "secondary",
+            "icon": "shop"
+          },
+          "events": {
+            "onPress": "wf_cthome01"
+          },
+          "style": {
+            "marginTop": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_ctbill01",
+      "type": "Container",
+      "name": "billCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "common": {
+        "visible": false
+      },
+      "style": {
+        "borderRadius": 14,
+        "paddingVertical": 10,
+        "paddingHorizontal": 12,
+        "backgroundColor": "#ffffff"
+      },
+      "children": [
+        {
+          "id": "cmp_ctbilh01",
+          "type": "Text",
+          "name": "billTitle",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Bill details",
+            "variant": "heading3",
+            "icon": "receipt",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_ctitem01",
+          "type": "DisplayField",
+          "name": "itemTotal",
+          "masterComponentId": "__MASTER_DisplayField__",
+          "props": {
+            "label": "Item total",
+            "value": "",
+            "format": "text",
+            "icon": "bag",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_ctfee001",
+          "type": "DisplayField",
+          "name": "deliveryFee",
+          "masterComponentId": "__MASTER_DisplayField__",
+          "props": {
+            "label": "Delivery fee",
+            "value": "",
+            "format": "text",
+            "icon": "scooter",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_cttax001",
+          "type": "DisplayField",
+          "name": "taxes",
+          "masterComponentId": "__MASTER_DisplayField__",
+          "props": {
+            "label": "Taxes (5%)",
+            "value": "",
+            "format": "text",
+            "icon": "percent",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_ctpay001",
+          "type": "DisplayField",
+          "name": "toPay",
+          "masterComponentId": "__MASTER_DisplayField__",
+          "props": {
+            "label": "To pay",
+            "value": "",
+            "format": "text",
+            "icon": "cash-coin",
+            "iconPosition": "left"
+          },
+          "style": {
+            "fontWeight": "700",
+            "color": "#2b1d12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_ctdlv001",
+      "type": "Container",
+      "name": "deliveryCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "common": {
+        "visible": false
+      },
+      "style": {
+        "borderRadius": 14,
+        "paddingVertical": 10,
+        "paddingHorizontal": 12,
+        "backgroundColor": "#ffffff"
+      },
+      "children": [
+        {
+          "id": "cmp_ctdlvh01",
+          "type": "Text",
+          "name": "deliveryTitle",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Delivery",
+            "variant": "heading3",
+            "icon": "geo-alt-fill",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_ctaddr01",
+          "type": "TextBox",
+          "name": "addressBox",
+          "masterComponentId": "__MASTER_TextBox__",
+          "props": {
+            "label": "Delivery address",
+            "placeholder": "House / flat, street, area, city",
+            "inputType": "multiline",
+            "required": true,
+            "minLength": 10,
+            "maxLength": 300
+          }
+        },
+        {
+          "id": "cmp_ctnote01",
+          "type": "TextBox",
+          "name": "notesBox",
+          "masterComponentId": "__MASTER_TextBox__",
+          "props": {
+            "label": "Instructions for the rider (optional)",
+            "placeholder": "e.g. Ring the bell, leave at the door",
+            "inputType": "text",
+            "maxLength": 200
+          }
+        },
+        {
+          "id": "cmp_ctpaym01",
+          "type": "RadioGroup",
+          "name": "paymentChoice",
+          "masterComponentId": "__MASTER_RadioGroup__",
+          "props": {
+            "label": "Payment",
+            "options": {
+              "source": "static",
+              "items": [
+                {
+                  "value": "COD",
+                  "label": "Cash on delivery"
+                },
+                {
+                  "value": "UPI",
+                  "label": "UPI (demo)"
+                }
+              ]
+            },
+            "direction": "horizontal",
+            "defaultValue": "COD",
+            "required": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_ctplace1",
+      "type": "Container",
+      "name": "placeBar",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false,
+        "dock": "bottom"
+      },
+      "common": {
+        "visible": false
+      },
+      "children": [
+        {
+          "id": "cmp_ctplace2",
+          "type": "Button",
+          "name": "placeOrderButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "Place order",
+            "variant": "primary",
+            "fullWidth": true,
+            "icon": "bag-check-fill"
+          },
+          "events": {
+            "onPress": "wf_ctplace1"
+          }
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_ctload01",
+      "name": "Load cart",
+      "start": "act_ctload01",
+      "nodes": [
+        {
+          "id": "act_ctload01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_ctlist01"
+          },
+          "onError": "act_ctlerr01",
+          "next": "act_ctload02"
+        },
+        {
+          "id": "act_ctload02",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_ctsumm01"
+          },
+          "onError": "act_ctlerr01"
+        },
+        {
+          "id": "act_ctlerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Cart not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_ctrem001",
+      "name": "Remove one",
+      "start": "act_ctset001",
+      "nodes": [
+        {
+          "id": "act_ctset001",
+          "action": "SetVariable",
+          "args": {
+            "variable": "var_itemId",
+            "value": {
+              "type": "eventArg",
+              "path": "row.ItemID"
+            }
+          },
+          "next": "act_ctcall01"
+        },
+        {
+          "id": "act_ctcall01",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_ctrem001",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "Not removed"
+          },
+          "next": "act_ctref001"
+        },
+        {
+          "id": "act_ctref001",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_ctlist01"
+          },
+          "next": "act_ctref002"
+        },
+        {
+          "id": "act_ctref002",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_ctsumm01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_ctplace1",
+      "name": "Place order",
+      "start": "act_ctval001",
+      "nodes": [
+        {
+          "id": "act_ctval001",
+          "action": "Validate",
+          "args": {},
+          "next": "act_ctcall02",
+          "onError": "act_ctvms001"
+        },
+        {
+          "id": "act_ctvms001",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "toast",
+            "message": "Enter the delivery address and choose how to pay."
+          }
+        },
+        {
+          "id": "act_ctcall02",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_ctplace1",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "Order not placed"
+          },
+          "next": "act_ctnav001"
+        },
+        {
+          "id": "act_ctnav001",
+          "action": "Navigate",
+          "args": {
+            "routeName": "track",
+            "mode": "reset",
+            "params": {
+              "orderId": {
+                "type": "response",
+                "path": "$.resultSets[0].rows[0].OrderID"
+              },
+              "customerId": {
+                "type": "screenParam",
+                "name": "customerId"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_cthome01",
+      "name": "Browse restaurants",
+      "start": "act_cthome01",
+      "nodes": [
+        {
+          "id": "act_cthome01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "home",
+            "mode": "reset",
+            "params": {
+              "customerId": {
+                "type": "screenParam",
+                "name": "customerId"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

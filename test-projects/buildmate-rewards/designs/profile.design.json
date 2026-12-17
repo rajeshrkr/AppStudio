@@ -1,0 +1,855 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Profile",
+    "routeName": "profile",
+    "isInitial": false,
+    "parameters": [],
+    "events": {
+      "onLoad": null,
+      "onFocus": "wf_pfload01"
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_pfprof01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_BM_Profile_Get_sp",
+      "inputs": [],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$[0].MemberName",
+          "target": {
+            "component": "cmp_pfname01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].MobileText",
+          "target": {
+            "component": "cmp_pfmobl01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].MemberTypeText",
+          "target": {
+            "component": "cmp_pftype01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].PanText",
+          "target": {
+            "component": "cmp_pfpan001",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].PanStatusText",
+          "target": {
+            "component": "cmp_pfpans01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].AadhaarText",
+          "target": {
+            "component": "cmp_pfadh001",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].AadhaarStatusText",
+          "target": {
+            "component": "cmp_pfadhs01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowPanForm",
+          "target": {
+            "component": "cmp_pfpanf01",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowAadhaarForm",
+          "target": {
+            "component": "cmp_pfadhf01",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].EngineerText",
+          "target": {
+            "component": "cmp_pfeng001",
+            "property": "text"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_pfpan001",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_BM_Pan_Update_sp",
+      "inputs": [
+        {
+          "param": "PanNumber",
+          "from": {
+            "type": "component",
+            "id": "cmp_pfpanx01",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    },
+    {
+      "id": "bnd_pfadh001",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_BM_Aadhaar_Update_sp",
+      "inputs": [
+        {
+          "param": "AadhaarNumber",
+          "from": {
+            "type": "component",
+            "id": "cmp_pfadhx01",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_pfcard01",
+      "type": "Container",
+      "name": "memberCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false
+      },
+      "style": {
+        "borderRadius": 18,
+        "paddingVertical": 16,
+        "paddingHorizontal": 16,
+        "backgroundColor": "#ffffff",
+        "marginTop": 6
+      },
+      "children": [
+        {
+          "id": "cmp_pfavtr01",
+          "type": "Icon",
+          "name": "avatarIcon",
+          "masterComponentId": "__MASTER_Icon__",
+          "props": {
+            "name": "person-circle",
+            "size": 52,
+            "label": "Member"
+          },
+          "style": {
+            "color": "#1f3a7a",
+            "alignSelf": "center"
+          }
+        },
+        {
+          "id": "cmp_pfname01",
+          "type": "Text",
+          "name": "memberName",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "heading2"
+          },
+          "style": {
+            "textAlign": "center",
+            "color": "#1b2433"
+          }
+        },
+        {
+          "id": "cmp_pfmobl01",
+          "type": "Text",
+          "name": "mobileText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "body"
+          },
+          "style": {
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "cmp_pftype01",
+          "type": "Text",
+          "name": "memberTypeText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "caption"
+          },
+          "style": {
+            "textAlign": "center"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_pfkyc001",
+      "type": "Container",
+      "name": "kycCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false
+      },
+      "style": {
+        "borderRadius": 18,
+        "paddingVertical": 16,
+        "paddingHorizontal": 16,
+        "backgroundColor": "#ffffff",
+        "marginTop": 6
+      },
+      "children": [
+        {
+          "id": "cmp_pfkyct01",
+          "type": "Text",
+          "name": "kycTitle",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "KYC details",
+            "variant": "heading3"
+          },
+          "style": {
+            "color": "#1b2433"
+          }
+        },
+        {
+          "id": "cmp_pfpnrw01",
+          "type": "Container",
+          "name": "panRow",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "horizontal",
+            "border": false,
+            "justifyContent": "space-between",
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_pfpan001",
+              "type": "DisplayField",
+              "name": "panField",
+              "masterComponentId": "__MASTER_DisplayField__",
+              "props": {
+                "label": "PAN",
+                "value": "",
+                "format": "text"
+              }
+            },
+            {
+              "id": "cmp_pfpans01",
+              "type": "StatusBadge",
+              "name": "panStatus",
+              "masterComponentId": "__MASTER_StatusBadge__",
+              "props": {
+                "value": "",
+                "tone": "auto",
+                "size": "sm"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_pfadrw01",
+          "type": "Container",
+          "name": "aadhaarRow",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "horizontal",
+            "border": false,
+            "justifyContent": "space-between",
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_pfadh001",
+              "type": "DisplayField",
+              "name": "aadhaarField",
+              "masterComponentId": "__MASTER_DisplayField__",
+              "props": {
+                "label": "Aadhaar",
+                "value": "",
+                "format": "text"
+              }
+            },
+            {
+              "id": "cmp_pfadhs01",
+              "type": "StatusBadge",
+              "name": "aadhaarStatus",
+              "masterComponentId": "__MASTER_StatusBadge__",
+              "props": {
+                "value": "",
+                "tone": "auto",
+                "size": "sm"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_pfpanf01",
+          "type": "Container",
+          "name": "panForm",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false
+          },
+          "common": {
+            "visible": false
+          },
+          "style": {
+            "marginTop": 8
+          },
+          "children": [
+            {
+              "id": "cmp_pfpanx01",
+              "type": "TextBox",
+              "name": "panBox",
+              "masterComponentId": "__MASTER_TextBox__",
+              "props": {
+                "label": "PAN number",
+                "placeholder": "ABCDE1234F",
+                "inputType": "text",
+                "maxLength": 10,
+                "minLength": 10,
+                "required": true,
+                "icon": "credit-card",
+                "iconPosition": "left"
+              }
+            },
+            {
+              "id": "cmp_pfpanb01",
+              "type": "Button",
+              "name": "savePanButton",
+              "masterComponentId": "__MASTER_Button__",
+              "props": {
+                "text": "Submit PAN",
+                "variant": "primary",
+                "fullWidth": true
+              },
+              "events": {
+                "onPress": "wf_pfpan001"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_pfadhf01",
+          "type": "Container",
+          "name": "aadhaarForm",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false
+          },
+          "common": {
+            "visible": false
+          },
+          "style": {
+            "marginTop": 8
+          },
+          "children": [
+            {
+              "id": "cmp_pfadhx01",
+              "type": "TextBox",
+              "name": "aadhaarBox",
+              "masterComponentId": "__MASTER_TextBox__",
+              "props": {
+                "label": "Aadhaar number",
+                "placeholder": "12-digit Aadhaar number",
+                "inputType": "number",
+                "maxLength": 12,
+                "minLength": 12,
+                "required": true,
+                "icon": "person-badge",
+                "iconPosition": "left",
+                "helpText": "Only the last 4 digits are kept."
+              }
+            },
+            {
+              "id": "cmp_pfadhb01",
+              "type": "Button",
+              "name": "saveAadhaarButton",
+              "masterComponentId": "__MASTER_Button__",
+              "props": {
+                "text": "Save Aadhaar",
+                "variant": "primary",
+                "fullWidth": true
+              },
+              "events": {
+                "onPress": "wf_pfadh001"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cmp_pfengc01",
+      "type": "Container",
+      "name": "engineerCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false
+      },
+      "style": {
+        "borderRadius": 18,
+        "paddingVertical": 16,
+        "paddingHorizontal": 16,
+        "backgroundColor": "#ffffff",
+        "marginTop": 6
+      },
+      "children": [
+        {
+          "id": "cmp_pfengt01",
+          "type": "Text",
+          "name": "engineerTitle",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Your engineer",
+            "variant": "caption"
+          }
+        },
+        {
+          "id": "cmp_pfeng001",
+          "type": "Text",
+          "name": "engineerText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "body",
+            "icon": "person-badge",
+            "iconPosition": "left"
+          },
+          "style": {
+            "fontWeight": "700",
+            "color": "#1b2433"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_pfout001",
+      "type": "Button",
+      "name": "signOutButton",
+      "masterComponentId": "__MASTER_Button__",
+      "props": {
+        "text": "Sign out",
+        "variant": "danger",
+        "fullWidth": true,
+        "icon": "box-arrow-right"
+      },
+      "events": {
+        "onPress": "wf_pfout001"
+      },
+      "style": {
+        "marginTop": 10
+      }
+    },
+    {
+      "id": "cmp_pfnav001",
+      "type": "Container",
+      "name": "bottomMenu",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "horizontal",
+        "border": false,
+        "dock": "bottom",
+        "justifyContent": "space-around",
+        "alignItems": "center"
+      },
+      "style": {
+        "backgroundColor": "#1f3a7a",
+        "borderRadius": 22,
+        "paddingVertical": 8,
+        "paddingHorizontal": 6,
+        "marginTop": 4
+      },
+      "children": [
+        {
+          "id": "cmp_pfnvhm01",
+          "type": "Container",
+          "name": "hmTab",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false,
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_pfnvhmic",
+              "type": "Icon",
+              "name": "hmTabIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "house-door",
+                "size": 24,
+                "label": "Home"
+              },
+              "events": {
+                "onPress": "wf_pftbhm01"
+              },
+              "style": {
+                "color": "#ffffff"
+              }
+            },
+            {
+              "id": "cmp_pfnvhmtx",
+              "type": "Text",
+              "name": "hmTabText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Home",
+                "variant": "caption"
+              },
+              "events": {
+                "onPress": "wf_pftbhm01"
+              },
+              "style": {
+                "color": "#dbe4ff",
+                "textAlign": "center"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_pfnvsc01",
+          "type": "Container",
+          "name": "scTab",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false,
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_pfnvscic",
+              "type": "Icon",
+              "name": "scTabIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "qr-code-scan",
+                "size": 24,
+                "label": "Scan"
+              },
+              "events": {
+                "onPress": "wf_pftbsc01"
+              },
+              "style": {
+                "color": "#ffffff"
+              }
+            },
+            {
+              "id": "cmp_pfnvsctx",
+              "type": "Text",
+              "name": "scTabText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Scan",
+                "variant": "caption"
+              },
+              "events": {
+                "onPress": "wf_pftbsc01"
+              },
+              "style": {
+                "color": "#dbe4ff",
+                "textAlign": "center"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_pfnvrw01",
+          "type": "Container",
+          "name": "rwTab",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false,
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_pfnvrwic",
+              "type": "Icon",
+              "name": "rwTabIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "gift",
+                "size": 24,
+                "label": "Rewards"
+              },
+              "events": {
+                "onPress": "wf_pftbrw01"
+              },
+              "style": {
+                "color": "#ffffff"
+              }
+            },
+            {
+              "id": "cmp_pfnvrwtx",
+              "type": "Text",
+              "name": "rwTabText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Rewards",
+                "variant": "caption"
+              },
+              "events": {
+                "onPress": "wf_pftbrw01"
+              },
+              "style": {
+                "color": "#dbe4ff",
+                "textAlign": "center"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_pfnvpf01",
+          "type": "Container",
+          "name": "pfTab",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false,
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_pfnvpfic",
+              "type": "Icon",
+              "name": "pfTabIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "person",
+                "size": 24,
+                "label": "Profile"
+              },
+              "events": {},
+              "style": {
+                "color": "#f2a900"
+              }
+            },
+            {
+              "id": "cmp_pfnvpftx",
+              "type": "Text",
+              "name": "pfTabText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Profile",
+                "variant": "caption"
+              },
+              "events": {},
+              "style": {
+                "color": "#f2a900",
+                "textAlign": "center"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_pfload01",
+      "name": "Load profile",
+      "start": "act_pfload01",
+      "nodes": [
+        {
+          "id": "act_pfload01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_pfprof01"
+          },
+          "onError": "act_pflerr01"
+        },
+        {
+          "id": "act_pflerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Profile not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_pfpan001",
+      "name": "Submit PAN",
+      "start": "act_pfcall01",
+      "nodes": [
+        {
+          "id": "act_pfcall01",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_pfpan001",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "PAN not saved"
+          },
+          "next": "act_pfref001"
+        },
+        {
+          "id": "act_pfref001",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_pfprof01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_pfadh001",
+      "name": "Save Aadhaar",
+      "start": "act_pfcall02",
+      "nodes": [
+        {
+          "id": "act_pfcall02",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_pfadh001",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "Aadhaar not saved"
+          },
+          "next": "act_pfclr001"
+        },
+        {
+          "id": "act_pfclr001",
+          "action": "SetProperty",
+          "args": {
+            "component": "cmp_pfadhx01",
+            "property": "value",
+            "value": ""
+          },
+          "next": "act_pfref002"
+        },
+        {
+          "id": "act_pfref002",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_pfprof01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_pfout001",
+      "name": "Sign out",
+      "start": "act_pfout001",
+      "nodes": [
+        {
+          "id": "act_pfout001",
+          "action": "Confirm",
+          "args": {
+            "title": "Sign out",
+            "message": "Sign out of BuildMate Rewards?",
+            "okText": "Sign out",
+            "cancelText": "Cancel"
+          },
+          "next": "act_pfout002"
+        },
+        {
+          "id": "act_pfout002",
+          "action": "ClearSession",
+          "args": {},
+          "next": "act_pfout003"
+        },
+        {
+          "id": "act_pfout003",
+          "action": "Navigate",
+          "args": {
+            "routeName": "login",
+            "mode": "reset",
+            "params": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_pftbhm01",
+      "name": "Go to Home",
+      "start": "act_pftbhm01",
+      "nodes": [
+        {
+          "id": "act_pftbhm01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "home",
+            "mode": "replace",
+            "params": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_pftbsc01",
+      "name": "Go to Scan",
+      "start": "act_pftbsc01",
+      "nodes": [
+        {
+          "id": "act_pftbsc01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "scan",
+            "mode": "replace",
+            "params": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_pftbrw01",
+      "name": "Go to Rewards",
+      "start": "act_pftbrw01",
+      "nodes": [
+        {
+          "id": "act_pftbrw01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "rewards",
+            "mode": "replace",
+            "params": {}
+          }
+        }
+      ]
+    }
+  ]
+}

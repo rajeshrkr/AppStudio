@@ -1,0 +1,32 @@
+{
+  "name": "rnlcs-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "React Native Low-Code Studio - React web Studio (Corporate Blue theme)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@xyflow/react": "^12.12.0",
+    "bootstrap": "^5.3.3",
+    "bootstrap-icons": "^1.13.2",
+    "monaco-editor": "^0.55.1",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-native-svg": "^15.16.0",
+    "react-native-web": "^0.21.4",
+    "react-router-dom": "^7.18.6"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  }
+}

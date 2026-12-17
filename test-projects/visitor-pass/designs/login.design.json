@@ -1,0 +1,304 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Sign In",
+    "routeName": "login",
+    "isInitial": true,
+    "parameters": [],
+    "events": {
+      "onLoad": null,
+      "onFocus": null
+    },
+    "hideHeader": true,
+    "background": {
+      "color": "#0b2a4a",
+      "gradientTo": "#1a5fd0",
+      "gradientDirection": "vertical"
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_lglogin1",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_Visitor_Login_sp",
+      "inputs": [
+        {
+          "param": "UserCode",
+          "from": {
+            "type": "component",
+            "id": "cmp_lguser01",
+            "property": "value"
+          }
+        },
+        {
+          "param": "Password",
+          "from": {
+            "type": "component",
+            "id": "cmp_lgpass01",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_lglogo01",
+      "type": "Icon",
+      "name": "appBadge",
+      "masterComponentId": "__MASTER_Icon__",
+      "props": {
+        "name": "person-badge-fill",
+        "size": 44,
+        "label": "Visitor Pass"
+      },
+      "style": {
+        "color": "#1a5fd0",
+        "backgroundColor": "#ffffff",
+        "borderRadius": 999,
+        "paddingVertical": 18,
+        "paddingHorizontal": 18,
+        "alignSelf": "center",
+        "marginTop": 56
+      }
+    },
+    {
+      "id": "cmp_lgtitl01",
+      "type": "Text",
+      "name": "titleText",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Visitor Pass",
+        "variant": "heading1"
+      },
+      "style": {
+        "textAlign": "center",
+        "marginTop": 14,
+        "color": "#ffffff"
+      }
+    },
+    {
+      "id": "cmp_lgsub001",
+      "type": "Text",
+      "name": "subtitleText",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Gate entry, host approval and visitor navigation",
+        "variant": "body"
+      },
+      "style": {
+        "textAlign": "center",
+        "marginBottom": 20,
+        "color": "#cfe0fb"
+      }
+    },
+    {
+      "id": "cmp_lgcard01",
+      "type": "Container",
+      "name": "signInCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false
+      },
+      "style": {
+        "borderRadius": 18,
+        "paddingVertical": 18,
+        "paddingHorizontal": 16,
+        "backgroundColor": "#ffffff"
+      },
+      "children": [
+        {
+          "id": "cmp_lghead01",
+          "type": "Text",
+          "name": "cardTitle",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Sign in",
+            "variant": "heading2"
+          }
+        },
+        {
+          "id": "cmp_lghint01",
+          "type": "Text",
+          "name": "cardHint",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Security desk and employees use the same app.",
+            "variant": "caption"
+          },
+          "style": {
+            "marginBottom": 6
+          }
+        },
+        {
+          "id": "cmp_lguser01",
+          "type": "TextBox",
+          "name": "userBox",
+          "masterComponentId": "__MASTER_TextBox__",
+          "props": {
+            "label": "User ID",
+            "placeholder": "e.g. security1",
+            "inputType": "text",
+            "required": true,
+            "maxLength": 50,
+            "icon": "person",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_lgpass01",
+          "type": "TextBox",
+          "name": "passwordBox",
+          "masterComponentId": "__MASTER_TextBox__",
+          "props": {
+            "label": "Password",
+            "placeholder": "Password",
+            "inputType": "password",
+            "required": true,
+            "maxLength": 100,
+            "icon": "lock",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_lgsign01",
+          "type": "Button",
+          "name": "signInButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "Sign in",
+            "variant": "primary",
+            "fullWidth": true,
+            "icon": "box-arrow-in-right",
+            "iconPosition": "right"
+          },
+          "events": {
+            "onPress": "wf_lgsign01"
+          },
+          "style": {
+            "marginTop": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_lgdemo01",
+      "type": "Text",
+      "name": "demoUsers",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Demo users: security1 (Security desk), emp101 / emp102 / emp103 (employees). The demo password is in the README.",
+        "variant": "caption",
+        "icon": "info-circle",
+        "iconPosition": "left"
+      },
+      "style": {
+        "textAlign": "center",
+        "marginTop": 16,
+        "color": "#dbe7fb"
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_lgsign01",
+      "name": "Sign in",
+      "start": "act_lgval001",
+      "nodes": [
+        {
+          "id": "act_lgval001",
+          "action": "Validate",
+          "args": {},
+          "next": "act_lgcall01",
+          "onError": "act_lgvmsg01"
+        },
+        {
+          "id": "act_lgvmsg01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "toast",
+            "message": "Enter your user ID and password."
+          }
+        },
+        {
+          "id": "act_lgcall01",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_lglogin1",
+            "onSuccess": "none",
+            "onFailure": "alert",
+            "failureTitle": "Sign in failed"
+          },
+          "next": "act_lgset001"
+        },
+        {
+          "id": "act_lgset001",
+          "action": "SetVariable",
+          "args": {
+            "variable": "app_userCode",
+            "value": {
+              "type": "response",
+              "path": "$.resultSets[0].rows[0].UserCode"
+            }
+          },
+          "next": "act_lgset002"
+        },
+        {
+          "id": "act_lgset002",
+          "action": "SetVariable",
+          "args": {
+            "variable": "app_userName",
+            "value": {
+              "type": "response",
+              "path": "$.resultSets[0].rows[0].DisplayName"
+            }
+          },
+          "next": "act_lgset003"
+        },
+        {
+          "id": "act_lgset003",
+          "action": "SetVariable",
+          "args": {
+            "variable": "app_userRole",
+            "value": {
+              "type": "response",
+              "path": "$.resultSets[0].rows[0].UserRole"
+            }
+          },
+          "next": "act_lgrole01"
+        },
+        {
+          "id": "act_lgrole01",
+          "action": "Condition",
+          "args": {
+            "expr": "app.userRole = 'SECURITY'"
+          },
+          "nextTrue": "act_lgnav001",
+          "nextFalse": "act_lgnav002"
+        },
+        {
+          "id": "act_lgnav001",
+          "action": "Navigate",
+          "args": {
+            "routeName": "security",
+            "mode": "reset",
+            "params": {}
+          }
+        },
+        {
+          "id": "act_lgnav002",
+          "action": "Navigate",
+          "args": {
+            "routeName": "my-visitors",
+            "mode": "reset",
+            "params": {}
+          }
+        }
+      ]
+    }
+  ]
+}

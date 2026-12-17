@@ -1,0 +1,502 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "CineQuick",
+    "routeName": "home",
+    "isInitial": false,
+    "parameters": [],
+    "events": {
+      "onLoad": null,
+      "onFocus": "wf_hmload01"
+    },
+    "hideHeader": true,
+    "background": {
+      "color": "#faf7fb"
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_hmhome01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_CQ_Home_Get_sp",
+      "inputs": [],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$[0].Greeting",
+          "target": {
+            "component": "cmp_hmgreet1",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].CityText",
+          "target": {
+            "component": "cmp_hmcity01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].UpcomingText",
+          "target": {
+            "component": "cmp_hmnext01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].UpcomingBookingID",
+          "target": {
+            "component": "cmp_hmnxid01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowUpcoming",
+          "target": {
+            "component": "cmp_hmnxbx01",
+            "property": "visible"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_hmlist01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_CQ_Movie_List_sp",
+      "inputs": [
+        {
+          "param": "Search",
+          "from": {
+            "type": "component",
+            "id": "cmp_hmsrch01",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_hmlist01",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_hmall001",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_CQ_Movie_List_sp",
+      "inputs": [],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_hmlist01",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "event"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_hmtop001",
+      "type": "Container",
+      "name": "topBar",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false,
+        "dock": "top"
+      },
+      "style": {
+        "backgroundColor": "#d81b4a",
+        "borderRadius": 16,
+        "paddingVertical": 14,
+        "paddingHorizontal": 14,
+        "marginTop": 8
+      },
+      "children": [
+        {
+          "id": "cmp_hmrow001",
+          "type": "Container",
+          "name": "greetingRow",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "horizontal",
+            "border": false,
+            "justifyContent": "space-between",
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_hmgreet1",
+              "type": "Text",
+              "name": "greetingText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Hi",
+                "variant": "heading3"
+              },
+              "style": {
+                "color": "#ffffff"
+              }
+            },
+            {
+              "id": "cmp_hmout001",
+              "type": "Icon",
+              "name": "signOutIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "box-arrow-right",
+                "size": 22,
+                "label": "Sign out"
+              },
+              "events": {
+                "onPress": "wf_hmout001"
+              },
+              "style": {
+                "color": "#ffffff"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_hmcity01",
+          "type": "Text",
+          "name": "cinemaText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "caption",
+            "icon": "geo-alt-fill",
+            "iconPosition": "left"
+          },
+          "style": {
+            "color": "#ffe0e8"
+          }
+        },
+        {
+          "id": "cmp_hmsrch01",
+          "type": "SearchBox",
+          "name": "searchBox",
+          "masterComponentId": "__MASTER_SearchBox__",
+          "props": {
+            "placeholder": "Search movies, genres or languages",
+            "debounceMs": 400,
+            "minLength": 0,
+            "icon": "search"
+          },
+          "events": {
+            "onSearch": "wf_hmsrch01"
+          },
+          "style": {
+            "marginTop": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_hmnxbx01",
+      "type": "Container",
+      "name": "nextShowBanner",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "common": {
+        "visible": false
+      },
+      "style": {
+        "backgroundColor": "#ffffff",
+        "borderColor": "#f3b6c6",
+        "borderRadius": 14,
+        "paddingVertical": 10,
+        "paddingHorizontal": 12,
+        "marginTop": 4
+      },
+      "children": [
+        {
+          "id": "cmp_hmnext01",
+          "type": "Text",
+          "name": "nextShowText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "body",
+            "icon": "ticket-perforated",
+            "iconPosition": "left"
+          },
+          "events": {
+            "onPress": "wf_hmtick01"
+          },
+          "style": {
+            "color": "#1c1424",
+            "fontWeight": "600"
+          }
+        },
+        {
+          "id": "cmp_hmnxid01",
+          "type": "DisplayField",
+          "name": "nextBookingId",
+          "masterComponentId": "__MASTER_DisplayField__",
+          "props": {
+            "label": "",
+            "value": "",
+            "format": "text"
+          },
+          "common": {
+            "visible": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_hmhead01",
+      "type": "Text",
+      "name": "listHeading",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Now showing",
+        "variant": "heading3"
+      },
+      "style": {
+        "marginTop": 6
+      }
+    },
+    {
+      "id": "cmp_hmlist01",
+      "type": "CardList",
+      "name": "movieList",
+      "masterComponentId": "__MASTER_CardList__",
+      "props": {
+        "title": "",
+        "titleField": "Title",
+        "subtitleField": "SubTitle",
+        "descriptionField": "InfoText",
+        "statusField": "TagText",
+        "keyField": "MovieID",
+        "layout": "card",
+        "showChevron": true,
+        "emptyText": "No movies match your search."
+      },
+      "events": {
+        "onItemPress": "wf_hmopen01"
+      }
+    },
+    {
+      "id": "cmp_hmbar001",
+      "type": "Container",
+      "name": "hmbarBar",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false,
+        "dock": "bottom"
+      },
+      "children": [
+        {
+          "id": "cmp_hmbook01",
+          "type": "Button",
+          "name": "myBookingsButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "My bookings",
+            "variant": "secondary",
+            "fullWidth": true,
+            "icon": "ticket-detailed"
+          },
+          "events": {
+            "onPress": "wf_hmbook01"
+          }
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_hmload01",
+      "name": "Load home",
+      "start": "act_hmload01",
+      "nodes": [
+        {
+          "id": "act_hmload01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_hmhome01"
+          },
+          "onError": "act_hmlerr01",
+          "next": "act_hmload02"
+        },
+        {
+          "id": "act_hmload02",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_hmall001"
+          },
+          "onError": "act_hmlerr01"
+        },
+        {
+          "id": "act_hmlerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Movies not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_hmsrch01",
+      "name": "Search",
+      "start": "act_hmsrc001",
+      "nodes": [
+        {
+          "id": "act_hmsrc001",
+          "action": "Condition",
+          "args": {
+            "expr": "not isEmpty(searchBox)"
+          },
+          "nextTrue": "act_hmsrf001",
+          "nextFalse": "act_hmsrf002"
+        },
+        {
+          "id": "act_hmsrf001",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_hmlist01"
+          },
+          "onError": "act_hmserr01"
+        },
+        {
+          "id": "act_hmsrf002",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_hmall001"
+          },
+          "onError": "act_hmserr01"
+        },
+        {
+          "id": "act_hmserr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Search failed",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_hmopen01",
+      "name": "Open movie",
+      "start": "act_hmnav001",
+      "nodes": [
+        {
+          "id": "act_hmnav001",
+          "action": "Navigate",
+          "args": {
+            "routeName": "shows",
+            "mode": "push",
+            "params": {
+              "movieId": {
+                "type": "eventArg",
+                "path": "row.MovieID"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_hmtick01",
+      "name": "Open next ticket",
+      "start": "act_hmnav002",
+      "nodes": [
+        {
+          "id": "act_hmnav002",
+          "action": "Navigate",
+          "args": {
+            "routeName": "ticket",
+            "mode": "push",
+            "params": {
+              "bookingId": {
+                "type": "component",
+                "id": "cmp_hmnxid01",
+                "property": "value"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_hmbook01",
+      "name": "My bookings",
+      "start": "act_hmnav003",
+      "nodes": [
+        {
+          "id": "act_hmnav003",
+          "action": "Navigate",
+          "args": {
+            "routeName": "mybookings",
+            "mode": "push",
+            "params": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_hmout001",
+      "name": "Sign out",
+      "start": "act_hmout001",
+      "nodes": [
+        {
+          "id": "act_hmout001",
+          "action": "Confirm",
+          "args": {
+            "title": "Sign out",
+            "message": "Sign out of CineQuick?",
+            "okText": "Sign out",
+            "cancelText": "Cancel"
+          },
+          "next": "act_hmout002"
+        },
+        {
+          "id": "act_hmout002",
+          "action": "ClearSession",
+          "args": {},
+          "next": "act_hmout003"
+        },
+        {
+          "id": "act_hmout003",
+          "action": "Navigate",
+          "args": {
+            "routeName": "login",
+            "mode": "reset",
+            "params": {}
+          }
+        }
+      ]
+    }
+  ]
+}

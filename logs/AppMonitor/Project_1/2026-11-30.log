@@ -1,0 +1,4 @@
+{"timestamp":"2026-11-30T09:39:56.052Z","kind":"app","projectId":1,"userId":2,"screenId":null,"correlationId":"c16ef981-abdb-486d-85bd-34b905a50de0","method":"GET","path":"/","statusCode":200,"durationMs":21.5,"errorCode":""}
+{"timestamp":"2026-11-30T09:39:56.079Z","kind":"app","projectId":1,"userId":2,"screenId":null,"correlationId":"f84b5b7e-4e61-4a24-af25-aec9e2e07b07","method":"GET","path":"/","statusCode":304,"durationMs":20.7,"errorCode":""}
+{"timestamp":"2026-11-30T09:41:30.104Z","kind":"app","projectId":1,"userId":2,"screenId":null,"correlationId":"6020d3f7-eadb-43c7-becf-41a7c63808ce","method":"GET","path":"/","statusCode":304,"durationMs":18.3,"errorCode":""}
+{"timestamp":"2026-11-30T09:41:30.124Z","kind":"app","projectId":1,"userId":2,"screenId":null,"correlationId":"2695b671-a489-4e01-ad44-a76662310c3c","method":"GET","path":"/","statusCode":304,"durationMs":10.8,"errorCode":""}

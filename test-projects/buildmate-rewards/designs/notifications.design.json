@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Notifications",
+    "routeName": "notifications",
+    "isInitial": false,
+    "parameters": [],
+    "events": {
+      "onLoad": "wf_ntload01",
+      "onFocus": null
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_ntlist01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_BM_Notification_List_sp",
+      "inputs": [],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_ntlist01",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_ntread01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_BM_Notification_ReadAll_sp",
+      "inputs": [],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_ntread01",
+      "type": "Button",
+      "name": "markReadButton",
+      "masterComponentId": "__MASTER_Button__",
+      "props": {
+        "text": "Mark all as read",
+        "variant": "secondary",
+        "icon": "check-all"
+      },
+      "events": {
+        "onPress": "wf_ntread01"
+      },
+      "style": {
+        "alignSelf": "flex-end"
+      }
+    },
+    {
+      "id": "cmp_ntlist01",
+      "type": "CardList",
+      "name": "notificationList",
+      "masterComponentId": "__MASTER_CardList__",
+      "props": {
+        "title": "",
+        "titleField": "Title",
+        "subtitleField": "TimeText",
+        "descriptionField": "Body",
+        "statusField": "StatusText",
+        "keyField": "NotificationID",
+        "layout": "card",
+        "showChevron": false,
+        "emptyText": "No notifications."
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_ntload01",
+      "name": "Load notifications",
+      "start": "act_ntload01",
+      "nodes": [
+        {
+          "id": "act_ntload01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_ntlist01"
+          },
+          "onError": "act_ntlerr01"
+        },
+        {
+          "id": "act_ntlerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Notifications not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_ntread01",
+      "name": "Mark all as read",
+      "start": "act_ntcall01",
+      "nodes": [
+        {
+          "id": "act_ntcall01",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_ntread01",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "Not updated"
+          },
+          "next": "act_ntref001"
+        },
+        {
+          "id": "act_ntref001",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_ntlist01"
+          }
+        }
+      ]
+    }
+  ]
+}

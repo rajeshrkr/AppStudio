@@ -1,0 +1,4 @@
+Fix for browser: process is not defined in generator/app-template/services/apiClient.js.
+Replace studio/vite.config.js, restart npm run dev -- --force.
+Vite define replaces only EXPO_PUBLIC_* variables with browser-safe values.
+No Expo generator or backend change. Browser runtime not verified.

@@ -1,0 +1,298 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Verify OTP",
+    "routeName": "otp",
+    "isInitial": false,
+    "parameters": [
+      {
+        "name": "mobile",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "demoOtp",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": {
+      "onLoad": null,
+      "onFocus": null
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_otpver01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_FD_Otp_Verify_sp",
+      "inputs": [
+        {
+          "param": "Mobile",
+          "from": {
+            "type": "screenParam",
+            "name": "mobile"
+          }
+        },
+        {
+          "param": "Otp",
+          "from": {
+            "type": "component",
+            "id": "cmp_otpcode1",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    },
+    {
+      "id": "bnd_otpres01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_FD_Otp_Send_sp",
+      "inputs": [
+        {
+          "param": "Mobile",
+          "from": {
+            "type": "screenParam",
+            "name": "mobile"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_otpicon1",
+      "type": "Icon",
+      "name": "lockIcon",
+      "masterComponentId": "__MASTER_Icon__",
+      "props": {
+        "name": "shield-lock",
+        "size": 40,
+        "label": "Verify"
+      },
+      "style": {
+        "color": "#e8630a",
+        "alignSelf": "center",
+        "marginTop": 24
+      }
+    },
+    {
+      "id": "cmp_otphead1",
+      "type": "Text",
+      "name": "heading",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Enter verification code",
+        "variant": "heading2"
+      },
+      "style": {
+        "textAlign": "center",
+        "marginTop": 8
+      }
+    },
+    {
+      "id": "cmp_otpsub01",
+      "type": "Text",
+      "name": "sentTo",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": {
+          "type": "formula",
+          "expr": "'We sent a 4-digit code to +91 ' + params.mobile"
+        },
+        "variant": "caption"
+      },
+      "style": {
+        "textAlign": "center",
+        "marginBottom": 12
+      }
+    },
+    {
+      "id": "cmp_otpcode1",
+      "type": "OTPInput",
+      "name": "otpBox",
+      "masterComponentId": "__MASTER_OTPInput__",
+      "props": {
+        "label": "",
+        "length": 4,
+        "codeType": "numeric",
+        "secure": false,
+        "required": true,
+        "autoFocus": true,
+        "autoSubmit": true,
+        "cellSize": 56
+      },
+      "events": {
+        "onComplete": "wf_otpver01"
+      },
+      "style": {
+        "alignSelf": "center"
+      }
+    },
+    {
+      "id": "cmp_otpdmbx1",
+      "type": "Container",
+      "name": "demoHintBox",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false,
+        "alignItems": "center"
+      },
+      "style": {
+        "backgroundColor": "#fff1e6",
+        "borderRadius": 10,
+        "paddingVertical": 8,
+        "paddingHorizontal": 12,
+        "marginTop": 10
+      },
+      "children": [
+        {
+          "id": "cmp_otpdemo1",
+          "type": "Text",
+          "name": "demoHint",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": {
+              "type": "formula",
+              "expr": "'Demo OTP: ' + params.demoOtp"
+            },
+            "variant": "body"
+          },
+          "style": {
+            "color": "#8a3c00",
+            "textAlign": "center",
+            "fontWeight": "600"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_otpver02",
+      "type": "Button",
+      "name": "verifyButton",
+      "masterComponentId": "__MASTER_Button__",
+      "props": {
+        "text": "Verify and continue",
+        "variant": "primary",
+        "fullWidth": true,
+        "icon": "check2-circle"
+      },
+      "events": {
+        "onPress": "wf_otpver01"
+      },
+      "style": {
+        "marginTop": 12
+      }
+    },
+    {
+      "id": "cmp_otpres02",
+      "type": "Button",
+      "name": "resendButton",
+      "masterComponentId": "__MASTER_Button__",
+      "props": {
+        "text": "Resend OTP",
+        "variant": "secondary",
+        "fullWidth": true,
+        "icon": "arrow-repeat"
+      },
+      "events": {
+        "onPress": "wf_otpres01"
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_otpver01",
+      "name": "Verify OTP",
+      "start": "act_otpval01",
+      "nodes": [
+        {
+          "id": "act_otpval01",
+          "action": "Validate",
+          "args": {},
+          "next": "act_otpcal01",
+          "onError": "act_otpvms01"
+        },
+        {
+          "id": "act_otpvms01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "toast",
+            "message": "Enter the 4-digit code."
+          }
+        },
+        {
+          "id": "act_otpcal01",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_otpver01",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "OTP not verified"
+          },
+          "next": "act_otpnav01"
+        },
+        {
+          "id": "act_otpnav01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "home",
+            "mode": "reset",
+            "params": {
+              "customerId": {
+                "type": "response",
+                "path": "$.resultSets[0].rows[0].CustomerID"
+              },
+              "customerName": {
+                "type": "response",
+                "path": "$.resultSets[0].rows[0].CustomerName"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_otpres01",
+      "name": "Resend OTP",
+      "start": "act_otprcl01",
+      "nodes": [
+        {
+          "id": "act_otprcl01",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_otpres01",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "OTP not sent"
+          },
+          "next": "act_otprst01"
+        },
+        {
+          "id": "act_otprst01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "otp",
+            "mode": "replace",
+            "params": {
+              "mobile": {
+                "type": "screenParam",
+                "name": "mobile"
+              },
+              "demoOtp": {
+                "type": "response",
+                "path": "$.resultSets[0].rows[0].DemoOtp"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

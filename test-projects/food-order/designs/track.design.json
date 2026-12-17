@@ -1,0 +1,533 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Track Order",
+    "routeName": "track",
+    "isInitial": false,
+    "parameters": [
+      {
+        "name": "orderId",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "customerId",
+        "type": "number",
+        "required": true
+      }
+    ],
+    "events": {
+      "onLoad": null,
+      "onFocus": "wf_tkload01"
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_tkget001",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_FD_Order_Track_sp",
+      "inputs": [
+        {
+          "param": "OrderID",
+          "from": {
+            "type": "screenParam",
+            "name": "orderId"
+          }
+        },
+        {
+          "param": "CustomerID",
+          "from": {
+            "type": "screenParam",
+            "name": "customerId"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$[0].StatusText",
+          "target": {
+            "component": "cmp_tkstat01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].DetailText",
+          "target": {
+            "component": "cmp_tkdetl01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].OrderNo",
+          "target": {
+            "component": "cmp_tkordn01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].RestaurantName",
+          "target": {
+            "component": "cmp_tkrest01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].Progress",
+          "target": {
+            "component": "cmp_tkmap001",
+            "property": "progress"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].RouteNo",
+          "target": {
+            "component": "cmp_tkmap001",
+            "property": "routeNo"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].EtaText",
+          "target": {
+            "component": "cmp_tkmap001",
+            "property": "etaText"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].StartLabel",
+          "target": {
+            "component": "cmp_tkmap001",
+            "property": "restaurantLabel"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].HomeLabel",
+          "target": {
+            "component": "cmp_tkmap001",
+            "property": "homeLabel"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].RiderLabel",
+          "target": {
+            "component": "cmp_tkmap001",
+            "property": "riderLabel"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowRider",
+          "target": {
+            "component": "cmp_tkmap001",
+            "property": "showRider"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ItemsText",
+          "target": {
+            "component": "cmp_tkitem01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].PaymentText",
+          "target": {
+            "component": "cmp_tkpay001",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].Address",
+          "target": {
+            "component": "cmp_tkaddr01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowRate",
+          "target": {
+            "component": "cmp_tkrate01",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].RatedText",
+          "target": {
+            "component": "cmp_tkratd01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowRated",
+          "target": {
+            "component": "cmp_tkratd01",
+            "property": "visible"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_tkstep01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_FD_Order_Steps_sp",
+      "inputs": [
+        {
+          "param": "OrderID",
+          "from": {
+            "type": "screenParam",
+            "name": "orderId"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_tkstep01",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "event"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_tkhead01",
+      "type": "Container",
+      "name": "statusCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "style": {
+        "borderRadius": 16,
+        "paddingVertical": 12,
+        "paddingHorizontal": 14,
+        "backgroundColor": "#ffffff"
+      },
+      "children": [
+        {
+          "id": "cmp_tkrow001",
+          "type": "Container",
+          "name": "statusRow",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "horizontal",
+            "border": false,
+            "justifyContent": "space-between",
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_tkordn01",
+              "type": "Text",
+              "name": "orderNo",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "",
+                "variant": "caption",
+                "icon": "receipt",
+                "iconPosition": "left"
+              }
+            },
+            {
+              "id": "cmp_tkstat01",
+              "type": "StatusBadge",
+              "name": "statusBadge",
+              "masterComponentId": "__MASTER_StatusBadge__",
+              "props": {
+                "value": "",
+                "tone": "auto",
+                "size": "md"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_tkrest01",
+          "type": "Text",
+          "name": "restaurantName",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "heading3"
+          }
+        },
+        {
+          "id": "cmp_tkdetl01",
+          "type": "Text",
+          "name": "detailText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "body"
+          },
+          "style": {
+            "color": "#2b1d12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_tkmap001",
+      "type": "TrackingMap",
+      "name": "trackingMap",
+      "masterComponentId": "__MASTER_TrackingMap__",
+      "props": {
+        "progress": 0,
+        "routeNo": 1,
+        "restaurantLabel": "Restaurant",
+        "homeLabel": "Home",
+        "riderLabel": "",
+        "etaText": "",
+        "showRider": false,
+        "refreshSeconds": 5
+      },
+      "events": {
+        "onTick": "wf_tkload01"
+      }
+    },
+    {
+      "id": "cmp_tkrate01",
+      "type": "Button",
+      "name": "rateButton",
+      "masterComponentId": "__MASTER_Button__",
+      "props": {
+        "text": "Rate your order",
+        "variant": "primary",
+        "fullWidth": true,
+        "icon": "star-fill"
+      },
+      "common": {
+        "visible": false
+      },
+      "events": {
+        "onPress": "wf_tkrate01"
+      }
+    },
+    {
+      "id": "cmp_tkratd01",
+      "type": "Text",
+      "name": "ratedText",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "",
+        "variant": "body"
+      },
+      "common": {
+        "visible": false
+      },
+      "style": {
+        "backgroundColor": "#fff1e6",
+        "color": "#8a3c00",
+        "borderRadius": 10,
+        "paddingVertical": 8,
+        "paddingHorizontal": 12
+      }
+    },
+    {
+      "id": "cmp_tkstep01",
+      "type": "Workflow",
+      "name": "statusTimeline",
+      "masterComponentId": "__MASTER_Workflow__",
+      "props": {
+        "title": "Order status",
+        "nameField": "StepText",
+        "statusField": "StepName",
+        "updatedTimeField": "StepTime",
+        "orderField": "StepNo",
+        "showOrder": true,
+        "emptyText": "Waiting for the restaurant..."
+      }
+    },
+    {
+      "id": "cmp_tkdets01",
+      "type": "Accordion",
+      "name": "orderDetails",
+      "masterComponentId": "__MASTER_Accordion__",
+      "props": {
+        "title": "Order details",
+        "defaultOpen": false,
+        "icon": "bag"
+      },
+      "children": [
+        {
+          "id": "cmp_tkitem01",
+          "type": "DisplayField",
+          "name": "itemsField",
+          "masterComponentId": "__MASTER_DisplayField__",
+          "props": {
+            "label": "Items",
+            "value": "",
+            "format": "text",
+            "icon": "bag",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_tkpay001",
+          "type": "DisplayField",
+          "name": "paymentField",
+          "masterComponentId": "__MASTER_DisplayField__",
+          "props": {
+            "label": "Bill",
+            "value": "",
+            "format": "text",
+            "icon": "cash-coin",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_tkaddr01",
+          "type": "DisplayField",
+          "name": "addressField",
+          "masterComponentId": "__MASTER_DisplayField__",
+          "props": {
+            "label": "Deliver to",
+            "value": "",
+            "format": "text",
+            "icon": "geo-alt-fill",
+            "iconPosition": "left"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_tkbar001",
+      "type": "Container",
+      "name": "bottomBar",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false,
+        "dock": "bottom"
+      },
+      "children": [
+        {
+          "id": "cmp_tkhome01",
+          "type": "Button",
+          "name": "homeButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "Back to restaurants",
+            "variant": "secondary",
+            "fullWidth": true,
+            "icon": "house-door"
+          },
+          "events": {
+            "onPress": "wf_tkhome01"
+          }
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_tkload01",
+      "name": "Refresh status",
+      "start": "act_tkload01",
+      "nodes": [
+        {
+          "id": "act_tkload01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_tkget001"
+          },
+          "onError": "act_tklerr01",
+          "next": "act_tkload02"
+        },
+        {
+          "id": "act_tkload02",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_tkstep01"
+          },
+          "onError": "act_tklerr01"
+        },
+        {
+          "id": "act_tklerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Order status not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_tkrate01",
+      "name": "Rate order",
+      "start": "act_tknav001",
+      "nodes": [
+        {
+          "id": "act_tknav001",
+          "action": "Navigate",
+          "args": {
+            "routeName": "rate",
+            "mode": "push",
+            "params": {
+              "orderId": {
+                "type": "screenParam",
+                "name": "orderId"
+              },
+              "customerId": {
+                "type": "screenParam",
+                "name": "customerId"
+              },
+              "restaurantName": {
+                "type": "component",
+                "id": "cmp_tkrest01",
+                "property": "text"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_tkhome01",
+      "name": "Back to restaurants",
+      "start": "act_tkhome01",
+      "nodes": [
+        {
+          "id": "act_tkhome01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "home",
+            "mode": "reset",
+            "params": {
+              "customerId": {
+                "type": "screenParam",
+                "name": "customerId"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1350 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Visitor Pass",
+    "routeName": "pass",
+    "isInitial": false,
+    "parameters": [
+      {
+        "name": "passId",
+        "type": "number",
+        "required": true
+      }
+    ],
+    "events": {
+      "onLoad": null,
+      "onFocus": "wf_psload01"
+    },
+    "background": {
+      "color": "#f4f7fb"
+    }
+  },
+  "variables": [
+    {
+      "id": "var_action",
+      "type": "string",
+      "defaultValue": ""
+    },
+    {
+      "id": "var_photoId",
+      "type": "number",
+      "defaultValue": null
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "bnd_psget001",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_Visitor_PassGet_sp",
+      "inputs": [
+        {
+          "param": "PassID",
+          "from": {
+            "type": "screenParam",
+            "name": "passId"
+          }
+        },
+        {
+          "param": "UserCode",
+          "from": {
+            "type": "formula",
+            "expr": "app.userCode"
+          }
+        },
+        {
+          "param": "PublicBaseUrl",
+          "from": {
+            "type": "formula",
+            "expr": "app.publicLinkBase"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$[0].VisitorName",
+          "target": {
+            "component": "cmp_psname01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].PassNo",
+          "target": {
+            "component": "cmp_psno0001",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].StatusText",
+          "target": {
+            "component": "cmp_psstat01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].NextStepText",
+          "target": {
+            "component": "cmp_psnext01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].PhotoUri",
+          "target": {
+            "component": "cmp_psphot01",
+            "property": "source"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowPhoto",
+          "target": {
+            "component": "cmp_psphot01",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].CanGateIn",
+          "target": {
+            "component": "cmp_pspcap01",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].CanGateIn",
+          "target": {
+            "component": "cmp_psginbtn",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].HostText",
+          "target": {
+            "component": "cmp_pshost01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].Purpose",
+          "target": {
+            "component": "cmp_pspurp01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].MobileNo",
+          "target": {
+            "component": "cmp_psmob001",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].RegisteredText",
+          "target": {
+            "component": "cmp_psregd01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].RouteText",
+          "target": {
+            "component": "cmp_psrout01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].NavigationLink",
+          "target": {
+            "component": "cmp_psqrnv01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowNavigationQr",
+          "target": {
+            "component": "cmp_psnav001",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].FeedbackLink",
+          "target": {
+            "component": "cmp_psqrfb01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowFeedback",
+          "target": {
+            "component": "cmp_psfbk001",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].FeedbackText",
+          "target": {
+            "component": "cmp_psfbtx01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowFeedbackText",
+          "target": {
+            "component": "cmp_psfbtx01",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].FeedbackToken",
+          "target": {
+            "component": "cmp_psfbtk01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].RoutePoints",
+          "target": {
+            "component": "cmp_psmap001",
+            "property": "routePoints"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].GateName",
+          "target": {
+            "component": "cmp_psmap001",
+            "property": "originLabel"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].LocationName",
+          "target": {
+            "component": "cmp_psmap001",
+            "property": "destinationLabel"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowRoute",
+          "target": {
+            "component": "cmp_psmap001",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].Instructions",
+          "target": {
+            "component": "cmp_psinst01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowRoute",
+          "target": {
+            "component": "cmp_psinst01",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].CanAccept",
+          "target": {
+            "component": "cmp_psaccbtn",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].CanStartMeeting",
+          "target": {
+            "component": "cmp_psstmbtn",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].CanEndMeeting",
+          "target": {
+            "component": "cmp_psenmbtn",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].CanGateOut",
+          "target": {
+            "component": "cmp_psgoubtn",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 1,
+          "path": "$",
+          "target": {
+            "component": "cmp_pstime01",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_psgate01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_Visitor_GateIn_sp",
+      "inputs": [
+        {
+          "param": "PassID",
+          "from": {
+            "type": "screenParam",
+            "name": "passId"
+          }
+        },
+        {
+          "param": "PhotoID",
+          "from": {
+            "type": "variable",
+            "id": "var_photoId"
+          }
+        },
+        {
+          "param": "UserCode",
+          "from": {
+            "type": "formula",
+            "expr": "app.userCode"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    },
+    {
+      "id": "bnd_pstran01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_Visitor_Transition_sp",
+      "inputs": [
+        {
+          "param": "PassID",
+          "from": {
+            "type": "screenParam",
+            "name": "passId"
+          }
+        },
+        {
+          "param": "Action",
+          "from": {
+            "type": "variable",
+            "id": "var_action"
+          }
+        },
+        {
+          "param": "UserCode",
+          "from": {
+            "type": "formula",
+            "expr": "app.userCode"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_pshead01",
+      "type": "Container",
+      "name": "headerCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "style": {
+        "borderRadius": 14,
+        "paddingVertical": 12,
+        "paddingHorizontal": 14,
+        "backgroundColor": "#ffffff"
+      },
+      "children": [
+        {
+          "id": "cmp_psrow001",
+          "type": "Container",
+          "name": "nameRow",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "horizontal",
+            "border": false,
+            "justifyContent": "space-between",
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_psno0001",
+              "type": "Text",
+              "name": "passNoText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "",
+                "variant": "caption",
+                "icon": "person-badge",
+                "iconPosition": "left"
+              },
+              "style": {
+                "fontWeight": "700",
+                "color": "#1a5fd0"
+              }
+            },
+            {
+              "id": "cmp_psstat01",
+              "type": "StatusBadge",
+              "name": "statusBadge",
+              "masterComponentId": "__MASTER_StatusBadge__",
+              "props": {
+                "value": "",
+                "tone": "auto",
+                "size": "md"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_psrow002",
+          "type": "Container",
+          "name": "photoRow",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "horizontal",
+            "border": false,
+            "alignItems": "center"
+          },
+          "style": {
+            "marginTop": 4
+          },
+          "children": [
+            {
+              "id": "cmp_psphot01",
+              "type": "Image",
+              "name": "visitorPhoto",
+              "masterComponentId": "__MASTER_Image__",
+              "props": {
+                "source": "",
+                "alt": "Visitor photo",
+                "aspectRatio": "1:1",
+                "resizeMode": "cover"
+              },
+              "common": {
+                "visible": false
+              },
+              "style": {
+                "width": 56,
+                "borderRadius": 28
+              }
+            },
+            {
+              "id": "cmp_psname01",
+              "type": "Text",
+              "name": "visitorName",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Loading...",
+                "variant": "heading2"
+              },
+              "style": {
+                "color": "#13293d"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_psnxbx01",
+          "type": "Container",
+          "name": "nextStepBox",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false
+          },
+          "style": {
+            "backgroundColor": "#eaf1fc",
+            "borderRadius": 10,
+            "paddingVertical": 8,
+            "paddingHorizontal": 10,
+            "marginTop": 8
+          },
+          "children": [
+            {
+              "id": "cmp_psnext01",
+              "type": "Text",
+              "name": "nextStepText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "",
+                "variant": "body"
+              },
+              "style": {
+                "color": "#173f7a"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cmp_pspcap01",
+      "type": "Container",
+      "name": "photoCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "common": {
+        "visible": false
+      },
+      "style": {
+        "borderRadius": 14,
+        "paddingVertical": 12,
+        "paddingHorizontal": 14,
+        "backgroundColor": "#ffffff"
+      },
+      "children": [
+        {
+          "id": "cmp_pspcah01",
+          "type": "Text",
+          "name": "photoTitle",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Visitor photo",
+            "variant": "heading3",
+            "icon": "camera",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_psupld01",
+          "type": "FileUpload",
+          "name": "photoUpload",
+          "masterComponentId": "__MASTER_FileUpload__",
+          "props": {
+            "label": "",
+            "allowedTypes": [
+              "image/jpeg",
+              "image/png"
+            ],
+            "maxSizeMb": 2,
+            "maxFiles": 1,
+            "uploadTarget": {
+              "kind": "gateway",
+              "operationId": "__CONN__:__SCHEMA__.MobileCode_Visitor_PhotoSave_sp",
+              "contentParam": "Content",
+              "nameParam": "FileName",
+              "typeParam": "ContentType"
+            },
+            "helpText": "Take the photo at the gate. It is kept with the pass."
+          },
+          "events": {
+            "onUploaded": "wf_psphot01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_psnav001",
+      "type": "Container",
+      "name": "navigationCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true,
+        "alignItems": "center"
+      },
+      "common": {
+        "visible": false
+      },
+      "style": {
+        "borderRadius": 14,
+        "paddingVertical": 12,
+        "paddingHorizontal": 14,
+        "backgroundColor": "#ffffff"
+      },
+      "children": [
+        {
+          "id": "cmp_psnavh01",
+          "type": "Text",
+          "name": "navigationTitle",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Visitor navigation link",
+            "variant": "heading3",
+            "icon": "qr-code",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_psqrnv01",
+          "type": "BarcodeGenerate",
+          "name": "navigationQr",
+          "masterComponentId": "__MASTER_BarcodeGenerate__",
+          "props": {
+            "label": "",
+            "value": "",
+            "format": "qr",
+            "size": 180,
+            "showValue": false
+          }
+        },
+        {
+          "id": "cmp_psnavt01",
+          "type": "Text",
+          "name": "navigationHint",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Ask the visitor to scan this code: it opens the route on their phone. It closes when the host accepts.",
+            "variant": "caption"
+          },
+          "style": {
+            "textAlign": "center"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_psfbk001",
+      "type": "Container",
+      "name": "feedbackCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true,
+        "alignItems": "center"
+      },
+      "common": {
+        "visible": false
+      },
+      "style": {
+        "borderRadius": 14,
+        "paddingVertical": 12,
+        "paddingHorizontal": 14,
+        "backgroundColor": "#ffffff"
+      },
+      "children": [
+        {
+          "id": "cmp_psfbh001",
+          "type": "Text",
+          "name": "feedbackTitle",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Visitor feedback",
+            "variant": "heading3",
+            "icon": "chat-heart",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_psqrfb01",
+          "type": "BarcodeGenerate",
+          "name": "feedbackQr",
+          "masterComponentId": "__MASTER_BarcodeGenerate__",
+          "props": {
+            "label": "",
+            "value": "",
+            "format": "qr",
+            "size": 160,
+            "showValue": false
+          }
+        },
+        {
+          "id": "cmp_psfbt001",
+          "type": "Text",
+          "name": "feedbackHint",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "The visitor scans this to rate the visit (link valid 7 days, once), or hand them this device.",
+            "variant": "caption"
+          },
+          "style": {
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "cmp_psfbtk01",
+          "type": "DisplayField",
+          "name": "feedbackToken",
+          "masterComponentId": "__MASTER_DisplayField__",
+          "props": {
+            "label": "",
+            "value": "",
+            "format": "text"
+          },
+          "common": {
+            "visible": false
+          }
+        },
+        {
+          "id": "cmp_psfbgo01",
+          "type": "Button",
+          "name": "takeFeedbackButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "Take feedback on this device",
+            "variant": "secondary",
+            "fullWidth": true,
+            "icon": "star"
+          },
+          "events": {
+            "onPress": "wf_psfbgo01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_psfbtx01",
+      "type": "Text",
+      "name": "feedbackText",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "",
+        "variant": "body"
+      },
+      "common": {
+        "visible": false
+      },
+      "style": {
+        "backgroundColor": "#e3f6ec",
+        "color": "#11734a",
+        "borderRadius": 10,
+        "paddingVertical": 8,
+        "paddingHorizontal": 12
+      }
+    },
+    {
+      "id": "cmp_psdet001",
+      "type": "Container",
+      "name": "detailsCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "style": {
+        "borderRadius": 14,
+        "paddingVertical": 12,
+        "paddingHorizontal": 14,
+        "backgroundColor": "#ffffff"
+      },
+      "children": [
+        {
+          "id": "cmp_psdeth01",
+          "type": "Text",
+          "name": "detailsTitle",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Visit details",
+            "variant": "heading3",
+            "icon": "card-list",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_pshost01",
+          "type": "DisplayField",
+          "name": "hostField",
+          "masterComponentId": "__MASTER_DisplayField__",
+          "props": {
+            "label": "Host",
+            "value": "",
+            "format": "text",
+            "icon": "person-check",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_pspurp01",
+          "type": "DisplayField",
+          "name": "purposeField",
+          "masterComponentId": "__MASTER_DisplayField__",
+          "props": {
+            "label": "Purpose",
+            "value": "",
+            "format": "text",
+            "icon": "briefcase",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_psmob001",
+          "type": "DisplayField",
+          "name": "mobileField",
+          "masterComponentId": "__MASTER_DisplayField__",
+          "props": {
+            "label": "Mobile",
+            "value": "",
+            "format": "text",
+            "icon": "phone",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_psrout01",
+          "type": "DisplayField",
+          "name": "routeField",
+          "masterComponentId": "__MASTER_DisplayField__",
+          "props": {
+            "label": "Route",
+            "value": "",
+            "format": "text",
+            "icon": "signpost-split",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_psregd01",
+          "type": "DisplayField",
+          "name": "registeredField",
+          "masterComponentId": "__MASTER_DisplayField__",
+          "props": {
+            "label": "Registered",
+            "value": "",
+            "format": "text",
+            "icon": "clock-history",
+            "iconPosition": "left"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_psmap001",
+      "type": "IndoorNavigationMap",
+      "name": "routeMap",
+      "masterComponentId": "__MASTER_IndoorNavigationMap__",
+      "props": {
+        "title": "Route inside the site",
+        "mapUrl": "",
+        "originLabel": "",
+        "destinationLabel": "",
+        "height": 220,
+        "markers": [],
+        "routePoints": []
+      },
+      "common": {
+        "visible": false
+      }
+    },
+    {
+      "id": "cmp_psinst01",
+      "type": "Text",
+      "name": "instructionsText",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "",
+        "variant": "caption",
+        "icon": "info-circle",
+        "iconPosition": "left"
+      },
+      "common": {
+        "visible": false
+      }
+    },
+    {
+      "id": "cmp_pstime01",
+      "type": "Workflow",
+      "name": "timeline",
+      "masterComponentId": "__MASTER_Workflow__",
+      "props": {
+        "title": "Timeline",
+        "nameField": "StepText",
+        "statusField": "StepName",
+        "updatedTimeField": "StepTime",
+        "orderField": "StepNo",
+        "showOrder": true,
+        "emptyText": "No steps yet."
+      }
+    },
+    {
+      "id": "cmp_psbar001",
+      "type": "Container",
+      "name": "actionBar",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false,
+        "dock": "bottom"
+      },
+      "children": [
+        {
+          "id": "cmp_psginbtn",
+          "type": "Button",
+          "name": "gateInButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "Confirm Gate In",
+            "variant": "primary",
+            "fullWidth": true,
+            "icon": "box-arrow-in-right"
+          },
+          "common": {
+            "visible": false
+          },
+          "events": {
+            "onPress": "wf_psginflw"
+          }
+        },
+        {
+          "id": "cmp_psaccbtn",
+          "type": "Button",
+          "name": "acceptButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "Accept - visitor met",
+            "variant": "primary",
+            "fullWidth": true,
+            "icon": "person-check-fill"
+          },
+          "common": {
+            "visible": false
+          },
+          "events": {
+            "onPress": "wf_psaccflw"
+          }
+        },
+        {
+          "id": "cmp_psstmbtn",
+          "type": "Button",
+          "name": "startButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "Start meeting",
+            "variant": "primary",
+            "fullWidth": true,
+            "icon": "play-circle-fill"
+          },
+          "common": {
+            "visible": false
+          },
+          "events": {
+            "onPress": "wf_psstmflw"
+          }
+        },
+        {
+          "id": "cmp_psenmbtn",
+          "type": "Button",
+          "name": "endButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "End meeting",
+            "variant": "primary",
+            "fullWidth": true,
+            "icon": "stop-circle-fill"
+          },
+          "common": {
+            "visible": false
+          },
+          "events": {
+            "onPress": "wf_psenmflw"
+          }
+        },
+        {
+          "id": "cmp_psgoubtn",
+          "type": "Button",
+          "name": "gateOutButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "Confirm Gate Out",
+            "variant": "primary",
+            "fullWidth": true,
+            "icon": "box-arrow-right"
+          },
+          "common": {
+            "visible": false
+          },
+          "events": {
+            "onPress": "wf_psgouflw"
+          }
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_psload01",
+      "name": "Load visitor pass",
+      "start": "act_psauth01",
+      "nodes": [
+        {
+          "id": "act_psauth01",
+          "action": "Condition",
+          "args": {
+            "expr": "isEmpty(app.userCode)"
+          },
+          "nextTrue": "act_psauth02",
+          "nextFalse": "act_psload01"
+        },
+        {
+          "id": "act_psauth02",
+          "action": "Navigate",
+          "args": {
+            "routeName": "login",
+            "mode": "reset",
+            "params": {}
+          }
+        },
+        {
+          "id": "act_psload01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_psget001"
+          },
+          "onError": "act_pslerr01"
+        },
+        {
+          "id": "act_pslerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Visitor pass not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_psphot01",
+      "name": "Photo taken",
+      "start": "act_pspset01",
+      "nodes": [
+        {
+          "id": "act_pspset01",
+          "action": "SetVariable",
+          "args": {
+            "variable": "var_photoId",
+            "value": {
+              "type": "eventArg",
+              "path": "result.PhotoID"
+            }
+          },
+          "next": "act_pspchk01"
+        },
+        {
+          "id": "act_pspchk01",
+          "action": "Condition",
+          "args": {
+            "expr": "isEmpty(vars.photoId)"
+          },
+          "nextTrue": "act_psperr01",
+          "nextFalse": "act_pspmsg01"
+        },
+        {
+          "id": "act_psperr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Photo not saved",
+            "message": {
+              "type": "formula",
+              "expr": "coalesce(event.result.MsgDesc, 'Take the photo again.')"
+            }
+          }
+        },
+        {
+          "id": "act_pspmsg01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "toast",
+            "message": "Photo saved. Now confirm Gate In."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_psginflw",
+      "name": "Confirm Gate In",
+      "start": "act_psginck1",
+      "nodes": [
+        {
+          "id": "act_psginck1",
+          "action": "Condition",
+          "args": {
+            "expr": "isEmpty(vars.photoId)"
+          },
+          "nextTrue": "act_psginms1",
+          "nextFalse": "act_psgincf1"
+        },
+        {
+          "id": "act_psginms1",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "toast",
+            "message": "Take the visitor photo first."
+          }
+        },
+        {
+          "id": "act_psgincf1",
+          "action": "Confirm",
+          "args": {
+            "title": "Confirm Gate In",
+            "message": "The visitor enters now and the navigation link becomes active.",
+            "okText": "Confirm",
+            "cancelText": "Cancel"
+          },
+          "next": "act_psgincl1"
+        },
+        {
+          "id": "act_psgincl1",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_psgate01",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "Gate In not done"
+          },
+          "next": "act_psginrf1"
+        },
+        {
+          "id": "act_psginrf1",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_psget001"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_psaccflw",
+      "name": "Accept visitor",
+      "start": "act_psacccf1",
+      "nodes": [
+        {
+          "id": "act_psacccf1",
+          "action": "Confirm",
+          "args": {
+            "title": "Accept visitor",
+            "message": "Confirm that you have met your visitor. The navigation link closes.",
+            "okText": "Confirm",
+            "cancelText": "Cancel"
+          },
+          "next": "act_psaccst1"
+        },
+        {
+          "id": "act_psaccst1",
+          "action": "SetVariable",
+          "args": {
+            "variable": "var_action",
+            "value": "ACCEPT"
+          },
+          "next": "act_psacccl1"
+        },
+        {
+          "id": "act_psacccl1",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_pstran01",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "Not updated"
+          },
+          "next": "act_psaccrf1"
+        },
+        {
+          "id": "act_psaccrf1",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_psget001"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_psstmflw",
+      "name": "Start meeting",
+      "start": "act_psstmcf1",
+      "nodes": [
+        {
+          "id": "act_psstmcf1",
+          "action": "Confirm",
+          "args": {
+            "title": "Start meeting",
+            "message": "Start the meeting now?",
+            "okText": "Confirm",
+            "cancelText": "Cancel"
+          },
+          "next": "act_psstmst1"
+        },
+        {
+          "id": "act_psstmst1",
+          "action": "SetVariable",
+          "args": {
+            "variable": "var_action",
+            "value": "MEETING_START"
+          },
+          "next": "act_psstmcl1"
+        },
+        {
+          "id": "act_psstmcl1",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_pstran01",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "Not updated"
+          },
+          "next": "act_psstmrf1"
+        },
+        {
+          "id": "act_psstmrf1",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_psget001"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_psenmflw",
+      "name": "End meeting",
+      "start": "act_psenmcf1",
+      "nodes": [
+        {
+          "id": "act_psenmcf1",
+          "action": "Confirm",
+          "args": {
+            "title": "End meeting",
+            "message": "End the meeting? Security will then check the visitor out.",
+            "okText": "Confirm",
+            "cancelText": "Cancel"
+          },
+          "next": "act_psenmst1"
+        },
+        {
+          "id": "act_psenmst1",
+          "action": "SetVariable",
+          "args": {
+            "variable": "var_action",
+            "value": "MEETING_END"
+          },
+          "next": "act_psenmcl1"
+        },
+        {
+          "id": "act_psenmcl1",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_pstran01",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "Not updated"
+          },
+          "next": "act_psenmrf1"
+        },
+        {
+          "id": "act_psenmrf1",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_psget001"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_psgouflw",
+      "name": "Confirm Gate Out",
+      "start": "act_psgoucf1",
+      "nodes": [
+        {
+          "id": "act_psgoucf1",
+          "action": "Confirm",
+          "args": {
+            "title": "Confirm Gate Out",
+            "message": "Collect the visitor pass. The feedback link becomes active.",
+            "okText": "Confirm",
+            "cancelText": "Cancel"
+          },
+          "next": "act_psgoust1"
+        },
+        {
+          "id": "act_psgoust1",
+          "action": "SetVariable",
+          "args": {
+            "variable": "var_action",
+            "value": "GATE_OUT"
+          },
+          "next": "act_psgoucl1"
+        },
+        {
+          "id": "act_psgoucl1",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_pstran01",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "Not updated"
+          },
+          "next": "act_psgourf1"
+        },
+        {
+          "id": "act_psgourf1",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_psget001"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_psfbgo01",
+      "name": "Take feedback",
+      "start": "act_psfbnav1",
+      "nodes": [
+        {
+          "id": "act_psfbnav1",
+          "action": "Navigate",
+          "args": {
+            "routeName": "feedback",
+            "mode": "push",
+            "params": {
+              "token": {
+                "type": "component",
+                "id": "cmp_psfbtk01",
+                "property": "value"
+              },
+              "passNo": {
+                "type": "component",
+                "id": "cmp_psno0001",
+                "property": "text"
+              },
+              "visitorName": {
+                "type": "component",
+                "id": "cmp_psname01",
+                "property": "text"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

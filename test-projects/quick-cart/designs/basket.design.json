@@ -1,0 +1,379 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Your Cart",
+    "routeName": "basket",
+    "isInitial": false,
+    "parameters": [],
+    "events": {}
+  },
+  "variables": [],
+  "dataSources": [],
+  "components": [
+    {
+      "id": "cmp_bkcnt001",
+      "type": "Text",
+      "name": "countText",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": {
+          "type": "formula",
+          "expr": "app.cartCount + (app.cartCount = 1 ? ' item' : ' items') + ' in your cart'"
+        },
+        "variant": "heading3"
+      }
+    },
+    {
+      "id": "cmp_bkhint01",
+      "type": "Text",
+      "name": "removeHint",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Tap an item to take one off.",
+        "variant": "caption"
+      }
+    },
+    {
+      "id": "cmp_bklist01",
+      "type": "CardList",
+      "name": "cartList",
+      "masterComponentId": "__MASTER_CardList__",
+      "props": {
+        "rows": {
+          "type": "formula",
+          "expr": "app.cart"
+        },
+        "titleField": "ItemName",
+        "subtitleField": "PriceText",
+        "rightField": "Qty",
+        "keyField": "ItemID",
+        "layout": "list",
+        "showChevron": false,
+        "emptyText": "Your cart is empty."
+      },
+      "events": {
+        "onItemPress": "wf_bkless01"
+      }
+    },
+    {
+      "id": "cmp_bkbill01",
+      "type": "Container",
+      "name": "billCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "style": {
+        "borderRadius": 14,
+        "paddingVertical": 12,
+        "paddingHorizontal": 14,
+        "backgroundColor": "#ffffff",
+        "marginTop": 10
+      },
+      "children": [
+        {
+          "id": "cmp_bkbilt01",
+          "type": "Text",
+          "name": "billTitle",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Bill details",
+            "variant": "heading3"
+          }
+        },
+        {
+          "id": "cmp_bkitem01",
+          "type": "Text",
+          "name": "itemTotalText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": {
+              "type": "formula",
+              "expr": "'Item total: ₹' + app.cartTotal"
+            },
+            "variant": "body"
+          }
+        },
+        {
+          "id": "cmp_bkfee001",
+          "type": "Text",
+          "name": "feeText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": {
+              "type": "formula",
+              "expr": "'Delivery fee: ₹' + (app.cartCount = 0 ? 0 : 30)"
+            },
+            "variant": "body"
+          }
+        },
+        {
+          "id": "cmp_bktax001",
+          "type": "Text",
+          "name": "taxText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": {
+              "type": "formula",
+              "expr": "'Taxes (5%): ₹' + round(app.cartTotal * 0.05)"
+            },
+            "variant": "body"
+          }
+        },
+        {
+          "id": "cmp_bkpay001",
+          "type": "Text",
+          "name": "toPayText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": {
+              "type": "formula",
+              "expr": "app.cartCount = 0 ? 'Your cart is empty' : 'To pay: ₹' + (app.cartTotal + 30 + round(app.cartTotal * 0.05))"
+            },
+            "variant": "body"
+          },
+          "style": {
+            "fontWeight": "700",
+            "color": "#2b1d12",
+            "marginTop": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_bkbar001",
+      "type": "Container",
+      "name": "actionBar",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false,
+        "dock": "bottom"
+      },
+      "children": [
+        {
+          "id": "cmp_bkplace1",
+          "type": "Button",
+          "name": "placeOrderButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": {
+              "type": "formula",
+              "expr": "app.cartCount = 0 ? 'Your cart is empty' : 'Place order - ₹' + (app.cartTotal + 30 + round(app.cartTotal * 0.05))"
+            },
+            "variant": "primary",
+            "fullWidth": true,
+            "icon": "bag-check"
+          },
+          "events": {
+            "onPress": "wf_bkplace1"
+          }
+        },
+        {
+          "id": "cmp_bkclear1",
+          "type": "Button",
+          "name": "clearCartButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "Clear cart",
+            "variant": "secondary",
+            "fullWidth": true,
+            "icon": "trash"
+          },
+          "events": {
+            "onPress": "wf_bkclear1"
+          },
+          "style": {
+            "marginTop": 8
+          },
+          "common": {
+            "visible": {
+              "type": "formula",
+              "expr": "app.cartCount > 0"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_bkless01",
+      "name": "Take one off",
+      "start": "act_bkless01",
+      "nodes": [
+        {
+          "id": "act_bkless01",
+          "action": "SetVariable",
+          "args": {
+            "variable": "app_cart",
+            "value": {
+              "type": "formula",
+              "expr": "decreaseOrRemove(app.cart, event.row.ItemID, 'ItemID', 'Qty')"
+            }
+          },
+          "next": "act_blcnt001"
+        },
+        {
+          "id": "act_blcnt001",
+          "action": "SetVariable",
+          "args": {
+            "variable": "app_cartCount",
+            "value": {
+              "type": "formula",
+              "expr": "sum(app.cart, 'Qty')"
+            }
+          },
+          "next": "act_blamt001"
+        },
+        {
+          "id": "act_blamt001",
+          "action": "SetVariable",
+          "args": {
+            "variable": "app_cartTotal",
+            "value": {
+              "type": "formula",
+              "expr": "sumProduct(app.cart, 'Qty', 'Price')"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_bkclear1",
+      "name": "Clear cart",
+      "start": "act_bkask001",
+      "nodes": [
+        {
+          "id": "act_bkask001",
+          "action": "Confirm",
+          "args": {
+            "title": "Clear cart",
+            "message": "Remove every item from the cart?",
+            "okText": "Clear",
+            "cancelText": "Keep"
+          },
+          "next": "act_bkempt01"
+        },
+        {
+          "id": "act_bkempt01",
+          "action": "SetVariable",
+          "args": {
+            "variable": "app_cart",
+            "value": {
+              "type": "formula",
+              "expr": "emptyList()"
+            }
+          },
+          "next": "act_bccnt001"
+        },
+        {
+          "id": "act_bccnt001",
+          "action": "SetVariable",
+          "args": {
+            "variable": "app_cartCount",
+            "value": {
+              "type": "formula",
+              "expr": "sum(app.cart, 'Qty')"
+            }
+          },
+          "next": "act_bcamt001"
+        },
+        {
+          "id": "act_bcamt001",
+          "action": "SetVariable",
+          "args": {
+            "variable": "app_cartTotal",
+            "value": {
+              "type": "formula",
+              "expr": "sumProduct(app.cart, 'Qty', 'Price')"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_bkplace1",
+      "name": "Place order",
+      "start": "act_bkchk001",
+      "nodes": [
+        {
+          "id": "act_bkchk001",
+          "action": "Condition",
+          "args": {
+            "expr": "app.cartCount > 0"
+          },
+          "nextTrue": "act_bkdone01",
+          "nextFalse": "act_bkemp001"
+        },
+        {
+          "id": "act_bkdone01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Order placed",
+            "message": {
+              "type": "formula",
+              "expr": "'Thank you! ' + app.cartCount + ' items, ₹' + (app.cartTotal + 30 + round(app.cartTotal * 0.05)) + '. In a real app a stored procedure saves the order here.'"
+            }
+          },
+          "next": "act_bkzero01"
+        },
+        {
+          "id": "act_bkzero01",
+          "action": "SetVariable",
+          "args": {
+            "variable": "app_cart",
+            "value": {
+              "type": "formula",
+              "expr": "emptyList()"
+            }
+          },
+          "next": "act_bkzc0001"
+        },
+        {
+          "id": "act_bkzc0001",
+          "action": "SetVariable",
+          "args": {
+            "variable": "app_cartCount",
+            "value": {
+              "type": "formula",
+              "expr": "0"
+            }
+          },
+          "next": "act_bkzt0001"
+        },
+        {
+          "id": "act_bkzt0001",
+          "action": "SetVariable",
+          "args": {
+            "variable": "app_cartTotal",
+            "value": {
+              "type": "formula",
+              "expr": "0"
+            }
+          },
+          "next": "act_bkhome01"
+        },
+        {
+          "id": "act_bkhome01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "shop",
+            "mode": "reset",
+            "params": {}
+          }
+        },
+        {
+          "id": "act_bkemp001",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "toast",
+            "message": "Your cart is empty."
+          }
+        }
+      ]
+    }
+  ]
+}

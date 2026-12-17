@@ -1,0 +1,477 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Booking summary",
+    "routeName": "summary",
+    "isInitial": false,
+    "parameters": [
+      {
+        "name": "bookingId",
+        "type": "number",
+        "required": true
+      }
+    ],
+    "events": {
+      "onLoad": null,
+      "onFocus": "wf_smload01"
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_smsumm01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_CQ_Booking_Summary_sp",
+      "inputs": [
+        {
+          "param": "BookingID",
+          "from": {
+            "type": "screenParam",
+            "name": "bookingId"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$[0].Title",
+          "target": {
+            "component": "cmp_smtitl01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowText",
+          "target": {
+            "component": "cmp_smwhen01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].TheatreText",
+          "target": {
+            "component": "cmp_smwher01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].SeatsText",
+          "target": {
+            "component": "cmp_smseat01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].TicketAmountText",
+          "target": {
+            "component": "cmp_smtick01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].TicketCountText",
+          "target": {
+            "component": "cmp_smcnt001",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].FeeText",
+          "target": {
+            "component": "cmp_smfee001",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].TaxText",
+          "target": {
+            "component": "cmp_smtax001",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].TotalText",
+          "target": {
+            "component": "cmp_smtotl01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].HoldText",
+          "target": {
+            "component": "cmp_smhold01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].PayText",
+          "target": {
+            "component": "cmp_smpay001",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].CanPay",
+          "target": {
+            "component": "cmp_smpay001",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].CanPay",
+          "target": {
+            "component": "cmp_smmode01",
+            "property": "visible"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_smconf01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_CQ_Booking_Confirm_sp",
+      "inputs": [
+        {
+          "param": "BookingID",
+          "from": {
+            "type": "screenParam",
+            "name": "bookingId"
+          }
+        },
+        {
+          "param": "PaymentMode",
+          "from": {
+            "type": "component",
+            "id": "cmp_smmode01",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_smcard01",
+      "type": "Container",
+      "name": "bookingCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "style": {
+        "borderRadius": 16,
+        "paddingVertical": 14,
+        "paddingHorizontal": 14,
+        "backgroundColor": "#ffffff"
+      },
+      "children": [
+        {
+          "id": "cmp_smtitl01",
+          "type": "Text",
+          "name": "movieTitle",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "heading3"
+          }
+        },
+        {
+          "id": "cmp_smwhen01",
+          "type": "Text",
+          "name": "showWhen",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "body",
+            "icon": "clock",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_smwher01",
+          "type": "Text",
+          "name": "showWhere",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "caption",
+            "icon": "camera-reels",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_smseat01",
+          "type": "DisplayField",
+          "name": "seatsField",
+          "masterComponentId": "__MASTER_DisplayField__",
+          "props": {
+            "label": "Seats",
+            "value": "",
+            "format": "text"
+          },
+          "style": {
+            "fontWeight": "700",
+            "color": "#1c1424"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_smbill01",
+      "type": "Container",
+      "name": "billCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "style": {
+        "borderRadius": 16,
+        "paddingVertical": 14,
+        "paddingHorizontal": 14,
+        "backgroundColor": "#ffffff",
+        "marginTop": 8
+      },
+      "children": [
+        {
+          "id": "cmp_smcnt001",
+          "type": "Text",
+          "name": "ticketCount",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "caption"
+          }
+        },
+        {
+          "id": "cmp_smtick01",
+          "type": "DisplayField",
+          "name": "ticketAmount",
+          "masterComponentId": "__MASTER_DisplayField__",
+          "props": {
+            "label": "Tickets",
+            "value": "",
+            "format": "text"
+          }
+        },
+        {
+          "id": "cmp_smfee001",
+          "type": "DisplayField",
+          "name": "feeAmount",
+          "masterComponentId": "__MASTER_DisplayField__",
+          "props": {
+            "label": "Convenience fee",
+            "value": "",
+            "format": "text"
+          }
+        },
+        {
+          "id": "cmp_smtax001",
+          "type": "DisplayField",
+          "name": "taxAmount",
+          "masterComponentId": "__MASTER_DisplayField__",
+          "props": {
+            "label": "GST on fee (18%)",
+            "value": "",
+            "format": "text"
+          }
+        },
+        {
+          "id": "cmp_smdiv001",
+          "type": "Divider",
+          "name": "billDivider",
+          "masterComponentId": "__MASTER_Divider__",
+          "props": {}
+        },
+        {
+          "id": "cmp_smtotl01",
+          "type": "DisplayField",
+          "name": "totalAmount",
+          "masterComponentId": "__MASTER_DisplayField__",
+          "props": {
+            "label": "Amount payable",
+            "value": "",
+            "format": "text"
+          },
+          "style": {
+            "fontWeight": "700",
+            "color": "#1c1424"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_smhold01",
+      "type": "Text",
+      "name": "holdText",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "",
+        "variant": "caption",
+        "icon": "hourglass-split",
+        "iconPosition": "left"
+      },
+      "style": {
+        "color": "#b26a00",
+        "marginTop": 6
+      }
+    },
+    {
+      "id": "cmp_smmode01",
+      "type": "RadioGroup",
+      "name": "paymentChoice",
+      "masterComponentId": "__MASTER_RadioGroup__",
+      "props": {
+        "label": "Pay with",
+        "options": {
+          "source": "static",
+          "items": [
+            {
+              "value": "UPI",
+              "label": "UPI"
+            },
+            {
+              "value": "CARD",
+              "label": "Card"
+            },
+            {
+              "value": "COUNTER",
+              "label": "Pay at counter"
+            }
+          ]
+        },
+        "direction": "horizontal",
+        "defaultValue": "UPI",
+        "required": true
+      }
+    },
+    {
+      "id": "cmp_smbar001",
+      "type": "Container",
+      "name": "smbarBar",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false,
+        "dock": "bottom"
+      },
+      "children": [
+        {
+          "id": "cmp_smpay001",
+          "type": "Button",
+          "name": "payButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "Pay",
+            "variant": "primary",
+            "fullWidth": true,
+            "icon": "shield-check"
+          },
+          "events": {
+            "onPress": "wf_smpay001"
+          }
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_smload01",
+      "name": "Load summary",
+      "start": "act_smload01",
+      "nodes": [
+        {
+          "id": "act_smload01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_smsumm01"
+          },
+          "onError": "act_smlerr01"
+        },
+        {
+          "id": "act_smlerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Summary not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_smpay001",
+      "name": "Pay and confirm",
+      "start": "act_smval001",
+      "nodes": [
+        {
+          "id": "act_smval001",
+          "action": "Validate",
+          "args": {},
+          "next": "act_smcall01",
+          "onError": "act_smvms001"
+        },
+        {
+          "id": "act_smvms001",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "toast",
+            "message": "Choose how you want to pay."
+          }
+        },
+        {
+          "id": "act_smcall01",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_smconf01",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "Payment not completed"
+          },
+          "next": "act_smnav001",
+          "onError": "act_smref001"
+        },
+        {
+          "id": "act_smnav001",
+          "action": "Navigate",
+          "args": {
+            "routeName": "ticket",
+            "mode": "reset",
+            "params": {
+              "bookingId": {
+                "type": "response",
+                "path": "$.resultSets[0].rows[0].BookingID"
+              }
+            }
+          }
+        },
+        {
+          "id": "act_smref001",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_smsumm01"
+          }
+        }
+      ]
+    }
+  ]
+}

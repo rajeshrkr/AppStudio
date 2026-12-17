@@ -1,0 +1,519 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Rewards",
+    "routeName": "rewards",
+    "isInitial": false,
+    "parameters": [],
+    "events": {
+      "onLoad": null,
+      "onFocus": "wf_rwload01"
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_rwsumm01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_BM_Cart_Summary_sp",
+      "inputs": [],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$[0].AvailableText",
+          "target": {
+            "component": "cmp_rwavl001",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].TotalText",
+          "target": {
+            "component": "cmp_rwcart01",
+            "property": "text"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_rwlist01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_BM_Reward_List_sp",
+      "inputs": [],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_rwlist01",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_rwadd001",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_BM_Cart_Add_sp",
+      "inputs": [
+        {
+          "param": "RewardID",
+          "from": {
+            "type": "eventArg",
+            "path": "row.RewardID"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_rwhead01",
+      "type": "Container",
+      "name": "pointsHeader",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false
+      },
+      "style": {
+        "borderRadius": 18,
+        "paddingVertical": 16,
+        "paddingHorizontal": 16,
+        "backgroundColor": "#dfe7fb",
+        "marginTop": 6
+      },
+      "children": [
+        {
+          "id": "cmp_rwavl001",
+          "type": "Text",
+          "name": "availableText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "heading3",
+            "icon": "coin",
+            "iconPosition": "left"
+          },
+          "style": {
+            "color": "#1b2433"
+          }
+        },
+        {
+          "id": "cmp_rwcrow01",
+          "type": "Container",
+          "name": "cartRow",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "horizontal",
+            "border": false,
+            "justifyContent": "space-between",
+            "alignItems": "center"
+          },
+          "style": {
+            "marginTop": 6
+          },
+          "children": [
+            {
+              "id": "cmp_rwcart01",
+              "type": "Text",
+              "name": "cartTotalText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "",
+                "variant": "caption",
+                "icon": "cart3",
+                "iconPosition": "left"
+              }
+            },
+            {
+              "id": "cmp_rwgoct01",
+              "type": "Button",
+              "name": "goToCartButton",
+              "masterComponentId": "__MASTER_Button__",
+              "props": {
+                "text": "Go to cart",
+                "variant": "primary",
+                "icon": "cart3"
+              },
+              "events": {
+                "onPress": "wf_rwcart01"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cmp_rwhint01",
+      "type": "Text",
+      "name": "hintText",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Tap a reward to add it to your cart.",
+        "variant": "caption"
+      },
+      "style": {
+        "marginTop": 6
+      }
+    },
+    {
+      "id": "cmp_rwlist01",
+      "type": "CardList",
+      "name": "rewardList",
+      "masterComponentId": "__MASTER_CardList__",
+      "props": {
+        "title": "",
+        "titleField": "RewardName",
+        "subtitleField": "Description",
+        "descriptionField": "PointsText",
+        "statusField": "StockText",
+        "keyField": "RewardID",
+        "layout": "card",
+        "showChevron": false,
+        "emptyText": "No rewards right now."
+      },
+      "events": {
+        "onItemPress": "wf_rwadd001"
+      }
+    },
+    {
+      "id": "cmp_rwnav001",
+      "type": "Container",
+      "name": "bottomMenu",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "horizontal",
+        "border": false,
+        "dock": "bottom",
+        "justifyContent": "space-around",
+        "alignItems": "center"
+      },
+      "style": {
+        "backgroundColor": "#1f3a7a",
+        "borderRadius": 22,
+        "paddingVertical": 8,
+        "paddingHorizontal": 6,
+        "marginTop": 4
+      },
+      "children": [
+        {
+          "id": "cmp_rwnvhm01",
+          "type": "Container",
+          "name": "hmTab",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false,
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_rwnvhmic",
+              "type": "Icon",
+              "name": "hmTabIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "house-door",
+                "size": 24,
+                "label": "Home"
+              },
+              "events": {
+                "onPress": "wf_rwtbhm01"
+              },
+              "style": {
+                "color": "#ffffff"
+              }
+            },
+            {
+              "id": "cmp_rwnvhmtx",
+              "type": "Text",
+              "name": "hmTabText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Home",
+                "variant": "caption"
+              },
+              "events": {
+                "onPress": "wf_rwtbhm01"
+              },
+              "style": {
+                "color": "#dbe4ff",
+                "textAlign": "center"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_rwnvsc01",
+          "type": "Container",
+          "name": "scTab",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false,
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_rwnvscic",
+              "type": "Icon",
+              "name": "scTabIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "qr-code-scan",
+                "size": 24,
+                "label": "Scan"
+              },
+              "events": {
+                "onPress": "wf_rwtbsc01"
+              },
+              "style": {
+                "color": "#ffffff"
+              }
+            },
+            {
+              "id": "cmp_rwnvsctx",
+              "type": "Text",
+              "name": "scTabText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Scan",
+                "variant": "caption"
+              },
+              "events": {
+                "onPress": "wf_rwtbsc01"
+              },
+              "style": {
+                "color": "#dbe4ff",
+                "textAlign": "center"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_rwnvrw01",
+          "type": "Container",
+          "name": "rwTab",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false,
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_rwnvrwic",
+              "type": "Icon",
+              "name": "rwTabIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "gift",
+                "size": 24,
+                "label": "Rewards"
+              },
+              "events": {},
+              "style": {
+                "color": "#f2a900"
+              }
+            },
+            {
+              "id": "cmp_rwnvrwtx",
+              "type": "Text",
+              "name": "rwTabText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Rewards",
+                "variant": "caption"
+              },
+              "events": {},
+              "style": {
+                "color": "#f2a900",
+                "textAlign": "center"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_rwnvpf01",
+          "type": "Container",
+          "name": "pfTab",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false,
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_rwnvpfic",
+              "type": "Icon",
+              "name": "pfTabIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "person",
+                "size": 24,
+                "label": "Profile"
+              },
+              "events": {
+                "onPress": "wf_rwtbpf01"
+              },
+              "style": {
+                "color": "#ffffff"
+              }
+            },
+            {
+              "id": "cmp_rwnvpftx",
+              "type": "Text",
+              "name": "pfTabText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Profile",
+                "variant": "caption"
+              },
+              "events": {
+                "onPress": "wf_rwtbpf01"
+              },
+              "style": {
+                "color": "#dbe4ff",
+                "textAlign": "center"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_rwload01",
+      "name": "Load rewards",
+      "start": "act_rwload01",
+      "nodes": [
+        {
+          "id": "act_rwload01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_rwsumm01"
+          },
+          "onError": "act_rwlerr01",
+          "next": "act_rwload02"
+        },
+        {
+          "id": "act_rwload02",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_rwlist01"
+          },
+          "onError": "act_rwlerr01"
+        },
+        {
+          "id": "act_rwlerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Rewards not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_rwadd001",
+      "name": "Add to cart",
+      "start": "act_rwcall01",
+      "nodes": [
+        {
+          "id": "act_rwcall01",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_rwadd001",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "Not added"
+          },
+          "next": "act_rwref001"
+        },
+        {
+          "id": "act_rwref001",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_rwsumm01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_rwcart01",
+      "name": "Cart",
+      "start": "act_rwcart01",
+      "nodes": [
+        {
+          "id": "act_rwcart01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "cart",
+            "mode": "push",
+            "params": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_rwtbhm01",
+      "name": "Go to Home",
+      "start": "act_rwtbhm01",
+      "nodes": [
+        {
+          "id": "act_rwtbhm01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "home",
+            "mode": "replace",
+            "params": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_rwtbsc01",
+      "name": "Go to Scan",
+      "start": "act_rwtbsc01",
+      "nodes": [
+        {
+          "id": "act_rwtbsc01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "scan",
+            "mode": "replace",
+            "params": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_rwtbpf01",
+      "name": "Go to Profile",
+      "start": "act_rwtbpf01",
+      "nodes": [
+        {
+          "id": "act_rwtbpf01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "profile",
+            "mode": "replace",
+            "params": {}
+          }
+        }
+      ]
+    }
+  ]
+}

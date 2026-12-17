@@ -1,0 +1,11 @@
+ 'use strict';
+const express=require('express');
+const {projectAccess}=require('../../shared/security/projectAccess');
+const {requireRole}=require('../../shared/security/authenticate');
+const {dbContext}=require('../../shared/utils/requestContext');
+const {generate}=require('./technicalDocsService');
+const {z}=require('../../shared/validation/commonSchemas');
+const router=express.Router({mergeParams:true});
+router.use(requireRole('Admin','Project Manager'),projectAccess());
+router.get('/',async(req,res,next)=>{try{const parsed=z.coerce.number().int().positive().optional().safeParse(req.query.projectVersionId);if(!parsed.success)return res.status(400).json({message:'Invalid projectVersionId'});res.json(await generate(Number(req.params.projectId),dbContext(req),parsed.data??null));}catch(e){next(e);}});
+module.exports=router;

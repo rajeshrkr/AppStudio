@@ -1,0 +1,13 @@
+RNLCS V9 Local Startup Fix
+==========================
+Fix: Studio Vite aliases react-native-svg to lightweight DOM SVG elements for web preview.
+Generated Expo applications still use react-native-svg unchanged.
+
+Installation:
+1. Extract full ZIP to a NEW directory, or back up your existing directory.
+2. In generator: npm install
+3. In backend: npm install; npm run dev
+4. In studio: npm install; npm run dev
+
+If backend reports MODULE_NOT_FOUND, copy the FIRST 'Cannot find module ...' line.
+Browser build/runtime and SQL Server have not been verified in this environment.

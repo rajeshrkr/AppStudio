@@ -1,0 +1,8 @@
+[
+  {
+    "name": "memberName",
+    "type": "string",
+    "default": "",
+    "description": "Name of the signed-in member (shown only)"
+  }
+]

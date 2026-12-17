@@ -1,0 +1,239 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Sign In",
+    "routeName": "login",
+    "isInitial": true,
+    "parameters": [],
+    "events": {
+      "onLoad": null,
+      "onFocus": null
+    },
+    "hideHeader": true,
+    "background": {
+      "color": "#ffffff",
+      "gradientTo": "#fff1e6",
+      "gradientDirection": "vertical",
+      "decoration": "waveTop",
+      "decorationColor": "#ffb27a",
+      "decorationColor2": "#e8630a"
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_lgotp001",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_FD_Otp_Send_sp",
+      "inputs": [
+        {
+          "param": "Mobile",
+          "from": {
+            "type": "component",
+            "id": "cmp_lgmob001",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_lglogo01",
+      "type": "Icon",
+      "name": "appBadge",
+      "masterComponentId": "__MASTER_Icon__",
+      "props": {
+        "name": "basket2-fill",
+        "size": 48,
+        "label": "QuickBite"
+      },
+      "style": {
+        "color": "#e8630a",
+        "backgroundColor": "#ffffff",
+        "borderRadius": 999,
+        "paddingVertical": 20,
+        "paddingHorizontal": 20,
+        "alignSelf": "center",
+        "marginTop": 60,
+        "borderWidth": 1,
+        "borderColor": "#ffd9bd"
+      }
+    },
+    {
+      "id": "cmp_lgtitl01",
+      "type": "Text",
+      "name": "titleText",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "QuickBite",
+        "variant": "heading1"
+      },
+      "style": {
+        "textAlign": "center",
+        "marginTop": 14,
+        "color": "#2b1d12"
+      }
+    },
+    {
+      "id": "cmp_lgsub001",
+      "type": "Text",
+      "name": "subtitleText",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Food from your favourite restaurants, delivered fast",
+        "variant": "caption"
+      },
+      "style": {
+        "textAlign": "center",
+        "marginBottom": 18
+      }
+    },
+    {
+      "id": "cmp_lgcard01",
+      "type": "Container",
+      "name": "signInCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "style": {
+        "borderRadius": 16,
+        "paddingVertical": 16,
+        "paddingHorizontal": 16,
+        "backgroundColor": "#ffffff"
+      },
+      "children": [
+        {
+          "id": "cmp_lghead01",
+          "type": "Text",
+          "name": "cardTitle",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Login or sign up",
+            "variant": "heading3"
+          }
+        },
+        {
+          "id": "cmp_lgmob001",
+          "type": "TextBox",
+          "name": "mobileBox",
+          "masterComponentId": "__MASTER_TextBox__",
+          "props": {
+            "label": "Mobile number",
+            "placeholder": "10-digit mobile number",
+            "inputType": "phone",
+            "required": true,
+            "maxLength": 10,
+            "minLength": 10,
+            "icon": "phone",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_lgsend01",
+          "type": "Button",
+          "name": "getOtpButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "Get OTP",
+            "variant": "primary",
+            "fullWidth": true,
+            "icon": "arrow-right",
+            "iconPosition": "right"
+          },
+          "events": {
+            "onPress": "wf_lgsend01"
+          },
+          "style": {
+            "marginTop": 8
+          }
+        },
+        {
+          "id": "cmp_lgterm01",
+          "type": "Text",
+          "name": "termsText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "By continuing, you agree to the demo terms. We only use your number to sign you in.",
+            "variant": "caption"
+          },
+          "style": {
+            "textAlign": "center",
+            "marginTop": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_lgfoot01",
+      "type": "Text",
+      "name": "footerText",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Demo: use any 10-digit number, e.g. 9876543210. No SMS is sent; the OTP is shown on the next screen.",
+        "variant": "caption"
+      },
+      "style": {
+        "textAlign": "center",
+        "marginTop": 16
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_lgsend01",
+      "name": "Get OTP",
+      "start": "act_lgval001",
+      "nodes": [
+        {
+          "id": "act_lgval001",
+          "action": "Validate",
+          "args": {},
+          "next": "act_lgcall01",
+          "onError": "act_lgvmsg01"
+        },
+        {
+          "id": "act_lgvmsg01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "toast",
+            "message": "Enter your 10-digit mobile number."
+          }
+        },
+        {
+          "id": "act_lgcall01",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_lgotp001",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "OTP not sent"
+          },
+          "next": "act_lgnav001"
+        },
+        {
+          "id": "act_lgnav001",
+          "action": "Navigate",
+          "args": {
+            "routeName": "otp",
+            "mode": "push",
+            "params": {
+              "mobile": {
+                "type": "response",
+                "path": "$.resultSets[0].rows[0].Mobile"
+              },
+              "demoOtp": {
+                "type": "response",
+                "path": "$.resultSets[0].rows[0].DemoOtp"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

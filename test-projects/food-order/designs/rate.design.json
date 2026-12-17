@@ -1,0 +1,248 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Rate Order",
+    "routeName": "rate",
+    "isInitial": false,
+    "parameters": [
+      {
+        "name": "orderId",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "customerId",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "restaurantName",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": {
+      "onLoad": null,
+      "onFocus": null
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_rtsave01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_FD_Order_Rate_sp",
+      "inputs": [
+        {
+          "param": "OrderID",
+          "from": {
+            "type": "screenParam",
+            "name": "orderId"
+          }
+        },
+        {
+          "param": "CustomerID",
+          "from": {
+            "type": "screenParam",
+            "name": "customerId"
+          }
+        },
+        {
+          "param": "FoodRating",
+          "from": {
+            "type": "component",
+            "id": "cmp_rtfood01",
+            "property": "value"
+          }
+        },
+        {
+          "param": "DeliveryRating",
+          "from": {
+            "type": "component",
+            "id": "cmp_rtdlv001",
+            "property": "value"
+          }
+        },
+        {
+          "param": "Remarks",
+          "from": {
+            "type": "component",
+            "id": "cmp_rtrem001",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_rticon01",
+      "type": "Icon",
+      "name": "starIcon",
+      "masterComponentId": "__MASTER_Icon__",
+      "props": {
+        "name": "emoji-smile",
+        "size": 44,
+        "label": "Rate"
+      },
+      "style": {
+        "color": "#e8630a",
+        "alignSelf": "center",
+        "marginTop": 16
+      }
+    },
+    {
+      "id": "cmp_rthead01",
+      "type": "Text",
+      "name": "heading",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": {
+          "type": "formula",
+          "expr": "'How was your order from ' + params.restaurantName + '?'"
+        },
+        "variant": "heading2"
+      },
+      "style": {
+        "textAlign": "center",
+        "marginTop": 8
+      }
+    },
+    {
+      "id": "cmp_rtsub001",
+      "type": "Text",
+      "name": "subText",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Your rating helps the restaurant and the rider.",
+        "variant": "caption"
+      },
+      "style": {
+        "textAlign": "center",
+        "marginBottom": 12
+      }
+    },
+    {
+      "id": "cmp_rtcard01",
+      "type": "Container",
+      "name": "ratingCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": true
+      },
+      "style": {
+        "borderRadius": 16,
+        "paddingVertical": 12,
+        "paddingHorizontal": 14,
+        "backgroundColor": "#ffffff"
+      },
+      "children": [
+        {
+          "id": "cmp_rtfood01",
+          "type": "Rating",
+          "name": "foodRating",
+          "masterComponentId": "__MASTER_Rating__",
+          "props": {
+            "label": "Food",
+            "maxRating": 5,
+            "value": 0,
+            "allowHalf": false,
+            "readOnly": false,
+            "showValue": true
+          }
+        },
+        {
+          "id": "cmp_rtdlv001",
+          "type": "Rating",
+          "name": "deliveryRating",
+          "masterComponentId": "__MASTER_Rating__",
+          "props": {
+            "label": "Delivery",
+            "maxRating": 5,
+            "value": 0,
+            "allowHalf": false,
+            "readOnly": false,
+            "showValue": true
+          }
+        },
+        {
+          "id": "cmp_rtrem001",
+          "type": "TextBox",
+          "name": "remarksBox",
+          "masterComponentId": "__MASTER_TextBox__",
+          "props": {
+            "label": "Tell us more (optional)",
+            "placeholder": "What did you like? What can we improve?",
+            "inputType": "multiline",
+            "maxLength": 500
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_rtbar001",
+      "type": "Container",
+      "name": "bottomBar",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false,
+        "dock": "bottom"
+      },
+      "children": [
+        {
+          "id": "cmp_rtsend01",
+          "type": "Button",
+          "name": "submitButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "Submit rating",
+            "variant": "primary",
+            "fullWidth": true,
+            "icon": "send"
+          },
+          "events": {
+            "onPress": "wf_rtsave01"
+          }
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_rtsave01",
+      "name": "Submit rating",
+      "start": "act_rtcall01",
+      "nodes": [
+        {
+          "id": "act_rtcall01",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_rtsave01",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "Rating not saved"
+          },
+          "next": "act_rthome01"
+        },
+        {
+          "id": "act_rthome01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "home",
+            "mode": "reset",
+            "params": {
+              "customerId": {
+                "type": "screenParam",
+                "name": "customerId"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

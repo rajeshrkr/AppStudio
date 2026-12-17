@@ -1,0 +1,300 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Select seats",
+    "routeName": "seats",
+    "isInitial": false,
+    "parameters": [
+      {
+        "name": "showId",
+        "type": "number",
+        "required": true
+      }
+    ],
+    "events": {
+      "onLoad": null,
+      "onFocus": "wf_stload01"
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_stshow01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_CQ_Show_Get_sp",
+      "inputs": [
+        {
+          "param": "ShowID",
+          "from": {
+            "type": "screenParam",
+            "name": "showId"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$[0].Title",
+          "target": {
+            "component": "cmp_sttitl01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowText",
+          "target": {
+            "component": "cmp_stwhen01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].TheatreText",
+          "target": {
+            "component": "cmp_stwher01",
+            "property": "text"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_stseat01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_CQ_Show_Seats_sp",
+      "inputs": [
+        {
+          "param": "ShowID",
+          "from": {
+            "type": "screenParam",
+            "name": "showId"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$",
+          "target": {
+            "component": "cmp_stmap001",
+            "property": "seats"
+          }
+        }
+      ],
+      "loadOn": "event"
+    },
+    {
+      "id": "bnd_sthold01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_CQ_Booking_Hold_sp",
+      "inputs": [
+        {
+          "param": "ShowID",
+          "from": {
+            "type": "screenParam",
+            "name": "showId"
+          }
+        },
+        {
+          "param": "SeatCodes",
+          "from": {
+            "type": "component",
+            "id": "cmp_stmap001",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_sttitl01",
+      "type": "Text",
+      "name": "movieTitle",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "",
+        "variant": "heading3"
+      }
+    },
+    {
+      "id": "cmp_stwhen01",
+      "type": "Text",
+      "name": "showWhen",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "",
+        "variant": "body",
+        "icon": "clock",
+        "iconPosition": "left"
+      }
+    },
+    {
+      "id": "cmp_stwher01",
+      "type": "Text",
+      "name": "showWhere",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "",
+        "variant": "caption",
+        "icon": "camera-reels",
+        "iconPosition": "left"
+      }
+    },
+    {
+      "id": "cmp_stmap001",
+      "type": "SeatMap",
+      "name": "seatPicker",
+      "masterComponentId": "__MASTER_SeatMap__",
+      "props": {
+        "label": "",
+        "seats": {
+          "source": "static",
+          "items": []
+        },
+        "seatField": "SeatCode",
+        "rowField": "RowLabel",
+        "numberField": "SeatNo",
+        "statusField": "Status",
+        "classField": "SeatClass",
+        "priceField": "Price",
+        "aisleAfter": "4,10",
+        "maxSelections": 6,
+        "screenLabel": "All eyes this way please",
+        "currency": "₹",
+        "showLegend": true,
+        "showSummary": true,
+        "required": true,
+        "requiredMessage": "Select at least one seat."
+      },
+      "style": {
+        "marginTop": 8
+      }
+    },
+    {
+      "id": "cmp_stbar001",
+      "type": "Container",
+      "name": "stbarBar",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false,
+        "dock": "bottom"
+      },
+      "children": [
+        {
+          "id": "cmp_stpay001",
+          "type": "Button",
+          "name": "proceedButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "Proceed",
+            "variant": "primary",
+            "fullWidth": true,
+            "icon": "arrow-right",
+            "iconPosition": "right"
+          },
+          "events": {
+            "onPress": "wf_sthold01"
+          }
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_stload01",
+      "name": "Load seats",
+      "start": "act_stload01",
+      "nodes": [
+        {
+          "id": "act_stload01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_stshow01"
+          },
+          "onError": "act_stlerr01",
+          "next": "act_stload02"
+        },
+        {
+          "id": "act_stload02",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_stseat01"
+          },
+          "onError": "act_stlerr01"
+        },
+        {
+          "id": "act_stlerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Seats not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_sthold01",
+      "name": "Hold seats",
+      "start": "act_stval001",
+      "nodes": [
+        {
+          "id": "act_stval001",
+          "action": "Validate",
+          "args": {},
+          "next": "act_stcall01",
+          "onError": "act_stvms001"
+        },
+        {
+          "id": "act_stvms001",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "toast",
+            "message": "Select at least one seat."
+          }
+        },
+        {
+          "id": "act_stcall01",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_sthold01",
+            "onSuccess": "none",
+            "onFailure": "alert",
+            "failureTitle": "Seats not held"
+          },
+          "next": "act_stnav001",
+          "onError": "act_stref001"
+        },
+        {
+          "id": "act_stnav001",
+          "action": "Navigate",
+          "args": {
+            "routeName": "summary",
+            "mode": "push",
+            "params": {
+              "bookingId": {
+                "type": "response",
+                "path": "$.resultSets[0].rows[0].BookingID"
+              }
+            }
+          }
+        },
+        {
+          "id": "act_stref001",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_stseat01"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Case Event History",
+    "routeName": "case-history",
+    "isInitial": false,
+    "parameters": [],
+    "events": {
+      "onLoad": null,
+      "onFocus": null
+    }
+  },
+  "variables": [],
+  "components": [
+    {
+      "id": "heading",
+      "type": "Text",
+      "name": "heading",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Case Event History",
+        "variant": "heading1"
+      }
+    },
+    {
+      "id": "subtitle",
+      "type": "Text",
+      "name": "subtitle",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "SMARTFACTORY 360 / LIVE MOCK WORKFLOW",
+        "variant": "caption"
+      }
+    },
+    {
+      "id": "history_help",
+      "type": "Text",
+      "name": "historyHelp",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Enter a case ID to inspect the complete approval and maintenance audit trail. The newest event appears first.",
+        "variant": "caption"
+      }
+    },
+    {
+      "id": "caseId",
+      "type": "TextBox",
+      "name": "caseId",
+      "masterComponentId": "__MASTER_TextBox__",
+      "props": {
+        "label": "Case ID",
+        "placeholder": "Numeric Case ID"
+      }
+    },
+    {
+      "id": "btn_load",
+      "type": "Button",
+      "name": "btn_load",
+      "masterComponentId": "__MASTER_Button__",
+      "props": {
+        "text": "Load event history",
+        "variant": "secondary",
+        "fullWidth": true
+      },
+      "events": {
+        "onPress": "wf_load"
+      }
+    },
+    {
+      "id": "history_results",
+      "type": "CardList",
+      "name": "historyResults",
+      "masterComponentId": "__MASTER_CardList__",
+      "props": {
+        "title": "Case audit timeline · newest first",
+        "titleField": "EventName",
+        "subtitleField": "Actor",
+        "descriptionField": "Notes",
+        "rightField": "EventOn",
+        "keyField": "EventID",
+        "statusField": "EventStatus",
+        "layout": "card",
+        "emptyText": "Enter a valid case ID and load its history."
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "ds_load",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_SF_Case_History_sp",
+      "inputs": [
+        {
+          "param": "CaseID",
+          "from": {
+            "type": "component",
+            "id": "caseId",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 1,
+          "path": "$",
+          "target": {
+            "component": "history_results",
+            "property": "rows"
+          }
+        }
+      ],
+      "loadOn": "manual"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_load",
+      "name": "Load event history",
+      "start": "call",
+      "nodes": [
+        {
+          "id": "call",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "ds_load",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "successTitle": "Load event history completed",
+            "failureTitle": "Load event history failed"
+          }
+        }
+      ]
+    }
+  ]
+}

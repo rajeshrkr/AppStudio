@@ -1,0 +1,1151 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "BuildMate Rewards",
+    "routeName": "home",
+    "isInitial": false,
+    "parameters": [],
+    "events": {
+      "onLoad": null,
+      "onFocus": "wf_hmload01"
+    },
+    "hideHeader": true,
+    "background": {
+      "color": "#f5f7fb"
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_hmhome01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_BM_Home_Get_sp",
+      "inputs": [],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$[0].MemberName",
+          "target": {
+            "component": "cmp_hmname01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].FinYearText",
+          "target": {
+            "component": "cmp_hmfy0001",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].PointsText",
+          "target": {
+            "component": "cmp_hmpts001",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].AvailableText",
+          "target": {
+            "component": "cmp_hmavl001",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ReadyText",
+          "target": {
+            "component": "cmp_hmcash01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].UnreadText",
+          "target": {
+            "component": "cmp_hmunrd01",
+            "property": "value"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].ShowUnread",
+          "target": {
+            "component": "cmp_hmunrd01",
+            "property": "visible"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].EngineerText",
+          "target": {
+            "component": "cmp_hmeng001",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].EngineerMobile",
+          "target": {
+            "component": "cmp_hmengm01",
+            "property": "value"
+          }
+        }
+      ],
+      "loadOn": "event"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_hmtop001",
+      "type": "Container",
+      "name": "topBar",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "horizontal",
+        "border": false,
+        "dock": "top",
+        "justifyContent": "space-between",
+        "alignItems": "center"
+      },
+      "style": {
+        "backgroundColor": "#ffffff",
+        "borderRadius": 18,
+        "paddingVertical": 10,
+        "paddingHorizontal": 14,
+        "marginTop": 8
+      },
+      "children": [
+        {
+          "id": "cmp_hmhi0001",
+          "type": "Container",
+          "name": "greeting",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false
+          },
+          "children": [
+            {
+              "id": "cmp_hmhello1",
+              "type": "Text",
+              "name": "helloText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Hello",
+                "variant": "caption"
+              }
+            },
+            {
+              "id": "cmp_hmname01",
+              "type": "Text",
+              "name": "memberNameText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "",
+                "variant": "heading3"
+              },
+              "style": {
+                "color": "#1b2433"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_hmbell01",
+          "type": "Container",
+          "name": "bellArea",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "horizontal",
+            "border": false,
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_hmbelli1",
+              "type": "Icon",
+              "name": "bellIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "bell",
+                "size": 24,
+                "label": "Notifications"
+              },
+              "events": {
+                "onPress": "wf_hmnote01"
+              },
+              "style": {
+                "color": "#1f3a7a",
+                "borderWidth": 1,
+                "borderColor": "#dfe5ef",
+                "borderRadius": 999,
+                "paddingVertical": 10,
+                "paddingHorizontal": 10
+              }
+            },
+            {
+              "id": "cmp_hmunrd01",
+              "type": "StatusBadge",
+              "name": "unreadBadge",
+              "masterComponentId": "__MASTER_StatusBadge__",
+              "props": {
+                "value": "",
+                "tone": "danger",
+                "size": "sm"
+              },
+              "common": {
+                "visible": false
+              },
+              "events": {
+                "onPress": "wf_hmnote01"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cmp_hmpcrd01",
+      "type": "Container",
+      "name": "pointsCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false
+      },
+      "style": {
+        "borderRadius": 18,
+        "paddingVertical": 16,
+        "paddingHorizontal": 16,
+        "backgroundColor": "#dfe7fb",
+        "marginTop": 6
+      },
+      "children": [
+        {
+          "id": "cmp_hmpttl01",
+          "type": "Text",
+          "name": "pointsTitle",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Total Points",
+            "variant": "heading3"
+          },
+          "style": {
+            "textAlign": "center",
+            "color": "#1b2433"
+          }
+        },
+        {
+          "id": "cmp_hmfy0001",
+          "type": "Text",
+          "name": "finYearText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "caption"
+          },
+          "style": {
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "cmp_hmpts001",
+          "type": "Text",
+          "name": "pointsText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "0",
+            "variant": "heading1",
+            "icon": "coin",
+            "iconPosition": "left"
+          },
+          "style": {
+            "textAlign": "center",
+            "color": "#1f3a7a"
+          }
+        },
+        {
+          "id": "cmp_hmavl001",
+          "type": "Text",
+          "name": "availableText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "caption"
+          },
+          "style": {
+            "textAlign": "center"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_hmwcrd01",
+      "type": "Container",
+      "name": "cashCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false
+      },
+      "style": {
+        "borderRadius": 18,
+        "paddingVertical": 16,
+        "paddingHorizontal": 16,
+        "backgroundColor": "#fffbf2",
+        "marginTop": 6,
+        "borderWidth": 1,
+        "borderColor": "#f3e2b5"
+      },
+      "children": [
+        {
+          "id": "cmp_hmcash01",
+          "type": "Text",
+          "name": "readyCashText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "₹ 0",
+            "variant": "heading1"
+          },
+          "style": {
+            "textAlign": "center",
+            "color": "#1b2433"
+          }
+        },
+        {
+          "id": "cmp_hmcshl01",
+          "type": "Text",
+          "name": "readyCashLabel",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Ready to claim",
+            "variant": "caption"
+          },
+          "style": {
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "cmp_hmrdm001",
+          "type": "Button",
+          "name": "redeemButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "Redeem Now",
+            "variant": "secondary",
+            "fullWidth": true,
+            "icon": "wallet2"
+          },
+          "events": {
+            "onPress": "wf_hmwalt01"
+          },
+          "style": {
+            "marginTop": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_hmqarw01",
+      "type": "Container",
+      "name": "quickActionRow",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "horizontal",
+        "border": false,
+        "justifyContent": "space-between",
+        "alignItems": "center"
+      },
+      "style": {
+        "marginTop": 10
+      },
+      "children": [
+        {
+          "id": "cmp_hmqatl01",
+          "type": "Text",
+          "name": "quickActionTitle",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "Quick Action",
+            "variant": "heading3"
+          },
+          "style": {
+            "color": "#1b2433"
+          }
+        },
+        {
+          "id": "cmp_hmcont01",
+          "type": "Container",
+          "name": "contactEngineer",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false,
+            "alignItems": "end"
+          },
+          "children": [
+            {
+              "id": "cmp_hmeng001",
+              "type": "Text",
+              "name": "engineerText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Contact Engineer",
+                "variant": "caption"
+              }
+            },
+            {
+              "id": "cmp_hmcicn01",
+              "type": "Container",
+              "name": "contactIcons",
+              "masterComponentId": "__MASTER_Container__",
+              "props": {
+                "direction": "horizontal",
+                "border": false
+              },
+              "children": [
+                {
+                  "id": "cmp_hmcall01",
+                  "type": "Icon",
+                  "name": "callIcon",
+                  "masterComponentId": "__MASTER_Icon__",
+                  "props": {
+                    "name": "telephone-fill",
+                    "size": 22,
+                    "label": "Call engineer"
+                  },
+                  "events": {
+                    "onPress": "wf_hmcall01"
+                  },
+                  "style": {
+                    "color": "#e4572e",
+                    "paddingHorizontal": 8
+                  }
+                },
+                {
+                  "id": "cmp_hmwapp01",
+                  "type": "Icon",
+                  "name": "whatsAppIcon",
+                  "masterComponentId": "__MASTER_Icon__",
+                  "props": {
+                    "name": "whatsapp",
+                    "size": 22,
+                    "label": "WhatsApp engineer"
+                  },
+                  "events": {
+                    "onPress": "wf_hmwapp01"
+                  },
+                  "style": {
+                    "color": "#25d366",
+                    "paddingHorizontal": 8
+                  }
+                }
+              ]
+            },
+            {
+              "id": "cmp_hmengm01",
+              "type": "DisplayField",
+              "name": "engineerMobile",
+              "masterComponentId": "__MASTER_DisplayField__",
+              "props": {
+                "label": "",
+                "value": "",
+                "format": "text"
+              },
+              "common": {
+                "visible": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cmp_hmrow101",
+      "type": "Columns",
+      "name": "actionsRow1",
+      "masterComponentId": "__MASTER_Columns__",
+      "props": {
+        "count": 2,
+        "gap": "md",
+        "phone": "keep"
+      },
+      "slots": {
+        "col1": [
+          {
+            "id": "cmp_hmprdcnt",
+            "type": "Container",
+            "name": "prdTile",
+            "masterComponentId": "__MASTER_Container__",
+            "props": {
+              "direction": "vertical",
+              "border": false,
+              "alignItems": "center"
+            },
+            "style": {
+              "backgroundColor": "#fff1c7",
+              "borderRadius": 18,
+              "paddingVertical": 18,
+              "paddingHorizontal": 8
+            },
+            "children": [
+              {
+                "id": "cmp_hmprdico",
+                "type": "Icon",
+                "name": "prdIcon",
+                "masterComponentId": "__MASTER_Icon__",
+                "props": {
+                  "name": "bag",
+                  "size": 30,
+                  "label": "Purchased Products"
+                },
+                "events": {
+                  "onPress": "wf_hmprod01"
+                },
+                "style": {
+                  "color": "#1f3a7a",
+                  "backgroundColor": "#ffffff",
+                  "borderRadius": 999,
+                  "paddingVertical": 14,
+                  "paddingHorizontal": 14,
+                  "alignSelf": "center"
+                }
+              },
+              {
+                "id": "cmp_hmprdtxt",
+                "type": "Text",
+                "name": "prdLabel",
+                "masterComponentId": "__MASTER_Text__",
+                "props": {
+                  "text": "Purchased Products",
+                  "variant": "body"
+                },
+                "events": {
+                  "onPress": "wf_hmprod01"
+                },
+                "style": {
+                  "textAlign": "center",
+                  "fontWeight": "700",
+                  "color": "#1b2433",
+                  "marginTop": 8
+                }
+              }
+            ]
+          }
+        ],
+        "col2": [
+          {
+            "id": "cmp_hmscncnt",
+            "type": "Container",
+            "name": "scnTile",
+            "masterComponentId": "__MASTER_Container__",
+            "props": {
+              "direction": "vertical",
+              "border": false,
+              "alignItems": "center"
+            },
+            "style": {
+              "backgroundColor": "#dcecfd",
+              "borderRadius": 18,
+              "paddingVertical": 18,
+              "paddingHorizontal": 8
+            },
+            "children": [
+              {
+                "id": "cmp_hmscnico",
+                "type": "Icon",
+                "name": "scnIcon",
+                "masterComponentId": "__MASTER_Icon__",
+                "props": {
+                  "name": "qr-code-scan",
+                  "size": 30,
+                  "label": "Scan QR Code"
+                },
+                "events": {
+                  "onPress": "wf_hmscan01"
+                },
+                "style": {
+                  "color": "#1f3a7a",
+                  "backgroundColor": "#ffffff",
+                  "borderRadius": 999,
+                  "paddingVertical": 14,
+                  "paddingHorizontal": 14,
+                  "alignSelf": "center"
+                }
+              },
+              {
+                "id": "cmp_hmscntxt",
+                "type": "Text",
+                "name": "scnLabel",
+                "masterComponentId": "__MASTER_Text__",
+                "props": {
+                  "text": "Scan QR Code",
+                  "variant": "body"
+                },
+                "events": {
+                  "onPress": "wf_hmscan01"
+                },
+                "style": {
+                  "textAlign": "center",
+                  "fontWeight": "700",
+                  "color": "#1b2433",
+                  "marginTop": 8
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cmp_hmrow201",
+      "type": "Columns",
+      "name": "actionsRow2",
+      "masterComponentId": "__MASTER_Columns__",
+      "props": {
+        "count": 2,
+        "gap": "md",
+        "phone": "keep"
+      },
+      "style": {
+        "marginTop": 8
+      },
+      "slots": {
+        "col1": [
+          {
+            "id": "cmp_hmrwdcnt",
+            "type": "Container",
+            "name": "rwdTile",
+            "masterComponentId": "__MASTER_Container__",
+            "props": {
+              "direction": "vertical",
+              "border": false,
+              "alignItems": "center"
+            },
+            "style": {
+              "backgroundColor": "#dff5e6",
+              "borderRadius": 18,
+              "paddingVertical": 18,
+              "paddingHorizontal": 8
+            },
+            "children": [
+              {
+                "id": "cmp_hmrwdico",
+                "type": "Icon",
+                "name": "rwdIcon",
+                "masterComponentId": "__MASTER_Icon__",
+                "props": {
+                  "name": "gift",
+                  "size": 30,
+                  "label": "Rewards Catalogue"
+                },
+                "events": {
+                  "onPress": "wf_hmrwds01"
+                },
+                "style": {
+                  "color": "#1f3a7a",
+                  "backgroundColor": "#ffffff",
+                  "borderRadius": 999,
+                  "paddingVertical": 14,
+                  "paddingHorizontal": 14,
+                  "alignSelf": "center"
+                }
+              },
+              {
+                "id": "cmp_hmrwdtxt",
+                "type": "Text",
+                "name": "rwdLabel",
+                "masterComponentId": "__MASTER_Text__",
+                "props": {
+                  "text": "Rewards Catalogue",
+                  "variant": "body"
+                },
+                "events": {
+                  "onPress": "wf_hmrwds01"
+                },
+                "style": {
+                  "textAlign": "center",
+                  "fontWeight": "700",
+                  "color": "#1b2433",
+                  "marginTop": 8
+                }
+              }
+            ]
+          }
+        ],
+        "col2": [
+          {
+            "id": "cmp_hmwalcnt",
+            "type": "Container",
+            "name": "walTile",
+            "masterComponentId": "__MASTER_Container__",
+            "props": {
+              "direction": "vertical",
+              "border": false,
+              "alignItems": "center"
+            },
+            "style": {
+              "backgroundColor": "#f3e6fb",
+              "borderRadius": 18,
+              "paddingVertical": 18,
+              "paddingHorizontal": 8
+            },
+            "children": [
+              {
+                "id": "cmp_hmwalico",
+                "type": "Icon",
+                "name": "walIcon",
+                "masterComponentId": "__MASTER_Icon__",
+                "props": {
+                  "name": "wallet2",
+                  "size": 30,
+                  "label": "Wallet & History"
+                },
+                "events": {
+                  "onPress": "wf_hmwalt01"
+                },
+                "style": {
+                  "color": "#1f3a7a",
+                  "backgroundColor": "#ffffff",
+                  "borderRadius": 999,
+                  "paddingVertical": 14,
+                  "paddingHorizontal": 14,
+                  "alignSelf": "center"
+                }
+              },
+              {
+                "id": "cmp_hmwaltxt",
+                "type": "Text",
+                "name": "walLabel",
+                "masterComponentId": "__MASTER_Text__",
+                "props": {
+                  "text": "Wallet & History",
+                  "variant": "body"
+                },
+                "events": {
+                  "onPress": "wf_hmwalt01"
+                },
+                "style": {
+                  "textAlign": "center",
+                  "fontWeight": "700",
+                  "color": "#1b2433",
+                  "marginTop": 8
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cmp_hmnav001",
+      "type": "Container",
+      "name": "bottomMenu",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "horizontal",
+        "border": false,
+        "dock": "bottom",
+        "justifyContent": "space-around",
+        "alignItems": "center"
+      },
+      "style": {
+        "backgroundColor": "#1f3a7a",
+        "borderRadius": 22,
+        "paddingVertical": 8,
+        "paddingHorizontal": 6,
+        "marginTop": 4
+      },
+      "children": [
+        {
+          "id": "cmp_hmnvhm01",
+          "type": "Container",
+          "name": "hmTab",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false,
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_hmnvhmic",
+              "type": "Icon",
+              "name": "hmTabIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "house-door",
+                "size": 24,
+                "label": "Home"
+              },
+              "events": {},
+              "style": {
+                "color": "#f2a900"
+              }
+            },
+            {
+              "id": "cmp_hmnvhmtx",
+              "type": "Text",
+              "name": "hmTabText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Home",
+                "variant": "caption"
+              },
+              "events": {},
+              "style": {
+                "color": "#f2a900",
+                "textAlign": "center"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_hmnvsc01",
+          "type": "Container",
+          "name": "scTab",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false,
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_hmnvscic",
+              "type": "Icon",
+              "name": "scTabIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "qr-code-scan",
+                "size": 24,
+                "label": "Scan"
+              },
+              "events": {
+                "onPress": "wf_hmtbsc01"
+              },
+              "style": {
+                "color": "#ffffff"
+              }
+            },
+            {
+              "id": "cmp_hmnvsctx",
+              "type": "Text",
+              "name": "scTabText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Scan",
+                "variant": "caption"
+              },
+              "events": {
+                "onPress": "wf_hmtbsc01"
+              },
+              "style": {
+                "color": "#dbe4ff",
+                "textAlign": "center"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_hmnvrw01",
+          "type": "Container",
+          "name": "rwTab",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false,
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_hmnvrwic",
+              "type": "Icon",
+              "name": "rwTabIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "gift",
+                "size": 24,
+                "label": "Rewards"
+              },
+              "events": {
+                "onPress": "wf_hmtbrw01"
+              },
+              "style": {
+                "color": "#ffffff"
+              }
+            },
+            {
+              "id": "cmp_hmnvrwtx",
+              "type": "Text",
+              "name": "rwTabText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Rewards",
+                "variant": "caption"
+              },
+              "events": {
+                "onPress": "wf_hmtbrw01"
+              },
+              "style": {
+                "color": "#dbe4ff",
+                "textAlign": "center"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_hmnvpf01",
+          "type": "Container",
+          "name": "pfTab",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false,
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_hmnvpfic",
+              "type": "Icon",
+              "name": "pfTabIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "person",
+                "size": 24,
+                "label": "Profile"
+              },
+              "events": {
+                "onPress": "wf_hmtbpf01"
+              },
+              "style": {
+                "color": "#ffffff"
+              }
+            },
+            {
+              "id": "cmp_hmnvpftx",
+              "type": "Text",
+              "name": "pfTabText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Profile",
+                "variant": "caption"
+              },
+              "events": {
+                "onPress": "wf_hmtbpf01"
+              },
+              "style": {
+                "color": "#dbe4ff",
+                "textAlign": "center"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_hmload01",
+      "name": "Load home",
+      "start": "act_hmload01",
+      "nodes": [
+        {
+          "id": "act_hmload01",
+          "action": "Refresh",
+          "args": {
+            "dataSourceId": "bnd_hmhome01"
+          },
+          "onError": "act_hmlerr01"
+        },
+        {
+          "id": "act_hmlerr01",
+          "action": "ShowMessage",
+          "args": {
+            "kind": "alert",
+            "title": "Home not loaded",
+            "message": {
+              "type": "formula",
+              "expr": "error.message"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_hmnote01",
+      "name": "Notifications",
+      "start": "act_hmnote01",
+      "nodes": [
+        {
+          "id": "act_hmnote01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "notifications",
+            "mode": "push",
+            "params": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_hmwalt01",
+      "name": "Payment dashboard",
+      "start": "act_hmwalt01",
+      "nodes": [
+        {
+          "id": "act_hmwalt01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "wallet",
+            "mode": "push",
+            "params": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_hmprod01",
+      "name": "Purchased products",
+      "start": "act_hmprod01",
+      "nodes": [
+        {
+          "id": "act_hmprod01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "purchases",
+            "mode": "push",
+            "params": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_hmscan01",
+      "name": "Scan coupon",
+      "start": "act_hmscan01",
+      "nodes": [
+        {
+          "id": "act_hmscan01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "scan",
+            "mode": "push",
+            "params": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_hmrwds01",
+      "name": "Rewards",
+      "start": "act_hmrwds01",
+      "nodes": [
+        {
+          "id": "act_hmrwds01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "rewards",
+            "mode": "push",
+            "params": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_hmcall01",
+      "name": "Call engineer",
+      "start": "act_hmcall01",
+      "nodes": [
+        {
+          "id": "act_hmcall01",
+          "action": "OpenLink",
+          "args": {
+            "kind": "call",
+            "target": {
+              "type": "component",
+              "id": "cmp_hmengm01",
+              "property": "value"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_hmwapp01",
+      "name": "WhatsApp engineer",
+      "start": "act_hmwapp01",
+      "nodes": [
+        {
+          "id": "act_hmwapp01",
+          "action": "OpenLink",
+          "args": {
+            "kind": "whatsapp",
+            "target": {
+              "type": "component",
+              "id": "cmp_hmengm01",
+              "property": "value"
+            },
+            "message": {
+              "type": "formula",
+              "expr": "'Hello, this is ' + memberNameText.text + ' (BuildMate Rewards).'"
+            },
+            "countryCode": "91"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_hmtbsc01",
+      "name": "Go to Scan",
+      "start": "act_hmtbsc01",
+      "nodes": [
+        {
+          "id": "act_hmtbsc01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "scan",
+            "mode": "replace",
+            "params": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_hmtbrw01",
+      "name": "Go to Rewards",
+      "start": "act_hmtbrw01",
+      "nodes": [
+        {
+          "id": "act_hmtbrw01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "rewards",
+            "mode": "replace",
+            "params": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_hmtbpf01",
+      "name": "Go to Profile",
+      "start": "act_hmtbpf01",
+      "nodes": [
+        {
+          "id": "act_hmtbpf01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "profile",
+            "mode": "replace",
+            "params": {}
+          }
+        }
+      ]
+    }
+  ]
+}

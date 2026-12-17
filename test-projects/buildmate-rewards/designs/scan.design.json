@@ -1,0 +1,630 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Scan coupon",
+    "routeName": "scan",
+    "isInitial": false,
+    "parameters": [],
+    "events": {
+      "onLoad": null,
+      "onFocus": null
+    }
+  },
+  "variables": [],
+  "dataSources": [
+    {
+      "id": "bnd_scscan01",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCodeSample_BM_Coupon_Scan_sp",
+      "inputs": [
+        {
+          "param": "CouponCode",
+          "from": {
+            "type": "component",
+            "id": "cmp_sccode01",
+            "property": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "resultSet": 0,
+          "path": "$[0].ProductName",
+          "target": {
+            "component": "cmp_scprod01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].PointsText",
+          "target": {
+            "component": "cmp_scpnts01",
+            "property": "text"
+          }
+        },
+        {
+          "resultSet": 0,
+          "path": "$[0].CashText",
+          "target": {
+            "component": "cmp_sccash01",
+            "property": "text"
+          }
+        }
+      ],
+      "loadOn": "manual"
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_scscnr01",
+      "type": "BarcodeScan",
+      "name": "couponScanner",
+      "masterComponentId": "__MASTER_BarcodeScan__",
+      "props": {
+        "label": "Scan the QR code on the bag",
+        "scanType": "qr"
+      },
+      "events": {
+        "onScan": "wf_scscan01"
+      }
+    },
+    {
+      "id": "cmp_sctype01",
+      "type": "Container",
+      "name": "typeCodeCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false
+      },
+      "style": {
+        "borderRadius": 18,
+        "paddingVertical": 16,
+        "paddingHorizontal": 16,
+        "backgroundColor": "#ffffff",
+        "marginTop": 6
+      },
+      "children": [
+        {
+          "id": "cmp_sccode01",
+          "type": "TextBox",
+          "name": "couponCodeBox",
+          "masterComponentId": "__MASTER_TextBox__",
+          "props": {
+            "label": "Or type the coupon code",
+            "placeholder": "e.g. BMA900001",
+            "inputType": "text",
+            "maxLength": 40,
+            "icon": "upc-scan",
+            "iconPosition": "left"
+          }
+        },
+        {
+          "id": "cmp_scsubm01",
+          "type": "Button",
+          "name": "submitCodeButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "Submit code",
+            "variant": "primary",
+            "fullWidth": true,
+            "icon": "check-circle"
+          },
+          "events": {
+            "onPress": "wf_scsubm01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmp_screst01",
+      "type": "Container",
+      "name": "resultCard",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "vertical",
+        "border": false
+      },
+      "style": {
+        "borderRadius": 18,
+        "paddingVertical": 16,
+        "paddingHorizontal": 16,
+        "backgroundColor": "#ffffff",
+        "marginTop": 6,
+        "borderWidth": 1,
+        "borderColor": "#bfe3c4"
+      },
+      "children": [
+        {
+          "id": "cmp_scokic01",
+          "type": "Icon",
+          "name": "creditedIcon",
+          "masterComponentId": "__MASTER_Icon__",
+          "props": {
+            "name": "check-circle-fill",
+            "size": 40,
+            "label": "Credited"
+          },
+          "style": {
+            "color": "#2e7d32",
+            "alignSelf": "center"
+          }
+        },
+        {
+          "id": "cmp_scprod01",
+          "type": "Text",
+          "name": "productText",
+          "masterComponentId": "__MASTER_Text__",
+          "props": {
+            "text": "",
+            "variant": "heading3"
+          },
+          "style": {
+            "textAlign": "center",
+            "color": "#1b2433"
+          }
+        },
+        {
+          "id": "cmp_scamrw01",
+          "type": "Columns",
+          "name": "earnedRow",
+          "masterComponentId": "__MASTER_Columns__",
+          "props": {
+            "count": 2,
+            "gap": "md",
+            "phone": "keep"
+          },
+          "slots": {
+            "col1": [
+              {
+                "id": "cmp_scpnts01",
+                "type": "Text",
+                "name": "pointsEarned",
+                "masterComponentId": "__MASTER_Text__",
+                "props": {
+                  "text": "",
+                  "variant": "heading2"
+                },
+                "style": {
+                  "textAlign": "center",
+                  "color": "#1f3a7a"
+                }
+              }
+            ],
+            "col2": [
+              {
+                "id": "cmp_sccash01",
+                "type": "Text",
+                "name": "cashEarned",
+                "masterComponentId": "__MASTER_Text__",
+                "props": {
+                  "text": "",
+                  "variant": "heading2"
+                },
+                "style": {
+                  "textAlign": "center",
+                  "color": "#2e7d32"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "cmp_scagan01",
+          "type": "Button",
+          "name": "scanAgainButton",
+          "masterComponentId": "__MASTER_Button__",
+          "props": {
+            "text": "Scan another coupon",
+            "variant": "secondary",
+            "fullWidth": true,
+            "icon": "qr-code-scan"
+          },
+          "events": {
+            "onPress": "wf_scagan01"
+          },
+          "style": {
+            "marginTop": 8
+          }
+        }
+      ],
+      "common": {
+        "visible": false
+      }
+    },
+    {
+      "id": "cmp_schint01",
+      "type": "Text",
+      "name": "demoHint",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Demo coupons: BMA900001 to BMA900050 (also BMB, BMC, BMD). BMA990001 is expired, BMB990001 is blocked.",
+        "variant": "caption"
+      },
+      "style": {
+        "textAlign": "center",
+        "marginTop": 10
+      }
+    },
+    {
+      "id": "cmp_scnav001",
+      "type": "Container",
+      "name": "bottomMenu",
+      "masterComponentId": "__MASTER_Container__",
+      "props": {
+        "direction": "horizontal",
+        "border": false,
+        "dock": "bottom",
+        "justifyContent": "space-around",
+        "alignItems": "center"
+      },
+      "style": {
+        "backgroundColor": "#1f3a7a",
+        "borderRadius": 22,
+        "paddingVertical": 8,
+        "paddingHorizontal": 6,
+        "marginTop": 4
+      },
+      "children": [
+        {
+          "id": "cmp_scnvhm01",
+          "type": "Container",
+          "name": "hmTab",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false,
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_scnvhmic",
+              "type": "Icon",
+              "name": "hmTabIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "house-door",
+                "size": 24,
+                "label": "Home"
+              },
+              "events": {
+                "onPress": "wf_sctbhm01"
+              },
+              "style": {
+                "color": "#ffffff"
+              }
+            },
+            {
+              "id": "cmp_scnvhmtx",
+              "type": "Text",
+              "name": "hmTabText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Home",
+                "variant": "caption"
+              },
+              "events": {
+                "onPress": "wf_sctbhm01"
+              },
+              "style": {
+                "color": "#dbe4ff",
+                "textAlign": "center"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_scnvsc01",
+          "type": "Container",
+          "name": "scTab",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false,
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_scnvscic",
+              "type": "Icon",
+              "name": "scTabIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "qr-code-scan",
+                "size": 24,
+                "label": "Scan"
+              },
+              "events": {},
+              "style": {
+                "color": "#f2a900"
+              }
+            },
+            {
+              "id": "cmp_scnvsctx",
+              "type": "Text",
+              "name": "scTabText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Scan",
+                "variant": "caption"
+              },
+              "events": {},
+              "style": {
+                "color": "#f2a900",
+                "textAlign": "center"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_scnvrw01",
+          "type": "Container",
+          "name": "rwTab",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false,
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_scnvrwic",
+              "type": "Icon",
+              "name": "rwTabIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "gift",
+                "size": 24,
+                "label": "Rewards"
+              },
+              "events": {
+                "onPress": "wf_sctbrw01"
+              },
+              "style": {
+                "color": "#ffffff"
+              }
+            },
+            {
+              "id": "cmp_scnvrwtx",
+              "type": "Text",
+              "name": "rwTabText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Rewards",
+                "variant": "caption"
+              },
+              "events": {
+                "onPress": "wf_sctbrw01"
+              },
+              "style": {
+                "color": "#dbe4ff",
+                "textAlign": "center"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmp_scnvpf01",
+          "type": "Container",
+          "name": "pfTab",
+          "masterComponentId": "__MASTER_Container__",
+          "props": {
+            "direction": "vertical",
+            "border": false,
+            "alignItems": "center"
+          },
+          "children": [
+            {
+              "id": "cmp_scnvpfic",
+              "type": "Icon",
+              "name": "pfTabIcon",
+              "masterComponentId": "__MASTER_Icon__",
+              "props": {
+                "name": "person",
+                "size": 24,
+                "label": "Profile"
+              },
+              "events": {
+                "onPress": "wf_sctbpf01"
+              },
+              "style": {
+                "color": "#ffffff"
+              }
+            },
+            {
+              "id": "cmp_scnvpftx",
+              "type": "Text",
+              "name": "pfTabText",
+              "masterComponentId": "__MASTER_Text__",
+              "props": {
+                "text": "Profile",
+                "variant": "caption"
+              },
+              "events": {
+                "onPress": "wf_sctbpf01"
+              },
+              "style": {
+                "color": "#dbe4ff",
+                "textAlign": "center"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_scscan01",
+      "name": "Coupon scanned",
+      "start": "act_scset001",
+      "nodes": [
+        {
+          "id": "act_scset001",
+          "action": "SetProperty",
+          "args": {
+            "component": "cmp_sccode01",
+            "property": "value",
+            "value": {
+              "type": "eventArg",
+              "path": "value"
+            }
+          },
+          "next": "act_schide01"
+        },
+        {
+          "id": "act_schide01",
+          "action": "SetProperty",
+          "args": {
+            "component": "cmp_screst01",
+            "property": "visible",
+            "value": false
+          },
+          "next": "act_sccall01"
+        },
+        {
+          "id": "act_sccall01",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_scscan01",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "Coupon not credited"
+          },
+          "next": "act_scshow01"
+        },
+        {
+          "id": "act_scshow01",
+          "action": "SetProperty",
+          "args": {
+            "component": "cmp_screst01",
+            "property": "visible",
+            "value": true
+          },
+          "next": "act_scclr001"
+        },
+        {
+          "id": "act_scclr001",
+          "action": "SetProperty",
+          "args": {
+            "component": "cmp_sccode01",
+            "property": "value",
+            "value": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_scsubm01",
+      "name": "Submit typed code",
+      "start": "act_schide02",
+      "nodes": [
+        {
+          "id": "act_schide02",
+          "action": "SetProperty",
+          "args": {
+            "component": "cmp_screst01",
+            "property": "visible",
+            "value": false
+          },
+          "next": "act_sccall02"
+        },
+        {
+          "id": "act_sccall02",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "bnd_scscan01",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "failureTitle": "Coupon not credited"
+          },
+          "next": "act_scshow02"
+        },
+        {
+          "id": "act_scshow02",
+          "action": "SetProperty",
+          "args": {
+            "component": "cmp_screst01",
+            "property": "visible",
+            "value": true
+          },
+          "next": "act_scclr002"
+        },
+        {
+          "id": "act_scclr002",
+          "action": "SetProperty",
+          "args": {
+            "component": "cmp_sccode01",
+            "property": "value",
+            "value": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_scagan01",
+      "name": "Scan again",
+      "start": "act_schide03",
+      "nodes": [
+        {
+          "id": "act_schide03",
+          "action": "SetProperty",
+          "args": {
+            "component": "cmp_screst01",
+            "property": "visible",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_sctbhm01",
+      "name": "Go to Home",
+      "start": "act_sctbhm01",
+      "nodes": [
+        {
+          "id": "act_sctbhm01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "home",
+            "mode": "replace",
+            "params": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_sctbrw01",
+      "name": "Go to Rewards",
+      "start": "act_sctbrw01",
+      "nodes": [
+        {
+          "id": "act_sctbrw01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "rewards",
+            "mode": "replace",
+            "params": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_sctbpf01",
+      "name": "Go to Profile",
+      "start": "act_sctbpf01",
+      "nodes": [
+        {
+          "id": "act_sctbpf01",
+          "action": "Navigate",
+          "args": {
+            "routeName": "profile",
+            "mode": "replace",
+            "params": {}
+          }
+        }
+      ]
+    }
+  ]
+}

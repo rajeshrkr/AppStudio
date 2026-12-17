@@ -1,0 +1,240 @@
+{
+  "schemaVersion": "1.2",
+  "screen": {
+    "title": "Raise Quality Exception",
+    "routeName": "exception-create",
+    "isInitial": false,
+    "parameters": [],
+    "events": {
+      "onLoad": null,
+      "onFocus": null
+    }
+  },
+  "variables": [],
+  "components": [
+    {
+      "id": "heading",
+      "type": "Text",
+      "name": "heading",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "Raise Quality Exception",
+        "variant": "heading1"
+      }
+    },
+    {
+      "id": "subtitle",
+      "type": "Text",
+      "name": "subtitle",
+      "masterComponentId": "__MASTER_Text__",
+      "props": {
+        "text": "SMARTFACTORY 360 / LIVE MOCK WORKFLOW",
+        "variant": "caption"
+      }
+    },
+    {
+      "id": "plant",
+      "type": "TextBox",
+      "name": "plant",
+      "masterComponentId": "__MASTER_TextBox__",
+      "props": {
+        "label": "Plant code",
+        "placeholder": "PLANT01"
+      }
+    },
+    {
+      "id": "actor",
+      "type": "TextBox",
+      "name": "actor",
+      "masterComponentId": "__MASTER_TextBox__",
+      "props": {
+        "label": "Operator / approver",
+        "placeholder": "operator01"
+      }
+    },
+    {
+      "id": "source",
+      "type": "TextBox",
+      "name": "source",
+      "masterComponentId": "__MASTER_TextBox__",
+      "props": {
+        "label": "Production reference",
+        "placeholder": "SHIFT-001"
+      }
+    },
+    {
+      "id": "description",
+      "type": "TextBox",
+      "name": "description",
+      "masterComponentId": "__MASTER_TextBox__",
+      "props": {
+        "label": "Exception description",
+        "placeholder": "Describe defect"
+      }
+    },
+    {
+      "id": "btn_raise",
+      "type": "Button",
+      "name": "btn_raise",
+      "masterComponentId": "__MASTER_Button__",
+      "props": {
+        "text": "Raise quality hold",
+        "variant": "primary",
+        "fullWidth": true
+      },
+      "events": {
+        "onPress": "wf_raise"
+      }
+    },
+    {
+      "id": "btn_inspect",
+      "type": "Button",
+      "name": "btn_inspect",
+      "masterComponentId": "__MASTER_Button__",
+      "props": {
+        "text": "Raise hold + maintenance inspection",
+        "variant": "primary",
+        "fullWidth": true
+      },
+      "events": {
+        "onPress": "wf_inspect"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "ds_raise",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_SF_QualityException_Create_sp",
+      "inputs": [
+        {
+          "param": "PlantCode",
+          "from": {
+            "type": "component",
+            "id": "plant",
+            "property": "value"
+          }
+        },
+        {
+          "param": "SourceRef",
+          "from": {
+            "type": "component",
+            "id": "source",
+            "property": "value"
+          }
+        },
+        {
+          "param": "Description",
+          "from": {
+            "type": "component",
+            "id": "description",
+            "property": "value"
+          }
+        },
+        {
+          "param": "Actor",
+          "from": {
+            "type": "component",
+            "id": "actor",
+            "property": "value"
+          }
+        },
+        {
+          "param": "CreateMaintenance",
+          "from": {
+            "type": "literal",
+            "value": 0
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    },
+    {
+      "id": "ds_inspect",
+      "kind": "gateway",
+      "operationId": "__CONN__:__SCHEMA__.MobileCode_SF_QualityException_Create_sp",
+      "inputs": [
+        {
+          "param": "PlantCode",
+          "from": {
+            "type": "component",
+            "id": "plant",
+            "property": "value"
+          }
+        },
+        {
+          "param": "SourceRef",
+          "from": {
+            "type": "component",
+            "id": "source",
+            "property": "value"
+          }
+        },
+        {
+          "param": "Description",
+          "from": {
+            "type": "component",
+            "id": "description",
+            "property": "value"
+          }
+        },
+        {
+          "param": "Actor",
+          "from": {
+            "type": "component",
+            "id": "actor",
+            "property": "value"
+          }
+        },
+        {
+          "param": "CreateMaintenance",
+          "from": {
+            "type": "literal",
+            "value": 1
+          }
+        }
+      ],
+      "outputs": [],
+      "loadOn": "manual"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf_raise",
+      "name": "Raise quality hold",
+      "start": "call",
+      "nodes": [
+        {
+          "id": "call",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "ds_raise",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "successTitle": "Raise quality hold completed",
+            "failureTitle": "Raise quality hold failed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wf_inspect",
+      "name": "Raise hold + maintenance inspection",
+      "start": "call",
+      "nodes": [
+        {
+          "id": "call",
+          "action": "CallAndCheck",
+          "args": {
+            "dataSourceId": "ds_inspect",
+            "onSuccess": "toast",
+            "onFailure": "alert",
+            "successTitle": "Raise hold + maintenance inspection completed",
+            "failureTitle": "Raise hold + maintenance inspection failed"
+          }
+        }
+      ]
+    }
+  ]
+}
